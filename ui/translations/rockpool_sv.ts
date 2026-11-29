@@ -301,22 +301,22 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="18"/>
         <source>Needs Android AppSupport</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver Android AppSupport</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="19"/>
         <source>Needs PebbleKit 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver PebbleKit 2</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="20"/>
         <source>Needs an iOS companion</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver en iOS kompanjon</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="21"/>
         <source>Companion details unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppgifter om kompanjon saknas</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="75"/>
@@ -331,7 +331,7 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="148"/>
         <source>Install the Android companion app in AppSupport and pair Droidpool in Rockpool Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera Android kompanjon appen i AppSupport och para Droidpool i Rockpool-inställningarna.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="156"/>
@@ -460,22 +460,22 @@
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="22"/>
         <source>Needs Android AppSupport</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver Android AppSupport</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="23"/>
         <source>Needs PebbleKit 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver PebbleKit 2</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="24"/>
         <source>Needs an iOS companion</source>
-        <translation type="unfinished"></translation>
+        <translation>Behöver en iOS kompanjon</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="25"/>
         <source>Companion details unavailable</source>
-        <translation type="unfinished"></translation>
+        <translation>Uppgifter om kompanjon saknas</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="52"/>
@@ -500,7 +500,7 @@
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="235"/>
         <source>Install the Android companion app in AppSupport and pair Droidpool in Rockpool Settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera Android-kompanjonappen i AppSupport och parkoppla Droidpool i Rockpool-inställningarna.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="292"/>
@@ -794,93 +794,93 @@
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="37"/>
         <source>Could not read the AppSupport background setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte läsa AppSupport bakgrundsinställning.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="41"/>
         <source>Could not check whether Droidpool is installed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte kontrollera om Droidpool är installerat.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="55"/>
         <source>Could not change the Droidpool setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte ändra Droidpool inställning.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="62"/>
         <source>Install the bundled Droidpool update to use this switch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera den medföljande Droidpool-uppdateringen för att använda den här switchen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="99"/>
         <source>Droidpool was not uninstalled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Droidpool avinstallerades inte.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="115"/>
         <source>Android companion apps</source>
-        <translation type="unfinished"></translation>
+        <translation>Android kompanjon appar</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="160"/>
         <source>Paired with this watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Parad med den här klockan</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="174"/>
         <source>Droidpool options</source>
-        <translation type="unfinished"></translation>
+        <translation>Droidpool alternativ</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="180"/>
         <source>Install Droidpool update</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera Droidpool uppdatering</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="121"/>
         <source>Install Droidpool in AppSupport</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera Droidpool i AppSupport</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="130"/>
         <source>Enable Droidpool</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivera Droidpool</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="131"/>
         <source>Run the companion bridge now and when AppSupport starts.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kör den kompletterande bryggan nu och när AppSupport startar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="153"/>
         <source>Open Droidpool</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna Droidpool</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="143"/>
         <source>Could not open Droidpool.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte öppna Droidpool.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="186"/>
         <source>Forget Droidpool pairing</source>
-        <translation type="unfinished"></translation>
+        <translation>Glöm Droidpool parning</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="190"/>
         <location filename="../qml/pages/DroidpoolControls.qml" line="202"/>
         <source>Uninstall Droidpool</source>
-        <translation type="unfinished"></translation>
+        <translation>Avinstallera Droidpool</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="207"/>
         <source>Removing Droidpool deletes its pairing code. You will need to pair again if you reinstall it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Om du tar bort Droidpool raderas dess parkopplingskod. Du behöver parkoppla på nytt om du installerar om det.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="218"/>
         <source>Could not uninstall Droidpool.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte avinstallera Droidpool.</translation>
     </message>
 </context>
 <context>
@@ -2460,7 +2460,7 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="102"/>
         <source>Could not save Droidpool pairing.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte spara Droidpool parning.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="174"/>
@@ -2470,17 +2470,17 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="460"/>
         <source>Droidpool pairing code</source>
-        <translation type="unfinished"></translation>
+        <translation>Droidpool parningskod</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="463"/>
         <source>Pairing here moves Droidpool to this watch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Om du parar ihop den här klockan flyttas Droidpool till den här klockan.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="470"/>
         <source>Pair this watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Parkoppla den här klockan</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="374"/>
@@ -2531,12 +2531,12 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="464"/>
         <source>Open Droidpool, copy its pairing code and paste it here.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna Droidpool, kopiera dess parkopplingskod och klistra in den här.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="315"/>
         <source>Store and Account</source>
-        <translation type="unfinished"></translation>
+        <translation>Butik och konto</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="376"/>
@@ -2546,7 +2546,7 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="499"/>
         <source>Show sunrise and sunset pins</source>
-        <translation type="unfinished"></translation>
+        <translation>Visa nålar för soluppgång och solnedgång</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="535"/>
@@ -2594,17 +2594,17 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="125"/>
         <source>Could not read the weather pin setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte läsa inställningen för vädernålen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="142"/>
         <source>Could not change the weather pin setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunde inte ändra inställningen för vädernålen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="377"/>
         <source>Account: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Konto: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="427"/>
@@ -2665,22 +2665,22 @@
     <message>
         <location filename="../qml/pages/WatchCompatibility.qml" line="15"/>
         <source>Compatibility unknown</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompatibilitet okänd</translation>
     </message>
     <message>
         <location filename="../qml/pages/WatchCompatibility.qml" line="26"/>
         <source>Requires firmware %1 or later</source>
-        <translation type="unfinished"></translation>
+        <translation>Kräver fast programvara %1 eller senare</translation>
     </message>
     <message>
         <location filename="../qml/pages/WatchCompatibility.qml" line="27"/>
         <source>Compatible</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompatibel</translation>
     </message>
     <message>
         <location filename="../qml/pages/WatchCompatibility.qml" line="29"/>
         <source>Incompatible</source>
-        <translation type="unfinished"></translation>
+        <translation>Inkompatibel</translation>
     </message>
 </context>
 <context>
