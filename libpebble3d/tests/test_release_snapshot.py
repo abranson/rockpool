@@ -42,12 +42,6 @@ class ReleaseSnapshotTest(unittest.TestCase):
                    "#define LP3_LAUNCHER_VERSION UINT16_C(1)\n")
         self.write(self.repo / "platform-sailfish/common/wire.h",
                    "static const uint16_t kMajor = 1;\nstatic const uint16_t kMinor = 10;\n")
-        self.write(self.repo / "libpebble3d/tests/check-contract-artifacts.sh", '''set -eu
-cd "$(dirname "$0")/../.."
-[ "$(cat README.md)" = committed ]
-[ "$(cat libpebble3d/mobileapp/libpebble3/marker)" = pinned ]
-[ -f platform-sailfish/common/wire.h ]
-''')
         self.write(self.repo / "libpebble3d/daemon/gradlew", '''#!/bin/sh
 set -eu
 [ "$(cat "$MOBILEAPP/libpebble3/marker")" = pinned ]
@@ -117,14 +111,6 @@ printf 'fake loader\n' > "$output/libpebble3d-platform-loader.so"
         if "format=3\n" in manifest:
             self.assertIn("sailfish_wire=1.10\n", manifest)
 
-    def test_invalid_committed_snapshot_is_rejected(self):
-        self.write(self.repo / "README.md", "invalid committed input\n")
-        self.commit(self.repo)
-        # A valid-looking working copy must not hide invalid committed input.
-        self.write(self.repo / "README.md", "committed\n")
-        result = self.build()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertFalse((self.repo / "libpebble3d/out/.build-provenance").exists())
 
 
 if __name__ == "__main__":

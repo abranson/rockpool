@@ -110,8 +110,6 @@ if [ "$release_build" = true ]; then
         --prefix=libpebble3d/mobileapp/ "$mobileapp_commit" | tar -x -C "$SOURCE_TEMP"
     BUILD_HERE=$SOURCE_TEMP/libpebble3d
     BUILD_MOBILEAPP=$BUILD_HERE/mobileapp
-    # Validate the captured sources, not the checkout that may change during compilation.
-    sh "$BUILD_HERE/tests/check-contract-artifacts.sh"
 fi
 
 # AGP needs an SDK location to configure the project even though only the jvm

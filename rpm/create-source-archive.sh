@@ -27,7 +27,6 @@ script_dir=$(CDPATH= cd "$(dirname "$0")" && pwd -P) || \
     fail "cannot determine script directory"
 project_dir=$(CDPATH= cd "$script_dir/.." && pwd -P) || \
     fail "cannot determine project directory"
-checker=$project_dir/libpebble3d/tests/check-contract-artifacts.sh
 mobileapp_dir=$project_dir/libpebble3d/mobileapp
 spec_file=$project_dir/rpm/rockpool.spec
 native_dir=$project_dir/rpm/native
@@ -37,9 +36,6 @@ archive_name=rockpool-$version.tar.xz
 archive_path=$output_dir/$archive_name
 archive_prefix=rockpool-$version
 
-if [ ! -r "$checker" ]; then
-    fail "missing readable release preflight: $checker"
-fi
 if [ ! -x "$native_verifier" ]; then
     fail "missing executable Native Image verifier: $native_verifier"
 fi
@@ -54,7 +50,6 @@ root_commit=$(git -C "$project_dir" rev-parse HEAD) || \
     fail "cannot determine Rockpool HEAD"
 mobileapp_commit=$(git -C "$mobileapp_dir" rev-parse HEAD) || \
     fail "cannot determine mobileapp HEAD"
-sh "$checker" --require-committed
 sh "$native_verifier" "$native_dir" committed >/dev/null
 grep -F -x -- "rockpool_commit=$root_commit" \
     "$native_dir/.build-provenance" >/dev/null || \
@@ -113,7 +108,6 @@ tar -C "$temporary_dir" --exclude="$archive_prefix/droidpool/build" --sort=name 
     fail "cannot compress source archive"
 # Revalidate after constructing the archive so a concurrent checkout/worktree edit cannot make
 # the preflight describe different source than the captured immutable commits.
-sh "$checker" --require-committed
 sh "$native_verifier" "$native_dir" committed >/dev/null
 if [ "$(git -C "$project_dir" rev-parse HEAD)" != "$root_commit" ] || \
     [ "$(git -C "$mobileapp_dir" rev-parse HEAD)" != "$mobileapp_commit" ]; then

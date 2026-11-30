@@ -297,14 +297,7 @@ translators once they are published.
 
 ## Validation and troubleshooting
 
-From the repository root, check the public contract and build-artifact rules:
-
-```sh
-sh libpebble3d/tests/check-contract-artifacts.sh
-```
-
-Add `--require-committed` when validating committed release source. For daemon
-JVM tests, with the same JDK and Android SDK environment as the build:
+Run daemon JVM tests with the same JDK and Android SDK environment as the build:
 
 ```sh
 cd libpebble3d/daemon
