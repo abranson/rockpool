@@ -1,3 +1,15 @@
+* Mon Nov 30 2026 Andrew Branson <github@andrewbranson.net> 2.2.0-1
+- Browse, install and manage phone plugins, including settings and permissions.
+- Support plugin web sign-in while preserving verified store provenance.
+- Support classic PebbleKit Android companion apps through Droidpool.
+- Manage Droidpool installation, pairing, updates and background operation.
+- Show optional sunrise and sunset weather pins on the watch timeline.
+- Install and start the offline GeoClue provider for current weather location names.
+- Improve store and installed-plugin pages with pulley menus and plugin icons.
+- Preload installed plugins and simplify navigation and firmware access.
+- Update Core Devices heart totals after confirmed votes.
+- Refresh translation catalogues and include Swedish and Norwegian Bokmål updates.
+
 * Fri Nov 20 2026 Andrew Branson <github@andrewbranson.net> 2.1.0-1
 - Browse, search and install from the Core Devices and Rebble appstores.
 - Choose the store for update checks and review permissions before installing.

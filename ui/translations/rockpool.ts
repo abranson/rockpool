@@ -266,7 +266,7 @@
 <context>
     <name>AppStoreClient</name>
     <message>
-        <location filename="../appstoreclient.cpp" line="598"/>
+        <location filename="../appstoreclient.cpp" line="610"/>
         <source>Could not load or update the vote. Tap to retry.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -274,72 +274,118 @@
 <context>
     <name>AppStoreDetailsPage</name>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="238"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="419"/>
         <source>Sign in to %1 in Settings to vote.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="334"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="434"/>
         <source>Description</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="357"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="457"/>
         <source>Developer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="362"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="462"/>
         <source>Version</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="77"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="137"/>
         <source>Install</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="18"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="20"/>
         <source>Needs Android AppSupport</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="19"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="21"/>
         <source>Needs PebbleKit 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="20"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="22"/>
         <source>Needs an iOS companion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="21"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="23"/>
         <source>Companion details unavailable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="55"/>
+        <source>Could not install plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="74"/>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="75"/>
+        <source>Could not read plugin state.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="121"/>
+        <source>Get Android companion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="126"/>
+        <source>Plugin settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="135"/>
         <source>Installing...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="138"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="170"/>
+        <source>Could not start plugin installation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="173"/>
+        <source>Installation did not return a result. Check Plugins before trying again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
+        <source>Watchface</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
+        <source>Watchapp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
+        <source>Needs companion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
         <source>App changes are available only when exactly one watch is paired.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="148"/>
-        <source>Install the Android companion app in AppSupport and pair Droidpool in Rockpool Settings.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="156"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="406"/>
         <source>Connect the watch to install apps.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="77"/>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="137"/>
         <source>Installed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -347,49 +393,59 @@
 <context>
     <name>AppStorePage</name>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="49"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="52"/>
         <source>Use</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="49"/>
-        <location filename="../qml/pages/AppStorePage.qml" line="61"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="52"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="64"/>
         <source>Collections</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="49"/>
-        <location filename="../qml/pages/AppStorePage.qml" line="61"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="52"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="64"/>
         <source>Categories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="55"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="58"/>
         <source>Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="108"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="64"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStorePage.qml" line="111"/>
         <source>See all</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="181"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="194"/>
         <source>All Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="214"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="194"/>
+        <source>Plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/AppStorePage.qml" line="227"/>
         <source>Needs companion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="241"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="254"/>
         <source>Search app or watchface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="249"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="263"/>
         <source>Search Results</source>
         <translation type="unfinished"></translation>
     </message>
@@ -701,93 +757,94 @@
 <context>
     <name>DroidpoolControls</name>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="37"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="49"/>
         <source>Could not read the AppSupport background setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="41"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="53"/>
         <source>Could not check whether Droidpool is installed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="55"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="67"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="75"/>
         <source>Could not change the Droidpool setting.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="62"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="74"/>
         <source>Install the bundled Droidpool update to use this switch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="99"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="112"/>
         <source>Droidpool was not uninstalled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="115"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="128"/>
         <source>Android companion apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="160"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="173"/>
         <source>Paired with this watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="174"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="187"/>
         <source>Droidpool options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="180"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="194"/>
         <source>Install Droidpool update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="121"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="134"/>
         <source>Install Droidpool in AppSupport</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="130"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="143"/>
         <source>Enable Droidpool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="131"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="144"/>
         <source>Run the companion bridge now and when AppSupport starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="153"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="166"/>
         <source>Open Droidpool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="143"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="156"/>
         <source>Could not open Droidpool.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="186"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="200"/>
         <source>Forget Droidpool pairing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="190"/>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="202"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="204"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="216"/>
         <source>Uninstall Droidpool</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="207"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="221"/>
         <source>Removing Droidpool deletes its pairing code. You will need to pair again if you reinstall it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DroidpoolControls.qml" line="218"/>
+        <location filename="../qml/pages/DroidpoolControls.qml" line="232"/>
         <source>Could not uninstall Droidpool.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1495,17 +1552,17 @@
 <context>
     <name>MainMenuPage</name>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="40"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="45"/>
         <source>Watch manager</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="46"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="51"/>
         <source>About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="52"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="57"/>
         <source>Developer tools</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1536,83 +1593,84 @@
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="30"/>
-        <location filename="../qml/pages/MainMenuPage.qml" line="428"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="453"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/MainMenuPage.qml" line="35"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="436"/>
         <source>Health history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="60"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="65"/>
         <source>Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="67"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="72"/>
         <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="220"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="225"/>
         <source>Battery %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="272"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="277"/>
         <source>Firmware %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="274"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="279"/>
         <source>Pebble update available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="276"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="281"/>
         <source>Upgrading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="303"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="308"/>
         <source>Running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="314"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="319"/>
         <source>Your Pebble smartwatch is disconnected. Please make sure it is powered on and within range.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="325"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="330"/>
         <source>Your Pebble smartwatch is in factory mode and needs to be initialized.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="334"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="339"/>
         <source>Initialize Pebble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="423"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="431"/>
         <source>Notifications</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="433"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="447"/>
         <source>Watch Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="439"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="441"/>
         <source>Watchfaces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="445"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="458"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="452"/>
-        <source>Firmware</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1830,63 +1888,369 @@
     </message>
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="14"/>
-        <source>Restart service</source>
+        <source>Plugins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="18"/>
-        <location filename="../qml/pages/PebblesPage.qml" line="112"/>
+        <source>Restart service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PebblesPage.qml" line="22"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="116"/>
         <source>Pair new watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="33"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="37"/>
         <source>Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="40"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="44"/>
         <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="47"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="51"/>
         <source>Forget watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="48"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="52"/>
         <source>Forgetting watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="75"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="79"/>
         <source>Connecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="76"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="80"/>
         <source>Negotiating…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="77"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="81"/>
         <source>Connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="78"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="82"/>
         <source>Connection failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="79"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="83"/>
         <source>Disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="103"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="107"/>
         <source>No Pebble smartwatches configured yet. Put your watch in pairing mode and pair it from here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginActionPage</name>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="37"/>
+        <source>Enter %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="43"/>
+        <source>Enter a valid number.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="45"/>
+        <source>This action needs settings that are not supported by this form.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="72"/>
+        <source>Action sent to your connected watches. Open the notification to reply.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="73"/>
+        <source>Could not send the action to a watch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="78"/>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="79"/>
+        <source>The action failed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="80"/>
+        <source>Could not read the action result.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="83"/>
+        <source>No result was received. The action may have completed; check before sending again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="134"/>
+        <source>Run action</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="138"/>
+        <source>Use on watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="141"/>
+        <source>Ask on watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="148"/>
+        <source>No text input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="161"/>
+        <source>Send action to watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="168"/>
+        <source>Open the notification on your watch to run this action. Text input uses the watch’s available reply methods.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="190"/>
+        <source>Make action available on watch?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginActionPage.qml" line="190"/>
+        <source>Run this action?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginCatalog</name>
+    <message>
+        <location filename="../qml/pages/PluginCatalog.qml" line="73"/>
+        <location filename="../qml/pages/PluginCatalog.qml" line="78"/>
+        <location filename="../qml/pages/PluginCatalog.qml" line="92"/>
+        <source>Could not read plugins.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginDetailsPage</name>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="27"/>
+        <source>Send a message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="28"/>
+        <source>Start a Codex Cloud task</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="32"/>
+        <source>Send to a chat or the destination chosen in settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="33"/>
+        <source>Start work in a cloud coding environment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="45"/>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
+        <source>Permissions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
+        <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
+        <source>Show less</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
+        <source>Read more</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="122"/>
+        <source>Enabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="130"/>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="131"/>
+        <source>Could not change plugin state.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="134"/>
+        <source>Actions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="189"/>
+        <source>Advanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="204"/>
+        <source>Source preferences</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="208"/>
+        <source>Choose which plugin provides each type of information.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="235"/>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="236"/>
+        <source>Could not change source preference.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginSettingsPage</name>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="64"/>
+        <source>Invalid plugin reply.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="65"/>
+        <source>The plugin did not reply. Check its settings before trying again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="68"/>
+        <source>Cannot open this link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="89"/>
+        <source>Web sign-in is not available for this plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="101"/>
+        <source>This plugin settings operation is not supported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="129"/>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="134"/>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="141"/>
+        <source>Could not read plugin settings updates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="168"/>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="179"/>
+        <source>Could not open plugin settings.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="177"/>
+        <source>Invalid plugin settings page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginSettingsPage.qml" line="235"/>
+        <source>Open link in browser?</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginSignInPage</name>
+    <message>
+        <location filename="../qml/pages/PluginSignInPage.qml" line="85"/>
+        <source>Sign in</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>PluginsPage</name>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="42"/>
+        <location filename="../qml/pages/PluginsPage.qml" line="44"/>
+        <source>Could not remove plugin.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="51"/>
+        <source>Add plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="59"/>
+        <source>Plugins</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="76"/>
+        <source>Remove</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="78"/>
+        <source>Removing plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="109"/>
+        <source>Built in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="109"/>
+        <source>Disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="110"/>
+        <source>Phone plugin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="110"/>
+        <source>Included with watch app</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="118"/>
+        <source>No plugins installed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/PluginsPage.qml" line="119"/>
+        <source>Pull down to add a plugin.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

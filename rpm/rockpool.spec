@@ -5,7 +5,7 @@ Name:       rockpool
 %{!?qtc_make:%define qtc_make make}
 %{?qtc_builddir:%define _builddir %qtc_builddir}
 Summary:    Support for Pebble watches in SailfishOS
-Version:    2.1.0
+Version:    2.2.0
 Release:    1
 Group:      Qt/Qt
 License:    GPLv3 and Apache-2.0
@@ -19,7 +19,7 @@ Requires:   sailfish-components-webview-qt5
 Requires:   sailfish-components-pickers-qt5
 Requires:   sailfishshare-components
 Requires:   qt5-qtsvg-plugin-imageformat-svg
-Recommends: geoclue-provider-geonames-offline
+Requires:   geoclue-provider-geonames-offline
 Recommends: sailfishsecretsdaemon-secretsplugin-common
 Provides:   libpebble3-dbus-api = 1
 Provides:   rockpool-ui-dbus-api = 1
