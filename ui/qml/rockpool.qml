@@ -14,6 +14,7 @@ ApplicationWindow {
     property alias savingAppstore: pebbles.savingAppstore
     property alias preferredAppstore: pebbles.preferredAppstore
     property alias coreAccount: coreAccountSession
+    property alias pluginCatalog: installedPlugins
     initialPage: Qt.resolvedUrl("pages/LoadingPage.qml")
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     property int curPebble: -1
@@ -33,6 +34,10 @@ ApplicationWindow {
                 activeInstallReview = null
             }
         }
+    }
+
+    PluginCatalog {
+        id: installedPlugins
     }
 
     CoreStoreAccount {
@@ -101,6 +106,10 @@ ApplicationWindow {
             }
         }
         onConnectedToServiceChanged: {
+            if (pebbles.connectedToService)
+                installedPlugins.refresh()
+            else
+                installedPlugins.reset()
             if (!pebbles.connectedToService || pebbles.count === 0) {
                 stackReloadTimer.restart()
             }

@@ -45,6 +45,7 @@ CONF_FILES +=  rockpool.png \
 
 JSM_FILES += $$files(jsm/*.manifest,true)
 JSM_FILES += $$files(jsm/*.js,true)
+JSM_FILES += $$files(jsm/*.xhtml,true)
 
 SAILJAIL_FILES = $$files(Rockpool.permission,true)
 
@@ -66,6 +67,10 @@ INSTALLS += kickstart
 watchicons.files = $$files(qml/images/watch-icons/*)
 watchicons.path = /usr/share/rockpool/qml/images/watch-icons
 INSTALLS += watchicons
+
+pluginicon.files = qml/images/icon-m-plugin.svg
+pluginicon.path = /usr/share/rockpool/qml/images
+INSTALLS += pluginicon
 
 # Default rules for deployment.
 target.path = /usr/bin

@@ -9,6 +9,7 @@ Page {
     property var pebble: null
     property bool showWatchApps: false
     property bool showWatchFaces: false
+    property bool showPlugins: false
     property bool showCategories: false
     property bool enableCategories: true
     property string grpName: ""
@@ -20,12 +21,14 @@ Page {
     AppStoreClient {
         id: client
 
-        hardwarePlatform: pebble.hardwarePlatform
+        hardwarePlatform: pebble ? pebble.hardwarePlatform : ""
         enableCategories: root.enableCategories
     }
 
     function fetchHome() {
-        if (showWatchApps) {
+        if (showPlugins) {
+            client.fetchHome(AppStoreClient.TypePlugin)
+        } else if (showWatchApps) {
             client.fetchHome(AppStoreClient.TypeWatchapp)
         } else {
             client.fetchHome(AppStoreClient.TypeWatchface)
@@ -36,7 +39,7 @@ Page {
         if (root.link) {
             client.fetchLink(link)
         } else if (root.search) {
-            client.search(root.search, root.showWatchApps ? AppStoreClient.TypeWatchapp : AppStoreClient.TypeWatchface);
+            client.search(root.search, root.showPlugins ? AppStoreClient.TypePlugin : root.showWatchApps ? AppStoreClient.TypeWatchapp : AppStoreClient.TypeWatchface);
         } else {
             root.fetchHome()
         }
@@ -48,7 +51,7 @@ Page {
             MenuItem {
                 text: qsTr("Use")+" "+(showCategories ? qsTr("Collections") : qsTr("Categories"))
                 onClicked: showCategories=!showCategories
-                enabled: client.enableCategories && showWatchApps
+                enabled: client.enableCategories && showWatchApps && !showPlugins
                 visible: enabled
             }
             MenuItem {
@@ -58,7 +61,7 @@ Page {
         }
 
         header: PageHeader {
-            title: root.grpName || (root.showCategories ? qsTr("Categories") : qsTr("Collections"))
+            title: root.grpName || (root.showPlugins ? qsTr("Plugins") : root.showCategories ? qsTr("Categories") : qsTr("Collections"))
             description: root.storeSource === AppStoreClient.CoreDevices ? "Core Devices" : "Rebble"
         }
 
@@ -119,6 +122,7 @@ Page {
                                    pebble: root.pebble,
                                    storeSource: root.storeSource,
                                    showWatchApps: root.showWatchApps,
+                                   showPlugins: root.showPlugins,
                                    link: client.model.groupLink(section),
                                    grpName: client.model.groupName(section),
                                    enableCategories: false
@@ -144,7 +148,7 @@ Page {
                             // The page and query were set from the search to indicate an active search pagination.
                             var query = client.model.linkQuery(client.model.links[index]);
                             if (query) {
-                                client.search(query, root.showWatchApps ? AppStoreClient.TypeWatchapp : AppStoreClient.TypeWatchface, client.model.linkPage(client.model.links[index]));
+                                client.search(query, root.showPlugins ? AppStoreClient.TypePlugin : root.showWatchApps ? AppStoreClient.TypeWatchapp : AppStoreClient.TypeWatchface, client.model.linkPage(client.model.links[index]));
                             } else {
                                 client.fetchLink(client.model.links[index]);
                             }
@@ -165,6 +169,10 @@ Page {
 
                 AnimatedImage {
                     id: appIcon
+
+                    width: Theme.iconSizeLarge
+                    height: Theme.iconSizeLarge
+                    fillMode: Image.PreserveAspectFit
                     anchors.verticalCenter: parent.verticalCenter
                     source: model.icon
                     asynchronous: true
@@ -172,13 +180,18 @@ Page {
 
                 Column {
                     id: delegateColumn
+
+                    width: delegateRow.width - appIcon.width - delegateRow.spacing
                     Label {
+                        width: parent.width
                         text: model.name
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
                     }
                     Label {
-                        text: showCategories ? (model.collection ? model.collection : qsTr("All Apps")) : model.category
+                        width: parent.width
+                        elide: Text.ElideRight
+                        text: model.isPlugin ? qsTr("Plugin") : showCategories ? (model.collection ? model.collection : qsTr("All Apps")) : model.category
                     }
                     Row {
                         spacing: Theme.paddingSmall
@@ -191,28 +204,28 @@ Page {
                         Image {
                             id: tickIcon
                             source: "image://theme/icon-s-installed"
-                            visible: root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid)
+                            visible: root.pebble && (root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid))
                             Connections {
-                                target: root.pebble.installedApps
+                                target: root.pebble ? root.pebble.installedApps : null
                                 onChanged: {
-                                    tickIcon.visible = root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid)
+                                    tickIcon.visible = root.pebble && (root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid))
                                 }
                             }
 
                             Connections {
-                                target: root.pebble.installedWatchfaces
+                                target: root.pebble ? root.pebble.installedWatchfaces : null
                                 onChanged: {
-                                    tickIcon.visible = root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid)
+                                    tickIcon.visible = root.pebble && (root.pebble.installedApps.containsApp(model.storeId, model.uuid) || root.pebble.installedWatchfaces.containsApp(model.storeId, model.uuid))
                                 }
                             }
                         }
                         Image {
                             source: "image://theme/icon-s-high-importance"
-                            visible: model.companion
+                            visible: model.companion && !model.isPlugin
                         }
                         Label {
                             text: qsTr("Needs companion")
-                            visible: model.companion
+                            visible: model.companion && !model.isPlugin
                         }
                     }
                     Separator {
@@ -246,6 +259,7 @@ Page {
                                storeSource: root.storeSource,
                                search: text,
                                showWatchApps: root.showWatchApps,
+                               showPlugins: root.showPlugins,
                                grpName: qsTr("Search Results"),
                                enableCategories: false
                            });

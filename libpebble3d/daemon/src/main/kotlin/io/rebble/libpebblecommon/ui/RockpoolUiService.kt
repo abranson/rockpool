@@ -497,6 +497,74 @@ internal class RockpoolUiService(
         override fun ListWatches(): List<DBusPath> =
             synchronized(exported) { exported.values.map { DBusPath(it.path) } }
 
+        override fun ListPlugins(): String {
+            requireRockpoolUi()
+            return RockpoolPlugins.list(libPebble)
+        }
+
+        override fun InstallPlugin(storeId: String): String {
+            val owner = requireRockpoolUi()
+            return RockpoolPlugins.installAsync(libPebble, storeId, owner, scope, { pbw ->
+                libPebble.reviewPbwPermissions(pbw, this@RockpoolUiService::reviewInstall)
+            }) { operation, result ->
+                emitSignal(RockpoolManager.PluginInstallChanged(
+                    MANAGER_PATH, operation, "finished", result,
+                ))
+            }
+        }
+
+        override fun GetPluginInstallStatus(operation: String): String {
+            val owner = requireRockpoolUi()
+            return RockpoolPlugins.installStatus(operation, owner)
+        }
+
+        override fun RemovePlugin(uuid: String): Boolean {
+            requireRockpoolUi()
+            return RockpoolPlugins.remove(libPebble, uuid)
+        }
+
+        override fun SetPluginEnabled(uuid: String, enabled: Boolean): Boolean {
+            requireRockpoolUi()
+            return RockpoolPlugins.setEnabled(libPebble, uuid, enabled)
+        }
+
+        override fun InvokePluginAction(uuid: String, action: String, argsJson: String): String {
+            requireRockpoolUi()
+            return RockpoolPlugins.invoke(libPebble, uuid, action, argsJson)
+        }
+
+        override fun SendPluginActionToWatch(uuid: String, action: String, argsJson: String, inputArg: String): Boolean {
+            requireRockpoolUi()
+            return RockpoolPlugins.sendToWatch(libPebble, uuid, action, argsJson, inputArg)
+        }
+
+        override fun OpenPluginConfig(uuid: String): String {
+            val owner = requireRockpoolUi()
+            return RockpoolPlugins.openConfig(libPebble, uuid, owner) { token ->
+                emitSignal(RockpoolManager.PluginConfigEventsChanged(MANAGER_PATH, token))
+            }
+        }
+
+        override fun PluginConfigMessage(token: String, message: String): String {
+            val owner = requireRockpoolUi()
+            return RockpoolPlugins.configMessage(libPebble, token, message, owner)
+        }
+
+        override fun ReadPluginConfigEvents(token: String): String {
+            val owner = requireRockpoolUi()
+            return RockpoolPlugins.readConfigEvents(libPebble, token, owner)
+        }
+
+        override fun ClosePluginConfig(token: String) {
+            val owner = requireRockpoolUi()
+            RockpoolPlugins.closeConfig(libPebble, token, owner)
+        }
+
+        override fun SetPreferredPluginSource(category: String, item: String, uuid: String): Boolean {
+            requireRockpoolUi()
+            return RockpoolPlugins.setPreferredSource(libPebble, category, item, uuid)
+        }
+
         override fun StartScan() {
             // Refresh the bonded set first, so already-paired / dual-mode-misreporting watches
             // stay out of the fresh scan results (see updateScanResults).
@@ -709,7 +777,7 @@ internal class RockpoolUiService(
         try {
             // Fails while rockpoold still owns the name: intentional, rockpoold keeps priority.
             conn.requestBusName(BUS_NAME)
-            installReviews.watchUiOwner(conn)
+            installReviews.watchUiOwner(conn, RockpoolPlugins::closeOwner)
             conn.exportObject(MANAGER_PATH, manager)
             synchronized(exported) {
                 exported.values.forEach { conn.exportObject(it.path, it.obj) }
@@ -750,6 +818,7 @@ internal class RockpoolUiService(
         }
         if (!detached) return
         installReviews.disconnected(conn)
+        runCatching { conn.getDBusOwnerName("org.rockpool.UI") }.getOrNull()?.let(RockpoolPlugins::closeOwner)
         runCatching { conn.disconnect() }
         logger.w { "org.rockpool session-bus connection lost; reconnecting" }
         ensureConnection()

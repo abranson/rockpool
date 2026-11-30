@@ -2,6 +2,8 @@
 
 #include <QDebug>
 #include <QRegularExpression>
+#include <QUrl>
+#include <QUrlQuery>
 
 
 ApplicationsModel::ApplicationsModel(QObject *parent):
@@ -32,6 +34,8 @@ QVariant ApplicationsModel::data(const QModelIndex &index, int role) const
         return m_apps.at(index.row())->version();
     case RoleIsWatchFace:
         return m_apps.at(index.row())->isWatchFace();
+    case RoleIsPlugin:
+        return m_apps.at(index.row())->isPlugin();
     case RoleIsSystemApp:
         return m_apps.at(index.row())->isSystemApp();
     case RoleHasSettings:
@@ -75,6 +79,7 @@ QHash<int, QByteArray> ApplicationsModel::roleNames() const
     roles.insert(RoleVendor, "vendor");
     roles.insert(RoleVersion, "version");
     roles.insert(RoleIsWatchFace, "isWatchFace");
+    roles.insert(RoleIsPlugin, "isPlugin");
     roles.insert(RoleIsSystemApp, "isSystemApp");
     roles.insert(RoleHasSettings, "hasSettings");
     roles.insert(RoleDescription, "description");
@@ -409,6 +414,26 @@ void AppItem::setIsSystemApp(bool isSystemApp)
 void AppItem::setHasSettings(bool hasSettings)
 {
     m_hasSettings = hasSettings;
+}
+
+void AppItem::setAndroidCompanionUrl(const QString &url)
+{
+    const QUrl source(url, QUrl::StrictMode);
+    const bool playStore = (source.scheme() == QStringLiteral("https") || source.scheme() == QStringLiteral("http"))
+        && source.host() == QStringLiteral("play.google.com") && source.path() == QStringLiteral("/store/apps/details");
+    const bool market = source.scheme() == QStringLiteral("market")
+        && source.host() == QStringLiteral("details") && source.path().isEmpty();
+    QString marketUrl;
+    if (source.isValid() && (playStore || market)) {
+        const QString package = QUrlQuery(source).queryItemValue(QStringLiteral("id"), QUrl::FullyDecoded);
+        static const QRegularExpression packageName(QStringLiteral("\\A[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)+\\z"));
+        if (packageName.match(package).hasMatch())
+            marketUrl = QStringLiteral("market://details?id=") + package;
+    }
+    if (m_androidCompanionMarketUrl != marketUrl) {
+        m_androidCompanionMarketUrl = marketUrl;
+        emit androidCompanionMarketUrlChanged();
+    }
 }
 
 void AppItem::setCompanion(bool companion)

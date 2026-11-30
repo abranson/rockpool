@@ -34,6 +34,18 @@ interface RockpoolManager : DBusInterface {
     fun SetAppPermission(uuid: String, key: String, granted: Boolean): Boolean
     fun Version(): String
     fun ListWatches(): List<DBusPath>
+    fun ListPlugins(): String
+    fun InstallPlugin(storeId: String): String
+    fun GetPluginInstallStatus(operation: String): String
+    fun RemovePlugin(uuid: String): Boolean
+    fun SetPluginEnabled(uuid: String, enabled: Boolean): Boolean
+    fun InvokePluginAction(uuid: String, action: String, argsJson: String): String
+    fun SendPluginActionToWatch(uuid: String, action: String, argsJson: String, inputArg: String): Boolean
+    fun OpenPluginConfig(uuid: String): String
+    fun PluginConfigMessage(token: String, message: String): String
+    fun ReadPluginConfigEvents(token: String): String
+    fun ClosePluginConfig(token: String)
+    fun SetPreferredPluginSource(category: String, item: String, uuid: String): Boolean
 
     // BLE pairing has to go through the daemon (JustWorks agent + PPoGATT), not the
     // system Bluetooth settings — these back the UI's pairing page. rockpoold never
@@ -63,6 +75,9 @@ interface RockpoolManager : DBusInterface {
     fun ForgetWatch(address: String)
 
     class PreferredAppstoreChanged(path: String, source: String) : DBusSignal(path, source)
+    class PluginConfigEventsChanged(path: String, token: String) : DBusSignal(path, token)
+    class PluginInstallChanged(path: String, operation: String, status: String, result: String) :
+        DBusSignal(path, operation, status, result)
     class PebblesChanged(path: String) : DBusSignal(path)
     class ScanningChanged(path: String, scanning: Boolean) : DBusSignal(path, scanning)
     class ScanResultsChanged(path: String) : DBusSignal(path)

@@ -124,12 +124,13 @@ void AppStoreClient::fetchHome(Type type)
 
     QUrlQuery query;
     query.addQueryItem("firmware_version", "3");
-    if (!m_hardwarePlatform.isEmpty()) {
+    if (type != TypePlugin && !m_hardwarePlatform.isEmpty()) {
         query.addQueryItem("hardware", m_hardwarePlatform);
         query.addQueryItem("filter_hardware", "true");
     }
 
-    const QString section = type == TypeWatchface ? QStringLiteral("watchfaces")
+    const QString section = type == TypePlugin ? QStringLiteral("plugins")
+        : type == TypeWatchface ? QStringLiteral("watchfaces")
         : m_source == CoreDevices ? QStringLiteral("watchapps-and-companions") : QStringLiteral("apps");
     QUrl storeUrl = storeOrigin(m_source).resolved(QUrl(QStringLiteral("/api/v1/home/") + section));
     storeUrl.setQuery(query);
@@ -395,10 +396,11 @@ void AppStoreClient::search(const QString &searchString, Type type, int page)
     request.setRawHeader("X-Algolia-API-Key", core ? "0b83b4f8e4e8e9793d2f1f93c21894aa"
                                                  : "252f4938082b8693a8a9fc0157d1d24f");
 
-    const QString typeTag = type == TypeWatchface ? QStringLiteral("watchface") : QStringLiteral("watchapp");
+    const QString typeTag = type == TypePlugin ? QStringLiteral("plugin")
+        : type == TypeWatchface ? QStringLiteral("watchface") : QStringLiteral("watchapp");
     QJsonArray tags;
     tags.append(typeTag);
-    if (core && !m_hardwarePlatform.isEmpty())
+    if (core && type != TypePlugin && !m_hardwarePlatform.isEmpty())
         tags.append(m_hardwarePlatform);
     QJsonObject json;
     json.insert("query", searchString);
@@ -441,10 +443,12 @@ static void setCompanionMetadata(AppItem *item, const QVariant &value)
         // Search results omit required and PebbleKit version. Fetch details before installation.
         const bool present = value.toString() != QStringLiteral("00") && !value.toString().isEmpty();
         item->setCompanionRequirement(present, present ? AppItem::UnknownCompanion : AppItem::NoCompanionRequired);
+        item->setAndroidCompanionUrl(QString());
         return;
     }
     const QVariantMap companions = value.toMap();
     const QVariantMap android = companions.value(QStringLiteral("android")).toMap();
+    item->setAndroidCompanionUrl(android.value(QStringLiteral("url")).toString());
     const QVariantMap ios = companions.value(QStringLiteral("ios")).toMap();
     AppItem::CompanionRequirement requirement = AppItem::NoCompanionRequired;
     if (!android.isEmpty() && android.value(QStringLiteral("required"), true).toBool()) {
@@ -468,6 +472,7 @@ AppItem* AppStoreClient::parseAppItem(const QVariantMap &map, Source source)
     item->setVendor(map.value("author").toString());
     item->setVersion(map.value("latest_release").toMap().value("version", map.value("version")).toString());
     item->setIsWatchFace(map.value("type").toString() == "watchface");
+    item->setIsPlugin(map.value("type").toString() == "plugin");
     const QVariantList headerImages = map.value("header_images").toList();
     if (!headerImages.isEmpty())
         item->setHeaderImage(headerImages.first().toMap().value("orig").toString());

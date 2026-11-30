@@ -32,6 +32,14 @@ Available workflows include:
 - Health history and settings, Quiet Time, profile switching and developer tools.
 
 Availability depends on the watch, transport and healthy platform services.
+The **Plugins** page manages phone plugins from the Core store, their settings,
+permissions, actions and preferred data sources. Phone-only plugins can be
+installed without a connected watch. **Send action to watch** creates a notification
+whose action uses the watch's available reply methods; it does not add the
+official app's voice assistant. Trusted store plugins can request web sign-in in
+an isolated private browser session. Plugins run in Rockpool's background service
+and do not require Droidpool.
+
 Health history and several settings are shared across the account; they do not
 represent independent per-watch data. App installation, removal and ordering
 currently require exactly one paired watch; independent ordering for multiple

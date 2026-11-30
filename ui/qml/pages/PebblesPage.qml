@@ -11,6 +11,10 @@ Page {
         }
         PullDownMenu {
             MenuItem {
+                text: qsTr("Plugins")
+                onClicked: pageStack.push(Qt.resolvedUrl("PluginsPage.qml"), {pebble: rockPool.getCurPebble()})
+            }
+            MenuItem {
                 text: qsTr("Restart service")
                 onClicked: rockPool.restartService()
             }

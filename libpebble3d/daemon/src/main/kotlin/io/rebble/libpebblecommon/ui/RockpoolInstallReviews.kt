@@ -51,9 +51,10 @@ internal class RockpoolInstallReviews {
         val answer = CompletableDeferred<Map<String, Boolean>?>()
     }
 
-    fun watchUiOwner(connection: DBusConnection) {
+    fun watchUiOwner(connection: DBusConnection, onOwnerLost: (String) -> Unit = {}) {
         connection.addSigHandler(DBus.NameOwnerChanged::class.java) { event ->
             if (event.source == BUS && event.path == BUS_PATH && event.name == UI_SERVICE) {
+                if (event.oldOwner.isNotEmpty() && event.newOwner.isEmpty()) onOwnerLost(event.oldOwner)
                 pending?.takeIf { it.connection === connection && it.owner == event.oldOwner }?.answer?.complete(null)
             }
         }

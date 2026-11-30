@@ -291,6 +291,16 @@
     "allPublicMethods": true
   },
   {
+    "name": "io.rebble.libpebblecommon.ui.RockpoolManager$PluginConfigEventsChanged",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "io.rebble.libpebblecommon.ui.RockpoolManager$PluginInstallChanged",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
+  },
+  {
     "name": "io.rebble.libpebblecommon.ui.RockpoolManager$PebblesChanged",
     "allDeclaredConstructors": true,
     "allPublicMethods": true

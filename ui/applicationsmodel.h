@@ -23,10 +23,12 @@ class AppItem: public QObject
     Q_PROPERTY(QString category MEMBER m_category CONSTANT)
     Q_PROPERTY(QString collection MEMBER m_collection CONSTANT)
     Q_PROPERTY(bool isWatchFace MEMBER m_isWatchFace NOTIFY isWatchFaceChanged)
+    Q_PROPERTY(bool isPlugin MEMBER m_isPlugin CONSTANT)
     Q_PROPERTY(bool isSystemApp MEMBER m_isSystemApp CONSTANT)
     Q_PROPERTY(bool hasSettings MEMBER m_hasSettings CONSTANT)
     Q_PROPERTY(bool companion MEMBER m_companion NOTIFY companionChanged)
     Q_PROPERTY(int companionRequirement READ companionRequirement NOTIFY companionChanged)
+    Q_PROPERTY(QString androidCompanionMarketUrl READ androidCompanionMarketUrl NOTIFY androidCompanionMarketUrlChanged)
 
     Q_PROPERTY(QString groupId READ groupId NOTIFY groupIdChanged)
     Q_PROPERTY(QString groupKind READ groupKind NOTIFY groupKindChanged)
@@ -54,12 +56,15 @@ public:
     QStringList screenshotImages() const;
     QString headerImage() const;
     bool isWatchFace() const;
+    bool isPlugin() const { return m_isPlugin; }
     bool isSystemApp() const;
     bool hasSettings() const;
     bool companion() const;
     enum CompanionRequirement { NoCompanionRequired, ClassicAndroid, UnsupportedAndroid, IosOnly, UnknownCompanion };
     Q_ENUM(CompanionRequirement)
     int companionRequirement() const { return m_companionRequirement; }
+    QString androidCompanionMarketUrl() const { return m_androidCompanionMarketUrl; }
+    void setAndroidCompanionUrl(const QString &url);
     QString category() const;
     QString collection() const;
 
@@ -84,6 +89,7 @@ public:
     void setScreenshotImages(const QStringList &screenshotImages);
     void setHeaderImage(const QString &headerImage);
     void setIsWatchFace(bool isWatchFace);
+    void setIsPlugin(bool isPlugin) { m_isPlugin = isPlugin; }
     void setIsSystemApp(bool isSystemApp);
     void setHasSettings(bool hasSettings);
     void setCompanion(bool companion);
@@ -115,6 +121,7 @@ signals:
     void changeLogChanged();
     void latestChanged();
     void companionChanged();
+    void androidCompanionMarketUrlChanged();
     void compatibilityChanged();
 
 private:
@@ -130,10 +137,12 @@ private:
     QString m_collection;
     QStringList m_screenshotImages;
     bool m_isWatchFace = false;
+    bool m_isPlugin = false;
     bool m_isSystemApp = false;
     bool m_hasSettings = false;
     bool m_companion = false;
     CompanionRequirement m_companionRequirement = NoCompanionRequired;
+    QString m_androidCompanionMarketUrl;
 
     QHash<GroupKind,QString> m_groupIds;
     GroupKind m_groupKind;
@@ -161,6 +170,7 @@ public:
         RoleVendor,
         RoleVersion,
         RoleIsWatchFace,
+        RoleIsPlugin,
         RoleIsSystemApp,
         RoleHasSettings,
         RoleDescription,

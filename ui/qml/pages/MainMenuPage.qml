@@ -27,6 +27,11 @@ Page {
     SilicaFlickable {
         PullDownMenu {
             MenuItem {
+                text: qsTr("Plugins")
+                visible: !root.pebble || !root.pebble.connected || root.pebble.recovery || root.pebble.upgradingFirmware
+                onClicked: pageStack.push(Qt.resolvedUrl("PluginsPage.qml"), {pebble: rockPool.getCurPebble()})
+            }
+            MenuItem {
                 text: qsTr("Health history")
                 visible: root.pebble && !root.pebble.connected
                 onClicked: pageStack.push(
@@ -233,7 +238,7 @@ Page {
                             height: firmwareAvailableContent.height
                             visible: root.pebble.softwareVersion.length > 0 || updateAvailable
                                      || root.pebble.upgradingFirmware
-                            enabled: updateAvailable
+                            enabled: root.pebble.connected && !root.pebble.recovery && !root.pebble.upgradingFirmware
                             onClicked: pageStack.push(Qt.resolvedUrl("FirmwareUpgradePage.qml"), {
                                                           pebble: root.pebble
                                                       })
@@ -358,7 +363,8 @@ Page {
 
                                     width: Theme.iconSizeMedium
                                     height: width
-                                    source: "image://theme/" + model.icon
+                                    source: model.icon === "plugin" ? Qt.resolvedUrl("../images/icon-m-plugin.svg")
+                                                                   : "image://theme/" + model.icon
                                     anchors.verticalCenter: parent.verticalCenter
                                 }
                                 Label {
@@ -373,8 +379,10 @@ Page {
                                 var options = {}
                                 options["pebble"] = root.pebble
                                 var modelItem = mainMenuModel.get(index)
-                                options["showWatchApps"] = modelItem.showWatchApps
-                                options["showWatchFaces"] = modelItem.showWatchFaces
+                                if (modelItem.showWatchApps !== undefined)
+                                    options["showWatchApps"] = modelItem.showWatchApps
+                                if (modelItem.showWatchFaces !== undefined)
+                                    options["showWatchFaces"] = modelItem.showWatchFaces
                                 pageStack.push(Qt.resolvedUrl(model.page), options)
                             }
                         }
@@ -429,16 +437,21 @@ Page {
                                  page: "HealthHistoryPage.qml"
                              })
         mainMenuModel.append({
+                                 icon: "icon-m-watch",
+                                 text: qsTr("Watchfaces"),
+                                 page: "InstalledAppsPage.qml",
+                                 showWatchFaces: true
+                             })
+        mainMenuModel.append({
                                  icon: "icon-m-toy",
                                  text: qsTr("Watch Apps"),
                                  page: "InstalledAppsPage.qml",
                                  showWatchApps: true
                              })
         mainMenuModel.append({
-                                 icon: "icon-m-watch",
-                                 text: qsTr("Watchfaces"),
-                                 page: "InstalledAppsPage.qml",
-                                 showWatchFaces: true
+                                 icon: "plugin",
+                                 text: qsTr("Plugins"),
+                                 page: "PluginsPage.qml"
                              })
         mainMenuModel.append({
                                  icon: "icon-m-developer-mode",
@@ -447,11 +460,6 @@ Page {
                                  showWatchFaces: true
                              })
 
-        mainMenuModel.append({
-                                 icon: "icon-m-up",
-                                 text: qsTr("Firmware"),
-                                 page: "FirmwareUpgradePage.qml"
-                             })
     }
 
     PebbleModels {

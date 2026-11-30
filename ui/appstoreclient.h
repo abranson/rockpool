@@ -29,7 +29,8 @@ public:
     enum Source { Rebble, CoreDevices };
     enum Type {
         TypeWatchapp,
-        TypeWatchface
+        TypeWatchface,
+        TypePlugin
     };
 
     explicit AppStoreClient(QObject *parent = 0);
