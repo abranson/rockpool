@@ -80,7 +80,7 @@ private:
     AppItem *parseAppItem(const QVariantMap &map, Source source);
     void setBusy(bool busy);
     void requestVote(AppItem *app, bool change);
-    void finishVote(quint64 epoch, const QVariantMap &result, bool success);
+    void finishVote(quint64 epoch, const QVariantMap &result, bool success, bool change = false);
 
 private:
     QPointer<AppItem> m_voteApp;

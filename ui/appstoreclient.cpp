@@ -569,7 +569,7 @@ void AppStoreClient::requestVote(AppItem *app, bool change)
     QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(
         QDBusConnection::sessionBus().asyncCall(message), this);
     connect(watcher, &QDBusPendingCallWatcher::finished, this,
-            [this, watcher, epoch]() {
+            [this, watcher, epoch, change]() {
         QDBusPendingReply<QDBusObjectPath> reply = *watcher;
         watcher->deleteLater();
         if (epoch != m_voteEpoch)
@@ -581,14 +581,14 @@ void AppStoreClient::requestVote(AppItem *app, bool change)
         }
         RockpoolOperation *operation = new RockpoolOperation(reply.value(), this);
         connect(operation, &RockpoolOperation::completed, this,
-                [this, operation, epoch](bool success) {
-            finishVote(epoch, operation->result(), success);
+                [this, operation, epoch, change](bool success) {
+            finishVote(epoch, operation->result(), success, change);
             operation->deleteLater();
         });
     });
 }
 
-void AppStoreClient::finishVote(quint64 epoch, const QVariantMap &result, bool success)
+void AppStoreClient::finishVote(quint64 epoch, const QVariantMap &result, bool success, bool change)
 {
     if (epoch != m_voteEpoch)
         return;
@@ -597,8 +597,15 @@ void AppStoreClient::finishVote(quint64 epoch, const QVariantMap &result, bool s
     m_voteReady = success && m_voteApp && result.contains("voted")
         && result.contains("hearts") && result.value("hearts").toInt() >= 0;
     if (m_voteReady) {
-        m_voted = result.value("voted").toBool();
-        m_voteApp->setHearts(result.value("hearts").toInt());
+        const bool voted = result.value("voted").toBool();
+        int hearts = result.value("hearts").toInt();
+        // Core can confirm the new vote while its listing total is still unchanged.
+        if (change && sourceOf(m_voteApp->storeId()) == CoreDevices && voted != m_voted
+                && hearts == m_voteApp->hearts()) {
+            hearts = voted ? hearts + 1 : qMax(0, hearts - 1);
+        }
+        m_voted = voted;
+        m_voteApp->setHearts(hearts);
     } else {
         m_voteError = tr("Could not load or update the vote. Tap to retry.");
     }
