@@ -8,6 +8,9 @@ AndroidKeyStore and the pairing code is the unpadded base64url encoding of the
 first 16 bytes of SHA-256 over the certificate DER followed by a private random
 16-byte token.
 
+The APK version identifies the Droidpool API. Bump both `versionName` and
+`versionCode` in the Android manifest only when that API changes.
+
 The service uses legacy PebbleKit broadcast actions and emits RECEIVE,
 RECEIVE_ACK and RECEIVE_NACK using the standard extras. It currently sends
 legacy broadcasts without a package restriction because arbitrary UUID apps

@@ -33,4 +33,8 @@ if [ "${DROIDPOOL_RELEASE:-0}" = 1 ]; then APK="$OUT/droidpool-release.apk"; els
 sha256sum "$APK"
 
 # The Sailfish SDK consumes the verified APK without the Android toolchain.
+"$BT/aapt2" dump badging "$APK" > "$OUT/badging.txt"
+sed -n "s/^package: .* versionName='\([^']*\)'.*/\1/p" "$OUT/badging.txt" > "$OUT/Droidpool.version"
+test -s "$OUT/Droidpool.version"
+install -D -m 0644 "$OUT/Droidpool.version" "$ROOT/../rpm/droidpool/Droidpool.version"
 install -D -m 0644 "$APK" "$ROOT/../rpm/droidpool/Droidpool.apk"

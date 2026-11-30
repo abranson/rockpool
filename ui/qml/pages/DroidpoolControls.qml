@@ -7,6 +7,10 @@ Column {
 
     property bool active
     property bool installed
+    property string installedVersion
+    readonly property bool updateAvailable: installed && installedVersion.length > 0
+                                            && bundledDroidpoolVersion.length > 0
+                                            && installedVersion !== bundledDroidpoolVersion
     property bool paired
     property bool savingPairing
     property bool backgroundAllowed
@@ -24,11 +28,19 @@ Column {
     function refresh() {
         if (busy) return
         var request = ++revision
+        installedVersion = ""
         policyReady = false
         apkd.call("getAppSize", [packageName], function(sizes) {
             if (request !== revision) return
             installed = sizes[0] > 0
             if (installed) {
+                var main = activity("android.intent.action.MAIN", "MainActivity")
+                apkd.call("queryIntent", main, function(matches) {
+                    if (request !== revision || !matches.length) return
+                    var app = matches[0]
+                    if (app[0] === packageName && app[1] === main[4] && typeof app[3] === "string")
+                        installedVersion = app[3]
+                })
                 apkd.call("getAppStartOnBootup", [packageName], function(allowed) {
                     if (request !== revision) return
                     backgroundAllowed = allowed
@@ -59,7 +71,8 @@ Column {
         apkd.call("queryIntent", intent, function(matches) {
             if (!matches.length) {
                 busy = false
-                error = qsTr("Install the bundled Droidpool update to use this switch.")
+                error = updateAvailable ? qsTr("Install the bundled Droidpool update to use this switch.")
+                                        : qsTr("Could not change the Droidpool setting.")
                 return
             }
             apkd.call("setAppStartOnBootup", [packageName, allow], function() {
@@ -177,6 +190,7 @@ Column {
 
         menu: ContextMenu {
             MenuItem {
+                visible: root.updateAvailable
                 text: qsTr("Install Droidpool update")
                 onClicked: Qt.openUrlExternally("file:///usr/share/rockpool/Droidpool.apk")
             }

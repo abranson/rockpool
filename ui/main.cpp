@@ -1,3 +1,4 @@
+#include <QFile>
 #include <QFileInfo>
 #include <QtQuick>
 
@@ -73,6 +74,10 @@ int main(int argc, char *argv[])
             QFileInfo::exists(QStringLiteral("/usr/lib/systemd/system/appsupport@.service"))
             || QFileInfo::exists(QStringLiteral("/usr/lib/systemd/system/aliendalvik.service"))
             || QFileInfo::exists(QStringLiteral("/usr/bin/apkd-install"));
+    QFile versionFile(QStringLiteral("/usr/share/rockpool/Droidpool.version"));
+    const QString bundledVersion = versionFile.open(QIODevice::ReadOnly)
+            ? QString::fromUtf8(versionFile.readAll()).trimmed() : QString();
+    view->rootContext()->setContextProperty("bundledDroidpoolVersion", bundledVersion);
     view->rootContext()->setContextProperty("appSupportInstalled", appSupportInstalled);
     view->rootContext()->setContextProperty("uiActivation", &activation);
     view->rootContext()->setContextProperty("version", QStringLiteral(VERSION));
