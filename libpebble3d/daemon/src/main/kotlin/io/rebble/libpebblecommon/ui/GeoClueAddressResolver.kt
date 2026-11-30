@@ -96,7 +96,7 @@ internal class DbusGeoClueReverseSource(
                 service,
                 path,
                 GeoClueClientLifecycle::class.java,
-                false,
+                true,
             )
             lifecycle.AddReference()
             try {
@@ -104,7 +104,7 @@ internal class DbusGeoClueReverseSource(
                     service,
                     path,
                     GeoClueReverseGeocode::class.java,
-                    false,
+                    true,
                 ).PositionToAddress(
                     latitude = coordinates.latitude,
                     longitude = coordinates.longitude,
