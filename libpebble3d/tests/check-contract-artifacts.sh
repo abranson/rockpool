@@ -3980,8 +3980,8 @@ require_fixed 'canInstallCandidate: appInstallationAllowed && app !== null && !r
     "$app_upgrade_page" 'null-safe install candidate'
 require_fixed 'enabled: root.canInstallCandidate && !installing' \
     "$app_upgrade_page" 'application-upgrade guard'
-require_fixed 'property bool appInstallationAllowed: appMutationsAllowed && pebble && pebble.connected' \
-    "$app_store_details_page" 'connected-watch application-install gate'
+require_fixed 'property bool appInstallationAllowed: app && (app.isPlugin || (appMutationsAllowed && pebble && pebble.connected))' \
+    "$app_store_details_page" 'connected-watch application-install gate with phone plugin support'
 require_fixed 'enabled: root.appInstallationAllowed && !installed && !installing && !root.companionBlocked' \
     "$app_store_details_page" 'application-install guard'
 require_fixed 'property bool appInstallationAllowed: appMutationsAllowed && pebble && pebble.connected' \
