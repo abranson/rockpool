@@ -17,6 +17,8 @@ interface RockpoolManager : DBusInterface {
     fun RevokeAppFolder(uuid: String, scope: String): Boolean
     fun AnswerInstallReview(token: String, decisionsJson: String): Boolean
     fun GetWeatherPinsEnabled(): Boolean
+    fun GetDictationEnabled(): Boolean
+    fun SetDictationEnabled(enabled: Boolean): Boolean
     fun SetWeatherPinsEnabled(enabled: Boolean): Boolean
     fun GetDroidpoolWatch(): String
     fun SetDroidpoolPairing(address: String, code: String): Boolean

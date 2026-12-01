@@ -8,6 +8,11 @@ Page {
     property string dictationState: "loading"
     property string detail
     property int requestGeneration
+    property bool dictationEnabled: true
+    property bool settingsLoaded
+    property bool saving
+    property string speechLanguage
+    property string speechModel
 
     DBusInterface {
         id: bus
@@ -15,6 +20,16 @@ Page {
         service: "org.freedesktop.DBus"
         path: "/org/freedesktop/DBus"
         iface: "org.freedesktop.DBus"
+        propertiesEnabled: false
+        signalsEnabled: false
+    }
+
+    DBusInterface {
+        id: manager
+
+        service: "org.rockpool"
+        path: "/org/rockpool/Manager"
+        iface: "org.rockpool.Manager"
         propertiesEnabled: false
         signalsEnabled: false
     }
@@ -71,6 +86,40 @@ Page {
         }
     }
 
+    function entryDisplay(entries, id) {
+        if (!id || !entries || typeof entries !== "object")
+            return id || ""
+        var entry = entries[id]
+        return Array.isArray(entry) && entry.length > 1 && entry[1] ? entry[1] : id
+    }
+
+    function readSpeechProperties(generation, models) {
+        if (!current(generation)) return
+        var languageSent = speech.typedCall("Get", [
+            {type: "s", value: "org.mkiol.Speech"},
+            {type: "s", value: "DefaultSttLang"}
+        ], function(language) {
+            if (!current(generation)) return
+            var modelSent = speech.typedCall("Get", [
+                {type: "s", value: "org.mkiol.Speech"},
+                {type: "s", value: "DefaultSttModel"}
+            ], function(model) {
+                if (!current(generation)) return
+                var languagesSent = speech.typedCall("Get", [
+                    {type: "s", value: "org.mkiol.Speech"},
+                    {type: "s", value: "SttLangs"}
+                ], function(languages) {
+                    if (!current(generation)) return
+                    root.speechLanguage = entryDisplay(languages, String(language))
+                    root.speechModel = entryDisplay(models, String(model))
+                }, function() { fail(generation) })
+                if (!languagesSent) fail(generation)
+            }, function() { fail(generation) })
+            if (!modelSent) fail(generation)
+        }, function() { fail(generation) })
+        if (!languageSent) fail(generation)
+    }
+
     function readSpeech(generation) {
         if (!current(generation)) return
         // Do not call GetAll here. Speech Note can abort while its model map is empty.
@@ -92,12 +141,16 @@ Page {
                     var hasModel = hasModels(models)
                     var busy = Number(serviceState) !== 3 || Number(currentTask) >= 0
                     root.dictationState = hasModel ? (busy ? "busy" : "ready") : "model"
+                    root.speechLanguage = ""
+                    root.speechModel = ""
                     if (hasModel && busy)
                         root.detail = qsTr("Speech Note is currently busy.")
                     else if (hasModel)
                         root.detail = qsTr("Speech Note is ready. Audio is processed on this phone.")
                     else
                         root.detail = qsTr("Download a speech model in Speech Note to enable dictation.")
+                    if (hasModel)
+                        readSpeechProperties(generation, models)
                 }, function() { fail(generation) })
                 if (!modelsSent) fail(generation)
             }, function() { fail(generation) })
@@ -108,8 +161,38 @@ Page {
 
     function load() {
         var generation = ++root.requestGeneration
+        root.settingsLoaded = false
+        root.saving = false
         root.dictationState = "loading"
         root.detail = ""
+        root.speechLanguage = ""
+        root.speechModel = ""
+        var sent = manager.typedCall("GetDictationEnabled", [], function(enabled) {
+            if (!current(generation)) return
+            root.dictationEnabled = enabled === true
+            root.settingsLoaded = true
+            checkSpeech(generation)
+        }, function() {
+            if (current(generation)) {
+                root.dictationState = "error"
+                root.detail = qsTr("Could not read the dictation setting.")
+            }
+        })
+        if (!sent) {
+            root.dictationState = "error"
+            root.detail = qsTr("Could not read the dictation setting.")
+        }
+    }
+
+    function checkSpeech(generation) {
+        if (!current(generation)) return
+        if (!root.dictationEnabled) {
+            root.dictationState = "disabled"
+            root.detail = qsTr("Dictation is disabled.")
+            root.speechLanguage = ""
+            root.speechModel = ""
+            return
+        }
         var sent = bus.typedCall("ListActivatableNames", [], function(names) {
             if (!current(generation)) return
             if (hasName(names, "org.mkiol.Speech")) {
@@ -128,7 +211,39 @@ Page {
         if (!sent) fail(generation)
     }
 
+    function setDictationEnabled(enabled) {
+        if (!root.settingsLoaded || root.saving || root.status !== PageStatus.Active)
+            return
+        var generation = ++root.requestGeneration
+        root.saving = true
+        var sent = manager.typedCall("SetDictationEnabled", [{type: "b", value: enabled}], function(success) {
+            if (!current(generation)) return
+            root.saving = false
+            if (success === true) {
+                root.dictationEnabled = enabled
+                root.dictationState = "loading"
+                checkSpeech(generation)
+            } else {
+                root.dictationState = "error"
+                root.detail = qsTr("Could not change dictation setting.")
+            }
+        }, function() {
+            if (current(generation)) {
+                root.saving = false
+                root.dictationState = "error"
+                root.detail = qsTr("Could not change dictation setting.")
+            }
+        })
+        if (!sent) {
+            root.saving = false
+            root.dictationState = "error"
+            root.detail = qsTr("Could not change dictation setting.")
+        }
+    }
+
     function openSpeechNote() {
+        if (!root.dictationEnabled)
+            return
         // The application D-Bus service is present in the service-enabled build.
         function failed() {
             if (root.status === PageStatus.Active) {
@@ -159,6 +274,20 @@ Page {
         anchors.fill: parent
         contentHeight: content.height + Theme.paddingLarge
 
+        PullDownMenu {
+            MenuItem {
+                text: qsTr("Open Speech Note")
+                enabled: root.dictationEnabled && (root.dictationState === "ready"
+                         || root.dictationState === "model" || root.dictationState === "busy")
+                onClicked: root.openSpeechNote()
+            }
+            MenuItem {
+                text: qsTr("Check again")
+                enabled: root.dictationState !== "loading" && !root.saving
+                onClicked: root.load()
+            }
+        }
+
         VerticalScrollDecorator {}
 
         Column {
@@ -179,6 +308,34 @@ Page {
                 color: Theme.primaryColor
             }
 
+            TextSwitch {
+                width: parent.width
+                text: qsTr("Dictation")
+                description: qsTr("Use Speech Note for notification replies and watch apps.")
+                enabled: root.settingsLoaded && !root.saving
+                automaticCheck: false
+                checked: root.dictationEnabled
+                onClicked: root.setDictationEnabled(!root.dictationEnabled)
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: root.speechLanguage.length > 0 && root.dictationEnabled
+                text: qsTr("Language: %1").arg(root.speechLanguage)
+                color: Theme.secondaryColor
+                wrapMode: Text.Wrap
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: root.speechModel.length > 0 && root.dictationEnabled
+                text: qsTr("Model: %1").arg(root.speechModel)
+                color: Theme.secondaryColor
+                wrapMode: Text.Wrap
+            }
+
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
@@ -188,17 +345,16 @@ Page {
                         return qsTr("Checking Speech Note…")
                     return root.detail
                 }
-                color: root.dictationState === "missing" ? Theme.secondaryColor : Theme.primaryColor
+                color: root.dictationState === "ready" ? Theme.highlightColor : Theme.secondaryColor
             }
 
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
-                visible: root.dictationState === "missing" || root.dictationState === "model"
-                         || root.dictationState === "ready"
+                visible: root.dictationEnabled && (root.dictationState === "missing" || root.dictationState === "model")
                 text: {
                     if (root.dictationState === "missing")
-                        return qsTr("Install Speech Note")
-                    return qsTr("Open Speech Note")
+                        return qsTr("Get Speech Note")
+                    return qsTr("Download a model")
                 }
                 onClicked: {
                     if (root.dictationState === "missing")
@@ -206,13 +362,6 @@ Page {
                     else
                         root.openSpeechNote()
                 }
-            }
-
-            Button {
-                anchors.horizontalCenter: parent.horizontalCenter
-                visible: root.dictationState !== "loading"
-                text: qsTr("Check again")
-                onClicked: root.load()
             }
         }
     }

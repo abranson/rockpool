@@ -45,6 +45,8 @@ for speech recognition on the phone, without a cloud fallback. Install its
 service-enabled OpenRepos package and download a speech recognition model in
 Speech Note, then check **Settings → Dictation** in Rockpool. Speech Note is
 optional; dictation is unavailable when its service or a model is missing.
+That page shows the current language and model and lets you disable dictation
+without stopping Speech Note or changing its settings for other applications.
 Recognised text is passed to the selected reply or watch app, which may send it
 to an online service.
 

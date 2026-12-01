@@ -61,6 +61,7 @@ import io.rebble.libpebblecommon.linux.web.RebbleAccountIdentityProvider
 import io.rebble.libpebblecommon.linux.web.RebbleTokenProvider
 import io.rebble.libpebblecommon.linux.web.RebbleWebServices
 import io.rebble.libpebblecommon.rockpool.SpeechNoteTranscriptionProvider
+import io.rebble.libpebblecommon.rockpool.RockpoolDictationSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -85,6 +86,7 @@ fun main() {
     PlatformProviderController.hardenProcess()
 
     val settings = RockpoolSettings()
+    val dictationSettings = RockpoolDictationSettings(settings)
     val pluginFiles = SailfishPluginFileSystem(settings)
 
     Logger.addLogWriter(ServiceLogCapture.writer)
@@ -154,7 +156,7 @@ fun main() {
         tokenProvider = RebbleTokenProvider(oauthToken, bootConfig),
         proxyTokenProvider = MutableStateFlow(null),
         // Optional phone-local dictation through Speech Note, without cloud fallback.
-        transcriptionProvider = SpeechNoteTranscriptionProvider(),
+        transcriptionProvider = SpeechNoteTranscriptionProvider(dictationSettings.enabled),
         platformOverrides = listOf(
             module {
                 // Both the Android bridge and libpebble3 must use the same permission store.
@@ -359,6 +361,7 @@ fun main() {
         privacyQuietTime,
         iconColors,
         pluginFiles,
+        dictationSettings,
     )
     // The generic API owns io.rebble.libpebble3. The Rockpool UI facade owns org.rockpool on a
     // different non-shared connection and is intentionally best-effort: it must never delay

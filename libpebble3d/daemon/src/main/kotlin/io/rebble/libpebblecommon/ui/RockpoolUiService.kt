@@ -42,6 +42,7 @@ import io.rebble.libpebblecommon.rockpool.PrivacyQuietTimeCoordinator
 import io.rebble.libpebblecommon.rockpool.QuietTimeSchedules
 import io.rebble.libpebblecommon.rockpool.Droidpool
 import io.rebble.libpebblecommon.rockpool.RockpoolSettings
+import io.rebble.libpebblecommon.rockpool.RockpoolDictationSettings
 import io.rebble.libpebblecommon.rockpool.SendTextConfigurationCoordinator
 import io.rebble.libpebblecommon.util.GeolocationPositionResult
 import io.rebble.libpebblecommon.util.SystemGeolocation
@@ -133,6 +134,7 @@ internal class RockpoolUiService(
     private val privacyQuietTime: PrivacyQuietTimeCoordinator? = null,
     private val iconColors: NotificationIconColors? = null,
     private val pluginFiles: SailfishPluginFileSystem? = null,
+    private val dictationSettings: RockpoolDictationSettings = RockpoolDictationSettings(settings),
 ) {
     private val logger = Logger.withTag("RockpoolUiService")
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -338,6 +340,13 @@ internal class RockpoolUiService(
         }
 
         override fun GetWeatherPinsEnabled(): Boolean = weatherPinsEnabled.value
+
+        override fun GetDictationEnabled(): Boolean = dictationSettings.enabled.value
+
+        override fun SetDictationEnabled(enabled: Boolean): Boolean {
+            requireRockpoolUi()
+            return dictationSettings.setEnabled(enabled)
+        }
 
         @Synchronized
         override fun SetWeatherPinsEnabled(enabled: Boolean): Boolean {

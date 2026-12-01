@@ -14,6 +14,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.attribute.PosixFilePermissions
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException
@@ -24,6 +25,10 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import kotlinx.coroutines.sync.Mutex
@@ -55,13 +60,14 @@ internal interface SpeechNote : DBusInterface {
 
 /** Optional, strictly local dictation. Speech Note owns the models and language selection. */
 internal class SpeechNoteTranscriptionProvider(
+    private val enabled: StateFlow<Boolean> = MutableStateFlow(true),
     private val connect: () -> DBusConnection = ::connectSpeechNote,
 ) : TranscriptionProvider {
     private val logger = Logger.withTag("SpeechNoteTranscription")
     private val session = Mutex()
 
     override suspend fun canServeSession(): Boolean = withContext(Dispatchers.IO) {
-        if (session.isLocked) return@withContext false
+        if (!enabled.value || session.isLocked) return@withContext false
         try {
             connect().use { connection ->
                 val status = speechNoteStatus(connection)
@@ -82,6 +88,26 @@ internal class SpeechNoteTranscriptionProvider(
         encoderInfo: VoiceEncoderInfo,
         audioFrames: Flow<UByteArray>,
         isNotificationReply: Boolean,
+    ): TranscriptionResult = coroutineScope {
+        if (!enabled.value) return@coroutineScope TranscriptionResult.Error("Dictation is disabled")
+        val recognition = async { transcribeEnabled(encoderInfo, audioFrames) }
+        val disabled = async { enabled.first { !it } }
+        try {
+            select<TranscriptionResult> {
+                disabled.onAwait { TranscriptionResult.Error("Dictation is disabled") }
+                recognition.onAwait { it }
+            }
+        } finally {
+            withContext(NonCancellable) {
+                recognition.cancelAndJoin()
+                disabled.cancelAndJoin()
+            }
+        }
+    }
+
+    private suspend fun transcribeEnabled(
+        encoderInfo: VoiceEncoderInfo,
+        audioFrames: Flow<UByteArray>,
     ): TranscriptionResult = withContext(Dispatchers.IO) {
         if (!session.tryLock()) return@withContext TranscriptionResult.Error("Speech Note is in use")
         var audio: Path? = null

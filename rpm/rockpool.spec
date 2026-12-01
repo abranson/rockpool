@@ -21,6 +21,7 @@ Requires:   sailfishshare-components
 Requires:   qt5-qtsvg-plugin-imageformat-svg
 Requires:   geoclue-provider-geonames-offline
 Recommends: sailfishsecretsdaemon-secretsplugin-common
+Recommends: harbour-dsnote
 Provides:   libpebble3-dbus-api = 1
 Provides:   rockpool-ui-dbus-api = 1
 Provides:   libpebble3d-platform-sailfish = %{version}-%{release}
