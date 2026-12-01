@@ -117,15 +117,24 @@ Page {
                         label: modelData.name.replace(/_/g, " ") + (modelData.required ? " *" : "")
                         placeholderText: label
                         description: modelData.description
-                        onTextChanged: root.values[modelData.name] = text
+                        onTextChanged: {
+                            if (modelData.type !== "boolean")
+                                root.values[modelData.name] = text
+                        }
                     }
                     TextSwitch {
                         visible: modelData.type === "boolean"
                         enabled: !root.busy
                         text: modelData.name.replace(/_/g, " ")
                         description: modelData.description
-                        onCheckedChanged: root.values[modelData.name] = checked
-                        Component.onCompleted: root.values[modelData.name] = checked
+                        onCheckedChanged: {
+                            if (modelData.type === "boolean")
+                                root.values[modelData.name] = checked
+                        }
+                        Component.onCompleted: {
+                            if (modelData.type === "boolean")
+                                root.values[modelData.name] = checked
+                        }
                     }
                 }
             }
