@@ -40,6 +40,14 @@ official app's voice assistant. Trusted store plugins can request web sign-in in
 an isolated private browser session. Plugins run in Rockpool's background service
 and do not require Droidpool.
 
+Watch dictation uses [Speech Note](https://openrepos.net/content/mkiol/speech-note)
+for speech recognition on the phone, without a cloud fallback. Install its
+service-enabled OpenRepos package and download a speech recognition model in
+Speech Note, then check **Settings → Dictation** in Rockpool. Speech Note is
+optional; dictation is unavailable when its service or a model is missing.
+Recognised text is passed to the selected reply or watch app, which may send it
+to an online service.
+
 Health history and several settings are shared across the account; they do not
 represent independent per-watch data. App installation, removal and ordering
 currently require exactly one paired watch; independent ordering for multiple

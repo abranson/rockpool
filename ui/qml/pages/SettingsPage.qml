@@ -311,6 +311,30 @@ Page {
                 }
             }
 
+            BackgroundItem {
+                id: dictationItem
+
+                width: parent.width
+                onClicked: pageStack.push(Qt.resolvedUrl("DictationSettingsPage.qml"))
+
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * x - dictationArrow.width - Theme.paddingMedium
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: qsTr("Dictation")
+                    color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
+                }
+                Icon {
+                    id: dictationArrow
+
+                    anchors.right: parent.right
+                    anchors.rightMargin: Theme.horizontalPageMargin
+                    anchors.verticalCenter: parent.verticalCenter
+                    source: "image://theme/icon-m-right"
+                    highlighted: dictationItem.highlighted
+                }
+            }
+
             SectionHeader {
                 text: qsTr("Store and Account")
             }

@@ -599,5 +599,20 @@
     "name": "io.rebble.libpebblecommon.ui.RockpoolInstallReviewUi",
     "allDeclaredMethods": true,
     "allPublicMethods": true
+  },
+  {
+    "name": "io.rebble.libpebblecommon.rockpool.SpeechNote",
+    "allDeclaredMethods": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "io.rebble.libpebblecommon.rockpool.SpeechNote$SttTextDecoded",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
+  },
+  {
+    "name": "io.rebble.libpebblecommon.rockpool.SpeechNote$SttFileTranscribeFinished",
+    "allDeclaredConstructors": true,
+    "allPublicMethods": true
   }
 ]

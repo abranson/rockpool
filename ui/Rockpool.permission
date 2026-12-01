@@ -6,6 +6,10 @@ dbus-user.talk io.rebble.libpebble3
 dbus-user.talk org.rockpool
 dbus-user.own org.rockpool.UI
 
+# Check offline dictation readiness and open Speech Note for model setup.
+dbus-user.call org.mkiol.Speech=org.freedesktop.DBus.Properties.Get@/
+dbus-user.call org.mkiol.dsnote=org.freedesktop.Application.Activate@/org/mkiol/dsnote
+
 # Read the profile choices shown by Settings.
 dbus-user.call com.nokia.profiled=com.nokia.profiled.get_profiles@/com/nokia/profiled
 

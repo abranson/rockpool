@@ -60,7 +60,7 @@ import io.rebble.libpebblecommon.linux.web.RebbleBootConfigProvider
 import io.rebble.libpebblecommon.linux.web.RebbleAccountIdentityProvider
 import io.rebble.libpebblecommon.linux.web.RebbleTokenProvider
 import io.rebble.libpebblecommon.linux.web.RebbleWebServices
-import io.rebble.libpebblecommon.linux.voice.RebbleTranscriptionProvider
+import io.rebble.libpebblecommon.rockpool.SpeechNoteTranscriptionProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -104,8 +104,8 @@ fun main() {
     // authenticates all Rebble web services.
     val oauthToken = { settings.get("account.oauthToken").ifEmpty { null } }
 
-    // One boot-config fetch shared by every Rebble-backed feature: firmware/locker (web services),
-    // the account dev token (getAccountToken), and the ASR voice endpoints.
+    // One boot-config fetch shared by every Rebble-backed feature: firmware/locker (web services)
+    // and the account dev token (getAccountToken).
     val bootConfig = RebbleBootConfigProvider(oauthToken)
     val coreCredentials = CoreStoreCredentials(settings)
     val rebbleWebServices = RebbleWebServices(oauthToken, bootConfig, coreCredentials::token, coreCredentials.changes)
@@ -153,8 +153,8 @@ fun main() {
         // Backs Pebble.getAccountToken(): the Rebble account's user id (from users/me).
         tokenProvider = RebbleTokenProvider(oauthToken, bootConfig),
         proxyTokenProvider = MutableStateFlow(null),
-        // Voice dictation via Rebble ASR (subscribers only).
-        transcriptionProvider = RebbleTranscriptionProvider(bootConfig),
+        // Optional phone-local dictation through Speech Note, without cloud fallback.
+        transcriptionProvider = SpeechNoteTranscriptionProvider(),
         platformOverrides = listOf(
             module {
                 // Both the Android bridge and libpebble3 must use the same permission store.

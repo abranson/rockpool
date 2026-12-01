@@ -233,5 +233,10 @@
     "interfaces": [
       "io.rebble.libpebblecommon.ui.RockpoolInstallReviewUi"
     ]
+  },
+  {
+    "interfaces": [
+      "io.rebble.libpebblecommon.rockpool.SpeechNote"
+    ]
   }
 ]
