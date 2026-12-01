@@ -1,3 +1,11 @@
+* Wed Dec 02 2026 Andrew Branson <github@andrewbranson.net> 2.3.0-1
+- Add phone-local watch dictation through the optional Speech Note application.
+- Show dictation readiness, selected language and model in Settings.
+- Allow dictation to be disabled without stopping Speech Note.
+- Recommend Speech Note and provide a setup link when it is missing.
+- Fix plugin action forms sending incorrect values for text fields.
+- Refresh translation catalogues for the new dictation settings.
+
 * Mon Nov 30 2026 Andrew Branson <github@andrewbranson.net> 2.2.0-1
 - Browse, install and manage phone plugins, including settings and permissions.
 - Support plugin web sign-in while preserving verified store provenance.

@@ -372,7 +372,7 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
         <source>Needs companion</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Companion benötigt</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
@@ -839,6 +839,113 @@
         <location filename="../qml/pages/DeveloperToolsPage.qml" line="281"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
+    </message>
+</context>
+<context>
+    <name>DictationSettingsPage</name>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="78"/>
+        <source>Could not check Speech Note.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="85"/>
+        <source>Install Speech Note to use offline dictation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="147"/>
+        <source>Speech Note is currently busy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="149"/>
+        <source>Speech Note is ready. Audio is processed on this phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="151"/>
+        <source>Download a speech model in Speech Note to enable dictation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="178"/>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="183"/>
+        <source>Could not read the dictation setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="191"/>
+        <source>Dictation is disabled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="228"/>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="234"/>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="240"/>
+        <source>Could not change dictation setting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="251"/>
+        <source>Could not open Speech Note.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="279"/>
+        <source>Open Speech Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="285"/>
+        <source>Check again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="299"/>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="313"/>
+        <source>Dictation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="301"/>
+        <source>Offline voice input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="307"/>
+        <source>Notification replies and watch apps use Speech Note for offline dictation. Speech recognition runs entirely on this phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="314"/>
+        <source>Use Speech Note for notification replies and watch apps.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="325"/>
+        <source>Language: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="334"/>
+        <source>Model: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="345"/>
+        <source>Checking Speech Note…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="356"/>
+        <source>Get Speech Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/DictationSettingsPage.qml" line="357"/>
+        <source>Download a model</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -2175,42 +2282,42 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="134"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="143"/>
         <source>Run action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="138"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="147"/>
         <source>Use on watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="141"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="150"/>
         <source>Ask on watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="148"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="157"/>
         <source>No text input</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="161"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="170"/>
         <source>Send action to watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="168"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="177"/>
         <source>Open the notification on your watch to run this action. Text input uses the watch’s available reply methods.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="190"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="199"/>
         <source>Make action available on watch?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginActionPage.qml" line="190"/>
+        <location filename="../qml/pages/PluginActionPage.qml" line="199"/>
         <source>Run this action?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2260,7 +2367,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
         <source>Settings</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">Einstellungen</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
@@ -2705,12 +2812,12 @@
 <context>
     <name>SettingsPage</name>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="320"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="344"/>
         <source>Appstore</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="321"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="345"/>
         <source>Browse and check for updates in this store.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2744,17 +2851,17 @@
         <translation type="vanished">Sprache</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="485"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="509"/>
         <source>Timeline</source>
         <translation>Chronik</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="490"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="514"/>
         <source>Sync calendar to timeline</source>
         <translation>Kalender zu Chronik synchronisieren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="416"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="440"/>
         <source>Sync Apps from Cloud</source>
         <translation>Synchronisiere Apps aus der Cloud</translation>
     </message>
@@ -2784,7 +2891,7 @@
         <translation type="vanished">Aktuelles Chronik Sync Konto</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="350"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="374"/>
         <source>Logout</source>
         <translation>Abmelden</translation>
     </message>
@@ -2804,32 +2911,32 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="460"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="484"/>
         <source>Droidpool pairing code</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="463"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="487"/>
         <source>Pairing here moves Droidpool to this watch.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="470"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="494"/>
         <source>Pair this watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="374"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="398"/>
         <source>Signed in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="376"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Finish signing in in your browser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="410"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="434"/>
         <source>Cancel sign-in</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2856,12 +2963,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="519"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <source>Timeline window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="464"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="488"/>
         <source>Open Droidpool, copy its pairing code and paste it here.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2876,45 +2983,50 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="315"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="324"/>
+        <source>Dictation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="339"/>
         <source>Store and Account</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="376"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Not signed in</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="499"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="523"/>
         <source>Show sunrise and sunset pins</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="535"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="559"/>
         <source>Automatic Profile</source>
         <translation>Automatisches Profil</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="539"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="563"/>
         <source>Connected</source>
         <translation>Verbunden</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
-        <location filename="../qml/pages/SettingsPage.qml" line="556"/>
-        <location filename="../qml/pages/SettingsPage.qml" line="564"/>
-        <location filename="../qml/pages/SettingsPage.qml" line="577"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="567"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="580"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="588"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="601"/>
         <source>no change</source>
         <translation>Keine Änderung</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="560"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="584"/>
         <source>Disconnected</source>
         <translation>Getrennt</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="580"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="604"/>
         <source>Canned Messages</source>
         <translation>Vorgefertigte Meldungen</translation>
     </message>
@@ -2934,27 +3046,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="377"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="401"/>
         <source>Account: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="451"/>
         <source>Adding apps…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="427"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="451"/>
         <source>Checking locker…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="428"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="452"/>
         <source>Add to %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="429"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="453"/>
         <source>Check for missing apps</source>
         <translation type="unfinished"></translation>
     </message>
