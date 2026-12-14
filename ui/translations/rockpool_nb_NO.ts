@@ -913,12 +913,12 @@
         <location filename="../qml/pages/DictationSettingsPage.qml" line="299"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="313"/>
         <source>Dictation</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="301"/>
         <source>Offline voice input</source>
-        <translation type="unfinished"></translation>
+        <translation>Taleinndata uten nett</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="307"/>
@@ -933,12 +933,12 @@
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="325"/>
         <source>Language: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Språk: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="334"/>
         <source>Model: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Modell: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="345"/>
@@ -953,7 +953,7 @@
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="357"/>
         <source>Download a model</source>
-        <translation type="unfinished"></translation>
+        <translation>Last ned en modell</translation>
     </message>
 </context>
 <context>
@@ -2194,7 +2194,7 @@
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="14"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="18"/>
@@ -2271,17 +2271,17 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="37"/>
         <source>Enter %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv inn %1.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="43"/>
         <source>Enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv inn et gyldig nummer.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="45"/>
         <source>This action needs settings that are not supported by this form.</source>
-        <translation type="unfinished"></translation>
+        <translation>Denne handlingen krever innstillinger som ikke støttes av dette skjemaet.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="72"/>
@@ -2326,7 +2326,7 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="150"/>
         <source>Ask on watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Spør på klokka</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="157"/>
@@ -2369,7 +2369,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="27"/>
         <source>Send a message</source>
-        <translation type="unfinished"></translation>
+        <translation>Send en melding</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="28"/>
@@ -2389,7 +2389,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="45"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisk</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
@@ -2404,12 +2404,12 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Show less</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis mindre</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Read more</source>
-        <translation type="unfinished"></translation>
+        <translation>Les mer</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="122"/>
@@ -2430,7 +2430,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="189"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Avansert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="204"/>
@@ -2464,7 +2464,7 @@
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="68"/>
         <source>Cannot open this link.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan ikke åpne denne lenken.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="89"/>
@@ -2497,7 +2497,7 @@
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="235"/>
         <source>Open link in browser?</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne lenke i en nettleser?</translation>
     </message>
 </context>
 <context>
@@ -2524,17 +2524,17 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="59"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="76"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjern</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="78"/>
         <source>Removing plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjerner programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
@@ -2559,7 +2559,7 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="118"/>
         <source>No plugins installed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen programtillegg installert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="119"/>
