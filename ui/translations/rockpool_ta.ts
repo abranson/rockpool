@@ -2764,49 +2764,40 @@
 <context>
     <name>SendTextSettingsDialog</name>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="75"/>
-        <source>Messaging Settings</source>
-        <translation>செய்தி அமைப்புகள்</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="76"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
         <source>OK</source>
         <translation>சரி</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
         <source>Cancel</source>
         <translation>ரத்துசெய்</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="81"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="82"/>
         <source>Contacts</source>
         <translation>தொடர்புகள்</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="133"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
         <source>Really Delete?</source>
         <translation>உண்மையில் நீக்கவா?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="203"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="204"/>
         <source>Pick SIM for new contacts</source>
         <translation>புதிய தொடர்புகளுக்கு சிம் தேர்ந்தெடுங்கள்</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="217"/>
-        <source>Messages</source>
-        <translation>செய்திகள்</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="218"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="229"/>
+        <source>Replies</source>
+        <translation>பதில்கள்</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="220"/>
-        <source>Edit Messages</source>
-        <translation>செய்திகளைத் திருத்தவும்</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="228"/>
-        <source>Send Text Messages</source>
-        <translation>உரை செய்திகளை அனுப்பவும்</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="221"/>
+        <source>Edit Replies</source>
+        <translation>பதில்களைத் திருத்தவும்</translation>
     </message>
 </context>
 <context>

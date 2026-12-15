@@ -283,7 +283,7 @@ fun main() {
         legacyGlobalSettings.reconcileIfNeeded(legacyImporter.isOriginalImportComplete())
         cannedResponses.reconcile()
         if (!sendTextConfiguration.reconcile()) {
-            Logger.w { "Send Text configuration reconciliation is still pending" }
+            Logger.w { "Chat configuration reconciliation is still pending" }
         }
         timelineWindow.reloadPersisted()
     }

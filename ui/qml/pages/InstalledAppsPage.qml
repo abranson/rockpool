@@ -148,7 +148,7 @@ Page {
                 root.storeRequestPending = true
                 storeClient.fetchInstalledListing(root.model.get(index), rockPool.preferredAppstore, true)
             }
-            onConfigureApp: root.configureApp(model.uuid)
+            onConfigureApp: root.configureApp(model.uuid, model.name)
             onReviewPermissions: pageStack.push(Qt.resolvedUrl("AppPermissionsPage.qml"), {
                                                     appUuid: model.uuid,
                                                     appName: model.name
@@ -177,7 +177,7 @@ Page {
         }
         VerticalScrollDecorator {}
     }
-    function configureApp(uuid) {
+    function configureApp(uuid, appName) {
         var popup = null;
         var cbacc = null;
         if (uuid === "{36d8c6ed-4c83-4fa1-a9e2-8f12dc941f8c}") {
@@ -190,6 +190,7 @@ Page {
                                         },PageStackAction.Immediate);
         } else if(uuid === "{0863fc6a-66c5-4f62-ab8a-82ed00a98b5d}") {
             popup = pageStack.push(Qt.resolvedUrl("SendTextSettingsDialog.qml"), {
+                                            appName: appName,
                                             pebble: pebble
                                         },PageStackAction.Immediate);
             cbacc = function () {

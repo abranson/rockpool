@@ -2594,48 +2594,39 @@
 <context>
     <name>SendTextSettingsDialog</name>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="75"/>
-        <source>Messaging Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="76"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="81"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="82"/>
         <source>Contacts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="133"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
         <source>Really Delete?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="203"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="204"/>
         <source>Pick SIM for new contacts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="217"/>
-        <source>Messages</source>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="218"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="229"/>
+        <source>Replies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="220"/>
-        <source>Edit Messages</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="228"/>
-        <source>Send Text Messages</source>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="221"/>
+        <source>Edit Replies</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

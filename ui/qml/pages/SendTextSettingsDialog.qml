@@ -7,6 +7,7 @@ import org.nemomobile.contacts 1.0
 Dialog {
     id: root
 
+    property string appName
     property var pebble: null
     property var contacts: {}
     property var newCtx: {}
@@ -72,7 +73,7 @@ Dialog {
             width: parent.width
 
             DialogHeader {
-                title: qsTr("Messaging Settings")
+                title: root.appName
                 defaultAcceptText: qsTr("OK")
                 defaultCancelText: qsTr("Cancel")
             }
@@ -214,10 +215,10 @@ Dialog {
             }
 
             SectionHeader {
-                text: qsTr("Messages")
+                text: qsTr("Replies")
             }
             Button {
-                text: qsTr("Edit Messages")
+                text: qsTr("Edit Replies")
                 width: parent.width
                 enabled: root.cannedResponsesReady
                 onClicked: {
@@ -225,7 +226,7 @@ Dialog {
                     pageStack.push(Qt.resolvedUrl("ResponsesPage.qml"), {
                                        pebble: pebble,
                                        source: msgKey,
-                                       title: qsTr("Send Text Messages"),
+                                       title: qsTr("Replies"),
                                        list: (responses[msgKey] || []).slice(0)
                                    });
                 }

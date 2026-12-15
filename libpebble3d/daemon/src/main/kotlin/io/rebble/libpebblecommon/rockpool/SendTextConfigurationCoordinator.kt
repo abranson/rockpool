@@ -43,16 +43,16 @@ internal class SendTextConfigurationCoordinator(
                 readStoredList("canned")[SEND_TEXT_CANNED_SOURCE].orEmpty()
         }
             .getOrElse {
-                logger.w { "preserving Send Text projection: ${it.message}" }
+                logger.w { "preserving Chat projection: ${it.message}" }
                 return@withLock false
             }
         val (favorites, responses) = configuration
         if (!validResponses(responses)) {
-            logger.w { "preserving Send Text projection: canned responses are invalid" }
+            logger.w { "preserving Chat projection: canned responses are invalid" }
             return@withLock false
         }
         runCatching { replaceConfiguration(favorites, responses) }
-            .onFailure { logger.w { "Send Text reconciliation failed: ${it.message}" } }
+            .onFailure { logger.w { "Chat reconciliation failed: ${it.message}" } }
             .isSuccess
     }
 
@@ -97,7 +97,7 @@ internal class SendTextConfigurationCoordinator(
         when (runCatching {
             systemMessaging.sendMessage(route.accountId, route.recipient, text)
         }.getOrElse {
-            logger.w { "Send Text dispatch failed: ${it.message}" }
+            logger.w { "Chat dispatch failed: ${it.message}" }
             SendMessageResult.Failed
         }) {
             SendMessageResult.Sent -> SendTextDispatchResult.Sent
@@ -111,13 +111,13 @@ internal class SendTextConfigurationCoordinator(
     }
 
     fun validateResponses(values: List<String>) {
-        require(validResponses(values)) { "Send Text canned responses exceed firmware limits" }
+        require(validResponses(values)) { "Chat canned responses exceed firmware limits" }
     }
 
     private fun notifyListeners() {
         synchronized(listeners) { listeners.toList() }.forEach { listener ->
             runCatching(listener).onFailure {
-                logger.w { "Send Text property listener failed: ${it.message}" }
+                logger.w { "Chat property listener failed: ${it.message}" }
             }
         }
     }

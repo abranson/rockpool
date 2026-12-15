@@ -1921,11 +1921,11 @@ internal class LibPebble3Service(
                     SendTextFavoritesUpdateResult.Completed -> Unit
                     SendTextFavoritesUpdateResult.Cancelled -> return@operation
                     SendTextFavoritesUpdateResult.InvalidArgument -> {
-                        fail(ERROR_INVALID_ARGUMENT, "invalid Send Text favorites")
+                        fail(ERROR_INVALID_ARGUMENT, "invalid Chat favorites")
                         return@operation
                     }
                     SendTextFavoritesUpdateResult.PersistenceFailed -> {
-                        fail(ERROR_IO, "could not save Send Text favorites")
+                        fail(ERROR_IO, "could not save Chat favorites")
                         return@operation
                     }
                     SendTextFavoritesUpdateResult.ActivationFailed -> {
@@ -1955,7 +1955,7 @@ internal class LibPebble3Service(
                     SendTextDispatchResult.InvalidArgument ->
                         fail(ERROR_INVALID_ARGUMENT, "invalid message text")
                     SendTextDispatchResult.UnknownMethod ->
-                        fail(ERROR_NOT_FOUND, "Send Text method is not configured")
+                        fail(ERROR_NOT_FOUND, "Chat method is not configured")
                     SendTextDispatchResult.Unavailable ->
                         fail(ERROR_PROVIDER_UNAVAILABLE, "system messaging is unavailable")
                     SendTextDispatchResult.Failed ->
@@ -2187,14 +2187,14 @@ internal class LibPebble3Service(
             favorites: List<Map<String, Variant<*>>>,
         ): Map<String, List<String>>? {
             if (favorites.size > SEND_TEXT_MAX_FAVORITES) {
-                fail(ERROR_INVALID_ARGUMENT, "too many Send Text methods")
+                fail(ERROR_INVALID_ARGUMENT, "too many Chat methods")
                 return null
             }
             val values = linkedMapOf<String, MutableList<String>>()
             val routes = HashSet<String>()
             favorites.forEach { favorite ->
                 if (favorite.keys.any { it !in SEND_TEXT_FAVORITE_FIELDS }) {
-                    fail(ERROR_INVALID_ARGUMENT, "unknown Send Text favorite field")
+                    fail(ERROR_INVALID_ARGUMENT, "unknown Chat favorite field")
                     return null
                 }
                 val name = favorite.stringValue("name")
@@ -2204,7 +2204,7 @@ internal class LibPebble3Service(
                     SETTINGS_LIST_SEPARATOR in name || SETTINGS_LIST_SEPARATOR in account ||
                     SETTINGS_LIST_SEPARATOR in recipient
                 ) {
-                    fail(ERROR_INVALID_ARGUMENT, "invalid Send Text favorite")
+                    fail(ERROR_INVALID_ARGUMENT, "invalid Chat favorite")
                     return null
                 }
                 val encodedRoute = "$account:$recipient"
@@ -2216,7 +2216,7 @@ internal class LibPebble3Service(
                     ("displayRecipient" in favorite && displayRecipient != recipient) ||
                     !routes.add(encodedRoute)
                 ) {
-                    fail(ERROR_INVALID_ARGUMENT, "inconsistent Send Text favorite identity")
+                    fail(ERROR_INVALID_ARGUMENT, "inconsistent Chat favorite identity")
                     return null
                 }
                 values.getOrPut(name) { mutableListOf() } += encodedRoute

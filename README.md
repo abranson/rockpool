@@ -27,7 +27,7 @@ Available workflows include:
 - Watch battery percentage and configurable low-battery notifications.
 - Apps and watchfaces, app configuration, and firmware and language installation.
 - Notification forwarding, supported actions and message replies.
-- Call and media controls, contacts, and favorite-contact Send Text actions.
+- Call and media controls, contacts, and Chat messages to favourite contacts.
 - Calendar integration, timeline settings and saved-location weather forecasts. The primary weather location supplies sunrise and sunset timeline pins for today and the next two days. These pins are enabled by default and can be switched off in Settings under Timeline.
 - Health history and settings, Quiet Time, profile switching and developer tools.
 

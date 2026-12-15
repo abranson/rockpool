@@ -2766,49 +2766,40 @@
 <context>
     <name>SendTextSettingsDialog</name>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="75"/>
-        <source>Messaging Settings</source>
-        <translation>Настройки Сообщений</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="76"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
         <source>OK</source>
         <translation>Принять</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
         <source>Cancel</source>
         <translation>Отмена</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="81"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="82"/>
         <source>Contacts</source>
         <translation>Контакты</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="133"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
         <source>Really Delete?</source>
         <translation>Действительно Удалить?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="203"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="204"/>
         <source>Pick SIM for new contacts</source>
         <translation>Выбрать СИМ для новых контактов</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="217"/>
-        <source>Messages</source>
-        <translation>Сообщения</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="218"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="229"/>
+        <source>Replies</source>
+        <translation>Ответы</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="220"/>
-        <source>Edit Messages</source>
-        <translation>Редактировать Сообщения</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="228"/>
-        <source>Send Text Messages</source>
-        <translation>Текстовые Сообщения</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="221"/>
+        <source>Edit Replies</source>
+        <translation>Изменить ответы</translation>
     </message>
 </context>
 <context>

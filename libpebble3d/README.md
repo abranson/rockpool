@@ -21,7 +21,7 @@ pending until desired locker state can be represented per watch rather than
 globally.
 
 Platform ABI 1.7 adds an explicit bounded outbound-message command used only
-after the daemon authenticates a watch Send Text action against its durable
+after the daemon authenticates a Chat action from the watch against its durable
 favorite-contact projection. The primary `Messaging1` API exposes that same
 bounded projection and sends only through a current stable method ID; callers
 cannot supply an arbitrary destination at dispatch time. Platform ABI 1.6 added bounded read-only Sailfish
@@ -457,7 +457,7 @@ periodic retries; a later valid replacement recovers. Compatibility
 groups, and atomically merges only the supplied groups: an explicit empty group
 clears that source, while omitted valid sources remain durable. It never changes
 the primary list or libpebble3's generic canned-response configuration. An
-explicit empty `com.pebble.sendText` group clears the Send Text response record.
+explicit empty `com.pebble.sendText` group clears the Chat response record.
 Compatibility favorite contacts are a complete replacement and are projected
 with that group into the watch Contacts, CannedResponses, and AppConfigs
 databases. The projection admits at most ten methods and requires every
@@ -465,7 +465,7 @@ displayed recipient to map to exactly one bounded Telepathy account/recipient
 route; invalid new data is rejected before persistence, while malformed
 persisted data leaves the last complete Room projection intact.
 
-Each `Messaging1.Favorites` element represents one configured Send Text route:
+Each `Messaging1.Favorites` element represents one configured Chat route:
 
 | Key | D-Bus type | Meaning |
 | --- | --- | --- |
@@ -551,7 +551,7 @@ It is deliberately not a list of obsolete endpoints to carry forward.
 | Timeline/calendar | Account-global `Timeline1.CalendarEnabled`; a bounded read-only Sailfish `platform.calendar` domain enumerates mkcal notebooks and expanded event occurrences through the isolated helper. The internal phone-calendar reconciliation preserves the last complete local projection on unavailable or failed reads and applies successful replacements atomically. `Timeline1.Sync` runs that reconciliation explicitly and returns calendar/event/reminder counts. Operation completion covers the local projection, while normal BlobDB delivery to disconnected watches remains asynchronous | libpebble3 + provider |
 | Notifications/actions/replies | `Notifications1`/`Messaging1`; replies are available only for a live, trusted Sailfish SMS/IM/MMS notification with one narrowly validated input route, and are consumed after one attempt. A `default` action on the same authenticated target separately permits only the fixed `org.sailfishos.Messages.startConversation(ss)` conversation open; notification-provided open D-Bus tuples are never executed, and both actions require the current CommHistory owner. Canonical primary canned groups are account-global and replayed into libpebble3 (including an explicit empty collection), while compatibility groups remain source-scoped and are not reply actions | libpebble3 + provider |
 | Calls/media/location/profile switching | Calls, media, and bounded one-shot/watch location use the independently healthy Sailfish provider; existing connection-driven profile switching remains daemon-owned | libpebble3 + provider |
-| Contacts/outgoing Send Text | A bounded read-only Sailfish `platform.contacts` domain synchronizes QtContacts names/IDs into libpebble3 and resolves caller names by exact phone lookup. Primary `Messaging1.Favorites` exposes the same account-global durable favorite projection, `SetFavorites` replaces it, and `SendText` accepts only a current stable method ID rather than an arbitrary destination. Compatibility favorites and `com.pebble.sendText` canned replies are projected transactionally into Contacts, CannedResponses, and AppConfigs BlobDB records. The fixed watch Send Text action likewise requires a unique current projected recipient; both paths resolve the Telepathy route inside the daemon and send through the fixed Sailfish Messages command. Native-Linux notifications still do not supply participant lookup keys, so contact-specific notification policy remains pending | libpebble3 + provider |
+| Contacts/outgoing Chat messages | A bounded read-only Sailfish `platform.contacts` domain synchronizes QtContacts names/IDs into libpebble3 and resolves caller names by exact phone lookup. Primary `Messaging1.Favorites` exposes the same account-global durable favorite projection, `SetFavorites` replaces it, and `SendText` accepts only a current stable method ID rather than an arbitrary destination. Compatibility favorites and `com.pebble.sendText` canned replies are projected transactionally into Contacts, CannedResponses, and AppConfigs BlobDB records. The fixed Chat action on the watch likewise requires a unique current projected recipient; both paths resolve the Telepathy route inside the daemon and send through the fixed Sailfish Messages command. Native-Linux notifications still do not supply participant lookup keys, so contact-specific notification policy remains pending | libpebble3 + provider |
 | Health and units | Account-global `Health1` settings projection on every watch; compatibility health strings round-trip only `female`/`male`. The compatibility UI exposes the bounded legacy health dashboard and addressed incremental sync, explicitly labelled as shared account history rather than per-watch provenance | libpebble3d |
 | Weather | Compatibility locations receive keyless automatic forecasts for saved coordinates and still accept validated external injection. Migration imports a single physical legacy saved-location collection, or a unanimous collection from eligible legacy watch directories; conflicting legacy collections are preserved without choosing one. The canonical `n/a` slot resolves through the bounded Sailfish Location provider without persisting coordinates | libpebble3 + libpebble3d + provider |
 | Screenshots | `Screenshots1` | libpebble3 |
@@ -764,7 +764,7 @@ contacts. Exact phone lookups accept one bounded phone number and return at most
 one record. The operation accepts no contacts-manager name, storage path, or
 arbitrary filter expression.
 
-Minor 8 adds a bounded outbound Send Text request. The daemon accepts this
+Minor 8 adds a bounded outbound Chat request. The daemon accepts this
 operation only after the fixed watch action UUID and exact projected favorite
 recipient resolve to one unique durable account route. The private wire carries
 that resolved route, never a D-Bus destination, object path, interface, member,

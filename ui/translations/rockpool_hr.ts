@@ -2764,49 +2764,40 @@
 <context>
     <name>SendTextSettingsDialog</name>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="75"/>
-        <source>Messaging Settings</source>
-        <translation>Postavke za slanje poruka</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="76"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
         <source>OK</source>
         <translation>U redu</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
         <source>Cancel</source>
         <translation>Odustani</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="81"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="82"/>
         <source>Contacts</source>
         <translation>Kontakti</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="133"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
         <source>Really Delete?</source>
         <translation>Stvarno izbrisati?</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="203"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="204"/>
         <source>Pick SIM for new contacts</source>
         <translation>Odaberi SIM za nove kontakte</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="217"/>
-        <source>Messages</source>
-        <translation>Poruke</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="218"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="229"/>
+        <source>Replies</source>
+        <translation>Odgovori</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="220"/>
-        <source>Edit Messages</source>
-        <translation>Uredi poruke</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="228"/>
-        <source>Send Text Messages</source>
-        <translation>Šalji tekstualne poruke</translation>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="221"/>
+        <source>Edit Replies</source>
+        <translation>Uredi odgovore</translation>
     </message>
 </context>
 <context>

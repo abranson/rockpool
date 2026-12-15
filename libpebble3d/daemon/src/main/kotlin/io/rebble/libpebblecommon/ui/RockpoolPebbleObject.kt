@@ -579,7 +579,7 @@ internal class RockpoolPebbleObject(
             try {
                 sendTextConfiguration?.validateResponses(it)
             } catch (_: IllegalArgumentException) {
-                throw failedCall("Send Text canned responses exceed firmware limits")
+                throw failedCall("Chat canned responses exceed firmware limits")
             }
         }
         if (!mergeStoredList("canned", validated)) {
@@ -595,7 +595,7 @@ internal class RockpoolPebbleObject(
         try {
             sendTextConfiguration?.validateFavorites(validated)
         } catch (_: IllegalArgumentException) {
-            throw failedCall("Favorite contacts contain invalid Send Text routes")
+            throw failedCall("Favorite contacts contain invalid Chat routes")
         }
         if (!storeList("contacts", validated)) {
             throw failedCall("Favorite contacts could not be saved")
