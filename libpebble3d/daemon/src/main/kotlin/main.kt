@@ -67,6 +67,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -273,6 +274,8 @@ fun main() {
         }
     }
     runBlocking {
+        // Wait for the initial database load before deciding which watches need importing.
+        libPebble.watches.first()
         legacyImporter.importIfNeeded(libPebble)
         if (!notificationFilters.reconcilePersistedState()) {
             Logger.w { "notification filter reconciliation is still pending" }

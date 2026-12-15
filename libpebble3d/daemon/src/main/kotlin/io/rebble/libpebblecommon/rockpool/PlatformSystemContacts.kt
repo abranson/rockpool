@@ -3,7 +3,7 @@
  */
 package io.rebble.libpebblecommon.rockpool
 
-import androidx.compose.ui.graphics.ImageBitmap
+import io.rebble.libpebblecommon.image.PebbleBitmap
 import io.rebble.libpebblecommon.contacts.SystemContact
 import io.rebble.libpebblecommon.contacts.SystemContacts
 import kotlinx.coroutines.flow.Flow
@@ -42,7 +42,7 @@ internal class PlatformSystemContacts(
                 snapshot.nextOffset != 0 && snapshot.nextOffset <= offset) {
                 throw ContactReadException(result)
             }
-            contacts += snapshot.contacts.map { SystemContact(it.displayName, it.id) }
+            contacts += snapshot.contacts.map { SystemContact(it.displayName, it.id, hasPhoneNumber = it.phoneNumber.isNotBlank()) }
             offset = snapshot.nextOffset
         } while (offset != 0)
         if (revision.get() != startRevision) {
@@ -67,7 +67,7 @@ internal class PlatformSystemContacts(
     // Provider availability is reported by query failures and change edges, not as permission.
     override fun hasPermission(): Boolean = true
 
-    override suspend fun getContactImage(lookupKey: String): ImageBitmap? = null
+    override suspend fun getContactImage(lookupKey: String): PebbleBitmap? = null
 
     private class ContactReadException(result: PlatformContactQueryResult?) :
         RuntimeException("platform contact read failed: $result")

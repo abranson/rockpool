@@ -292,7 +292,7 @@ internal class RockpoolUiService(
         reconcileBondedWatches = ::reconcileBondedWatches,
         refreshBondedAddresses = { BluezManager.bondedAddresses() },
         applyBondedAddresses = { bondedAddresses = it },
-        recomputeResults = { updateScanResults(libPebble.watches.value) },
+        recomputeResults = { updateScanResults(libPebble.currentWatches) },
         startScan = { mixedScanSession.start() },
         stopScan = { mixedScanSession.stop() },
         onReconcileFailure = { logger.e("StartScan bonded-watch import", it) },
@@ -301,7 +301,7 @@ internal class RockpoolUiService(
     )
 
     private val connectCoordinator = RockpoolConnectCoordinator(scope) { address ->
-        connectRockpoolWatch(address, libPebble.watches.value, ::connectCandidate)
+        connectRockpoolWatch(address, libPebble.currentWatches, ::connectCandidate)
     }
 
     private suspend fun reconcileBondedWatches(beginCommit: () -> Boolean) {
@@ -365,7 +365,7 @@ internal class RockpoolUiService(
 
         override fun SetDroidpoolPairing(address: String, code: String): Boolean {
             requireRockpoolUi()
-            if (code.isNotEmpty() && libPebble.watches.value.filterIsInstance<KnownPebbleDevice>()
+            if (code.isNotEmpty() && libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>()
                     .none { it.identifier.asString.equals(address, true) }) return false
             return droidpool.configure(address, code)
         }
@@ -415,7 +415,7 @@ internal class RockpoolUiService(
             val watchType = WatchType.fromCodename(hardware)?.takeIf { it.codename == hardware } ?: return ""
             return runBlocking {
                 suspend fun installedTarget(): RockpoolAppUpdateTarget? {
-                    val watches = libPebble.watches.value.filterIsInstance<KnownPebbleDevice>()
+                    val watches = libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>()
                         .filter { it.watchType.watchType == watchType }
                         .map { it.identifier.asString to watchType }
                     val app = libPebble.getLockerApp(appId).first() ?: return null
@@ -648,7 +648,7 @@ internal class RockpoolUiService(
         }
 
         private fun findWatch(caller: String, address: String): PebbleDevice? {
-            val device = libPebble.watches.value.firstOrNull {
+            val device = libPebble.currentWatches.firstOrNull {
                 it.identifier.asString.equals(address, ignoreCase = true)
             }
             if (device == null) logger.w { "$caller: $address not found" }
@@ -1037,7 +1037,7 @@ internal class RockpoolUiService(
     private fun currentDiscoveredCandidate(
         normalizedAddress: String,
         transport: RockpoolScanTransport?,
-    ): DiscoveredPebbleDevice? = libPebble.watches.value
+    ): DiscoveredPebbleDevice? = libPebble.currentWatches
         .filterIsInstance<DiscoveredPebbleDevice>()
         .map(::scanCandidateOf)
         .firstOrNull { RockpoolScanCandidatePolicy.matches(it, normalizedAddress, transport) }
@@ -1092,7 +1092,7 @@ internal class RockpoolUiService(
                     appUpdates.update(current, selection) { target ->
                         // Network requests can overlap app removal, an upgrade or forgetting a watch.
                         val app = libPebble.getLockerApp(target.uuid).first()
-                        val watches = libPebble.watches.value.filterIsInstance<KnownPebbleDevice>().map {
+                        val watches = libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>().map {
                             it.identifier.asString to it.watchType.watchType
                         }
                         app != null && target in rockpoolAppUpdateTargets(listOf(app), watches)

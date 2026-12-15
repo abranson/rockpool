@@ -1,12 +1,7 @@
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     application
-    // NB: no Compose Gradle/compiler plugins. The daemon has no @Composables — it only needs the
-    // compose ui-graphics *library* (ImageBitmap + asSkiaBitmap, for screenshot encoding). Applying
-    // the Compose compiler plugin here was actively harmful: it stamps @StabilityInferred + a $stable
-    // field onto the org.rockpool D-Bus signal classes (e.g. RockpoolPebble$ConnectionStateChanged),
-    // which corrupts their InnerClasses metadata so native-image can't register them and dbus-java
-    // then can't dispatch the neighbouring methods (ConnectionState() came back UnknownMethod).
+    // Compose compiler metadata on D-Bus signal classes breaks native-image reflection.
 }
 
 dependencies {
@@ -30,9 +25,6 @@ dependencies {
     // App update checks use libraries already present in libpebble3's runtime classpath.
     implementation("io.ktor:ktor-client-cio:3.5.1")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")
-    // compose ui-graphics as a plain library (desktop/JVM variant) for ImageBitmap + asSkiaBitmap;
-    // pulls skiko transitively. No Compose compiler plugin — see the plugins block.
-    implementation("org.jetbrains.compose.ui:ui-graphics-desktop:1.10.1")
     testImplementation(kotlin("test"))
 }
 
@@ -49,6 +41,16 @@ kotlin {
             "kotlinx.coroutines.ExperimentalCoroutinesApi",
         )
     }
+}
+
+// Rockpool implements platform services inside the pinned library's internal API.
+// Limit friend access to that composite project, including when MOBILEAPP is overridden.
+val libPebbleClasses = configurations.compileClasspath.get().incoming.artifactView {
+    componentFilter { it is org.gradle.api.artifacts.component.ProjectComponentIdentifier && it.projectPath == ":libpebble3" }
+}.files
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    friendPaths.from(libPebbleClasses)
 }
 
 application {

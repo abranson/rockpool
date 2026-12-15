@@ -40,6 +40,7 @@ class LegacyRockpooldImporterTimelineTest {
                 )
                 val libPebble = object : LibPebble by FakeLibPebble() {
                     override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                    override val currentWatches get() = watches.value
                 }
 
                 importer.importIfNeeded(libPebble)
@@ -80,6 +81,7 @@ class LegacyRockpooldImporterTimelineTest {
             val settings = RockpoolSettings(settingsRoot.resolve("rockpool.properties"))
             val libPebble = object : LibPebble by FakeLibPebble() {
                 override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                override val currentWatches get() = watches.value
             }
             val importer = LegacyRockpooldImporter(settings, root, readBondedAddresses = { emptySet() })
 
@@ -111,6 +113,7 @@ class LegacyRockpooldImporterTimelineTest {
             assertTrue(settings.setChecked(GLOBAL_NOTIFICATION_FILTER_CONFIGURED_SETTING, "true"))
             val libPebble = object : LibPebble by FakeLibPebble() {
                 override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                override val currentWatches get() = watches.value
             }
 
             val importer = LegacyRockpooldImporter(
@@ -167,6 +170,7 @@ class LegacyRockpooldImporterTimelineTest {
             val settings = RockpoolSettings(settingsRoot.resolve("rockpool.properties"))
             val libPebble = object : LibPebble by FakeLibPebble() {
                 override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                override val currentWatches get() = watches.value
             }
             var deleteRoot = true
             val importer = LegacyRockpooldImporter(
@@ -213,6 +217,7 @@ class LegacyRockpooldImporterTimelineTest {
             val settings = RockpoolSettings(root.resolve("rockpool.properties"))
             val libPebble = object : LibPebble by FakeLibPebble() {
                 override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                override val currentWatches get() = watches.value
             }
 
             LegacyRockpooldImporter(
@@ -251,6 +256,7 @@ class LegacyRockpooldImporterTimelineTest {
             settings.setChecked("${address.replace(':', '_')}.timeline.fade", "-900")
             val libPebble = object : LibPebble by FakeLibPebble() {
                 override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+                override val currentWatches get() = watches.value
             }
 
             LegacyRockpooldImporter(settings, root, readBondedAddresses = { emptySet() })

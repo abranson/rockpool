@@ -143,7 +143,7 @@ internal class RockpoolPebbleObject(
     override fun getObjectPath(): String = path
     override fun isRemote(): Boolean = false
 
-    private fun device(): PebbleDevice? = libPebble.watches.value.firstOrNull {
+    private fun device(): PebbleDevice? = libPebble.currentWatches.firstOrNull {
         it.identifier.asString.equals(address, ignoreCase = true)
     }
 
@@ -156,7 +156,7 @@ internal class RockpoolPebbleObject(
     private fun connected(): ConnectedPebbleDevice? = device() as? ConnectedPebbleDevice
 
     private fun canMutateGlobalAppState(operation: String): Boolean {
-        val knownAddresses = libPebble.watches.value.filterIsInstance<KnownPebbleDevice>()
+        val knownAddresses = libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>()
             .map { it.identifier.asString }
         val allowed = rockpoolGlobalAppMutationAllowed(address, knownAddresses)
         if (!allowed) {
@@ -1162,8 +1162,8 @@ internal class RockpoolPebbleObject(
                 }
                 val w = bitmap.width
                 val h = bitmap.height
-                val pixels = IntArray(rockpoolScreenshotPixelCount(w, h))
-                bitmap.readPixels(pixels)
+                val pixels = bitmap.pixels
+                require(pixels.size == rockpoolScreenshotPixelCount(w, h))
                 currentCoroutineContext().ensureActive()
                 val png = encodeRockpoolPngRgba(w, h, pixels)
                 val captureContext = currentCoroutineContext()

@@ -81,7 +81,7 @@ internal class LegacyRockpooldImporter(
                 return
             }
 
-            val knownByAddress = libPebble.watches.value.filterIsInstance<KnownPebbleDevice>()
+            val knownByAddress = libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>()
                 .associateBy { it.identifier.asString.uppercase() }
             val bondedAddresses = withTimeoutOrNull(5.seconds) {
                 readBondedAddresses()

@@ -2,7 +2,7 @@
 package io.rebble.libpebblecommon.rockpool
 
 import co.touchlab.kermit.Logger
-import io.rebble.libpebblecommon.connection.endpointmanager.audio.SpeexAudioFrameDecoder
+import io.rebble.libpebblecommon.voice.SpeexAudioFrameDecoder
 import io.rebble.libpebblecommon.ui.RockpoolBatteryNotifications
 import io.rebble.libpebblecommon.voice.PEBBLE_FW_TRANSCRIPTION_TIMEOUT
 import io.rebble.libpebblecommon.voice.TranscriptionProvider

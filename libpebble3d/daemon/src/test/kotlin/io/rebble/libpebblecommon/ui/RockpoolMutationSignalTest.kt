@@ -311,6 +311,7 @@ class RockpoolMutationSignalTest {
                 capabilities = emptyList(),
             ),
             sideloaded = true,
+            hasPlugin = false,
             configurable = false,
             sync = true,
         )
@@ -320,6 +321,7 @@ class RockpoolMutationSignalTest {
         val base = FakeLibPebble()
         val libPebble = object : LibPebble by base {
             override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(watch))
+            override val currentWatches get() = watches.value
 
             override fun getLocker(
                 type: AppType,
@@ -498,6 +500,7 @@ class RockpoolMutationSignalTest {
         val base = FakeLibPebble()
         val libPebble = object : LibPebble by base {
             override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(first, second))
+            override val currentWatches get() = watches.value
         }
         var requested: ConnectedPebbleDevice? = null
         val obj = rockpoolObject(
@@ -525,6 +528,7 @@ class RockpoolMutationSignalTest {
         val disconnectedBase = FakeLibPebble()
         val disconnectedLib = object : LibPebble by disconnectedBase {
             override val watches = MutableStateFlow(listOf(disconnected))
+            override val currentWatches get() = watches.value
         }
         val disconnectedObject = rockpoolObject(
             libPebble = disconnectedLib,
@@ -537,6 +541,7 @@ class RockpoolMutationSignalTest {
         val connectedBase = FakeLibPebble()
         val connectedLib = object : LibPebble by connectedBase {
             override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(connected))
+            override val currentWatches get() = watches.value
         }
         val rejectedObject = rockpoolObject(
             libPebble = connectedLib,
@@ -554,6 +559,7 @@ class RockpoolMutationSignalTest {
         val base = FakeLibPebble()
         val libPebble = object : LibPebble by base {
             override val watches = MutableStateFlow<List<PebbleDevice>>(listOf(first, second))
+            override val currentWatches get() = watches.value
         }
         val mutationScope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         val obj = rockpoolObject(
@@ -611,7 +617,7 @@ class RockpoolMutationSignalTest {
             kotlinx.coroutines.Dispatchers.Unconfined,
         ),
     ) = RockpoolPebbleObject(
-        address = libPebble.watches.value.firstOrNull()?.identifier?.asString.orEmpty(),
+        address = libPebble.currentWatches.firstOrNull()?.identifier?.asString.orEmpty(),
         path = WATCH_PATH,
         libPebble = libPebble,
         settings = settings,

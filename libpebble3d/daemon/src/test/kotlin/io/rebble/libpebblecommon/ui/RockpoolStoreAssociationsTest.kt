@@ -78,7 +78,7 @@ class RockpoolStoreAssociationsTest {
     private fun app(storeId: String? = null, sideloaded: Boolean = true) = LockerWrapper.NormalApp(
         AppProperties(Uuid.random(), AppType.Watchface, "Local face", "Author", null,
             emptyList(), "1.0", null, null, null, null, 0, null, storeId, emptyList()),
-        sideloaded = sideloaded, configurable = true, sync = true,
+        sideloaded = sideloaded, hasPlugin = false, configurable = true, sync = true,
     )
 
     private fun metadata(uuid: Uuid) = StorePbwMetadata(

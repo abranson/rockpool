@@ -41,7 +41,7 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import io.rebble.libpebblecommon.database.entity.PluginActionRef
 import io.rebble.libpebblecommon.database.entity.buildTimelineNotification
-import io.rebble.libpebblecommon.packets.blobdb.TimelineItem
+import io.rebble.libpebblecommon.packets.blobdb.TimelineActionType
 import kotlin.time.Clock
 
 /** JSON-facing adapter for the phone-side plugin API used by Rockpool UI. */
@@ -88,7 +88,7 @@ internal object RockpoolPlugins {
 
     fun sendToWatch(libPebble: LibPebble, uuid: String, action: String, args: String, inputArg: String): Boolean {
         val pebble = libPebble as? LibPebble3 ?: return false
-        if (pebble.watches.value.none { it is ConnectedPebbleDevice }) return false
+        if (pebble.currentWatches.none { it is ConnectedPebbleDevice }) return false
         val id = runCatching { Uuid.parse(uuid) }.getOrNull() ?: return false
         val plugin = pebble.getAllPlugins().firstOrNull { it.pluginUuid == id } ?: return false
         val declaration = plugin.actions.firstOrNull { it.name == action } ?: return false
@@ -370,9 +370,9 @@ internal object RockpoolPlugins {
 
     internal fun watchActionUsesReply(inputArg: String): Boolean = inputArg.isNotEmpty()
 
-    internal fun watchActionType(inputArg: String): TimelineItem.Action.Type =
-        if (watchActionUsesReply(inputArg)) TimelineItem.Action.Type.Response
-        else TimelineItem.Action.Type.Generic
+    internal fun watchActionType(inputArg: String): TimelineActionType =
+        if (watchActionUsesReply(inputArg)) TimelineActionType.Response
+        else TimelineActionType.Generic
 
     internal fun watchActionBody(description: String, action: String): String =
         description.ifEmpty { action }

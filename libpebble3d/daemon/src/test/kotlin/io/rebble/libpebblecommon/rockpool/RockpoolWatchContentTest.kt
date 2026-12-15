@@ -485,6 +485,7 @@ class RockpoolWatchContentTest {
     ): LockerWrapper.NormalApp = LockerWrapper.NormalApp(
         properties = properties(uuid, type, order, storeId, version, platforms),
         sideloaded = true,
+        hasPlugin = false,
         configurable = configurable,
         sync = sync,
     )

@@ -176,6 +176,7 @@ class RockpoolApplicationsTest {
             capabilities = emptyList(),
         ),
         sideloaded = true,
+        hasPlugin = false,
         configurable = true,
         sync = sync,
     )

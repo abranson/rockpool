@@ -671,7 +671,7 @@ internal class LibPebble3Service(
                 classicAvailable,
             )
             val discovered = if (!address.isNullOrBlank() && transportSupported) {
-                libPebble.watches.value.filterIsInstance<DiscoveredPebbleDevice>()
+                libPebble.currentWatches.filterIsInstance<DiscoveredPebbleDevice>()
                     .firstOrNull {
                         it.identifier.asString.equals(address, ignoreCase = true) &&
                             primaryPairTransportMatches(
@@ -1094,7 +1094,7 @@ internal class LibPebble3Service(
 
         fun matchesAddress(value: String): Boolean = address.equals(value, ignoreCase = true)
 
-        private fun device(): PebbleDevice? = libPebble.watches.value.firstOrNull {
+        private fun device(): PebbleDevice? = libPebble.currentWatches.firstOrNull {
             it.identifier.asString.equals(address, ignoreCase = true)
         }
 
@@ -1551,7 +1551,7 @@ internal class LibPebble3Service(
                 fail(ERROR_NOT_CONNECTED, "application installation needs a connected compatible watch")
                 return@descriptorInstallOperation
             }
-            val knownAddresses = libPebble.watches.value
+            val knownAddresses = libPebble.currentWatches
                 .filterIsInstance<KnownPebbleDevice>()
                 .map { it.identifier.asString.uppercase() }
                 .distinct()
@@ -1579,7 +1579,7 @@ internal class LibPebble3Service(
                 return@descriptorInstallOperation
             }
             if (device() !is ConnectedPebbleDevice ||
-                libPebble.watches.value.filterIsInstance<KnownPebbleDevice>()
+                libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>()
                     .any { !it.identifier.asString.equals(address, ignoreCase = true) }
             ) {
                 fail(ERROR_NOT_SUPPORTED, "watch availability changed during permission review")
@@ -2013,8 +2013,8 @@ internal class LibPebble3Service(
                 currentCoroutineContext().ensureActive()
 
                 val png = try {
-                    val pixels = IntArray(rockpoolScreenshotPixelCount(bitmap.width, bitmap.height))
-                    bitmap.readPixels(pixels)
+                    val pixels = bitmap.pixels
+                    require(pixels.size == rockpoolScreenshotPixelCount(bitmap.width, bitmap.height))
                     currentCoroutineContext().ensureActive()
                     setProgress(0.65)
                     encodeRockpoolPngRgba(bitmap.width, bitmap.height, pixels)

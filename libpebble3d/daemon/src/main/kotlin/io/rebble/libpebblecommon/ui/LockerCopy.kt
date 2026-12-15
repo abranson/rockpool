@@ -20,7 +20,7 @@ internal class LockerCopy(private val libPebble: LibPebble, private val locker: 
     private var pending: Preview? = null
 
     private suspend fun installed(): Map<Uuid, String> {
-        val hardware = libPebble.watches.value.filterIsInstance<KnownPebbleDevice>().singleOrNull()?.watchType?.watchType
+        val hardware = libPebble.currentWatches.filterIsInstance<KnownPebbleDevice>().singleOrNull()?.watchType?.watchType
             ?: error("A single known watch is required")
         val entries = listOf(AppType.Watchface, AppType.Watchapp).flatMap {
             libPebble.getLocker(it, null, Int.MAX_VALUE).first()
