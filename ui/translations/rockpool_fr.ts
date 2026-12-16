@@ -260,7 +260,7 @@
     <message>
         <location filename="../qml/pages/AppSettingsPage.qml" line="80"/>
         <source>App settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Paramètres de l&apos;application</translation>
     </message>
 </context>
 <context>
@@ -377,12 +377,12 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
         <source>App changes are available only when exactly one watch is paired.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les modifications d&apos;applications ne sont possibles que lorsqu&apos;une seule montre est appairée.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="406"/>
         <source>Connect the watch to install apps.</source>
-        <translation type="unfinished"></translation>
+        <translation>Connectez la montre pour installer des applications.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="137"/>
@@ -488,12 +488,12 @@
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="215"/>
         <source>App changes are available only when exactly one watch is paired.</source>
-        <translation type="unfinished"></translation>
+        <translation>Les modifications d&apos;applications ne sont possibles que lorsqu&apos;une seule montre est appairée.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="225"/>
         <source>Connect the watch to install apps.</source>
-        <translation type="unfinished"></translation>
+        <translation>Connectez la montre pour installer des applications.</translation>
     </message>
     <message>
         <source>Needs Companion</source>
@@ -739,7 +739,7 @@
     <message>
         <location filename="../qml/pages/DeveloperToolsPage.qml" line="244"/>
         <source>Debug logging</source>
-        <translation type="unfinished"></translation>
+        <translation>Journalisation de débogage</translation>
     </message>
     <message>
         <source>Listen Port</source>
@@ -1057,7 +1057,7 @@
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="24"/>
         <source>PebbleOS changelog</source>
-        <translation type="unfinished"></translation>
+        <translation>Journal des modifications de PebbleOS</translation>
     </message>
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="39"/>
@@ -1072,7 +1072,7 @@
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="58"/>
         <source>Update available</source>
-        <translation type="unfinished"></translation>
+        <translation>Mise à jour disponible</translation>
     </message>
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="66"/>
@@ -1082,17 +1082,17 @@
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="80"/>
         <source>This update will also upgrade recovery data. Make sure your Pebble smartwatch is connected to a power adapter.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cette mise à jour mettra aussi à niveau les données de récupération. Assurez-vous que votre montre Pebble est branchée sur un adaptateur secteur.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="88"/>
         <source>Release notes</source>
-        <translation type="unfinished"></translation>
+        <translation>Notes de version</translation>
     </message>
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="97"/>
         <source>No release notes were provided for this update.</source>
-        <translation type="unfinished"></translation>
+        <translation>Aucune note de version n&apos;a été fournie pour cette mise à jour.</translation>
     </message>
     <message>
         <location filename="../qml/pages/FirmwareUpgradePage.qml" line="113"/>
@@ -1161,7 +1161,7 @@
     <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="91"/>
         <source>%1 h</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 h</translation>
     </message>
     <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="95"/>
