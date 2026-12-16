@@ -321,23 +321,23 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="55"/>
         <source>Could not install plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke installere programtillegg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="74"/>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="75"/>
         <source>Could not read plugin state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke lese tilstanden til programtillegget.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="121"/>
         <source>Get Android companion</source>
-        <translation type="unfinished"></translation>
+        <translation>Hent Android-følgeapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="126"/>
         <source>Plugin settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Innstillinger for programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="135"/>
@@ -347,32 +347,32 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="170"/>
         <source>Could not start plugin installation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke starte installasjonen av programtillegget.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="173"/>
         <source>Installation did not return a result. Check Plugins before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installasjonen ga ikke noe resultat. Sjekk programtilleggene før du prøver på nytt.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Watchface</source>
-        <translation type="unfinished"></translation>
+        <translation>Urskive</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Watchapp</source>
-        <translation type="unfinished"></translation>
+        <translation>Klokkeapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
         <source>Needs companion</source>
-        <translation type="unfinished">Trenger følgeapp</translation>
+        <translation>Trenger følgeapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
@@ -433,7 +433,7 @@
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="64"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="111"/>
@@ -448,7 +448,7 @@
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="194"/>
         <source>Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="227"/>
@@ -854,106 +854,106 @@
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="78"/>
         <source>Could not check Speech Note.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke sjekke Speech Note.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="85"/>
         <source>Install Speech Note to use offline dictation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installer Speech Note for diktering uten nett.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="147"/>
         <source>Speech Note is currently busy.</source>
-        <translation type="unfinished"></translation>
+        <translation>Speech Note er opptatt akkurat nå.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="149"/>
         <source>Speech Note is ready. Audio is processed on this phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Speech Note er klar. Lyden behandles lokalt på denne telefonen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="151"/>
         <source>Download a speech model in Speech Note to enable dictation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Last ned talemodell i Speech Note for diktering.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="178"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="183"/>
         <source>Could not read the dictation setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke lese dikteringsinnstillingen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="191"/>
         <source>Dictation is disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering er deaktivert.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="228"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="234"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="240"/>
         <source>Could not change dictation setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke endre dikteringsinnstillingen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="251"/>
         <source>Could not open Speech Note.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke åpne Speech Note.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="279"/>
         <source>Open Speech Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne Speech Note</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="285"/>
         <source>Check again</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjekk på nytt</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="299"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="313"/>
         <source>Dictation</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="301"/>
         <source>Offline voice input</source>
-        <translation type="unfinished"></translation>
+        <translation>Taleinndata uten nett</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="307"/>
         <source>Notification replies and watch apps use Speech Note for offline dictation. Speech recognition runs entirely on this phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Varslingssvar og klokkeapper bruker Speech Note til frakoblet diktering. Talegjenkjenningen kjører utelukkende på denne telefonen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="314"/>
         <source>Use Speech Note for notification replies and watch apps.</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruk Speech Note til varslingssvar og klokkeapper.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="325"/>
         <source>Language: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Språk: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="334"/>
         <source>Model: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Modell: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="345"/>
         <source>Checking Speech Note…</source>
-        <translation type="unfinished"></translation>
+        <translation>Sjekker Speech Note…</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="356"/>
         <source>Get Speech Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Skaff Speech Note</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="357"/>
         <source>Download a model</source>
-        <translation type="unfinished"></translation>
+        <translation>Last ned en modell</translation>
     </message>
 </context>
 <context>
@@ -966,7 +966,7 @@
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="53"/>
         <source>Could not check whether Droidpool is installed.</source>
-        <translation>Kunne ikke kontrollere om Droidpool er installert.</translation>
+        <translation>Kunne ikke sjekke om Droidpool er installert.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DroidpoolControls.qml" line="67"/>
@@ -1847,7 +1847,7 @@
         <location filename="../qml/pages/MainMenuPage.qml" line="30"/>
         <location filename="../qml/pages/MainMenuPage.qml" line="453"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="35"/>
@@ -2194,7 +2194,7 @@
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="14"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="18"/>
@@ -2271,17 +2271,17 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="37"/>
         <source>Enter %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv inn %1.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="43"/>
         <source>Enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriv inn et gyldig nummer.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="45"/>
         <source>This action needs settings that are not supported by this form.</source>
-        <translation type="unfinished"></translation>
+        <translation>Denne handlingen krever innstillinger som ikke støttes av dette skjemaet.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="72"/>
@@ -2326,7 +2326,7 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="150"/>
         <source>Ask on watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Spør på klokka</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="157"/>
@@ -2369,7 +2369,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="27"/>
         <source>Send a message</source>
-        <translation type="unfinished"></translation>
+        <translation>Send en melding</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="28"/>
@@ -2389,7 +2389,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="45"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisk</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
@@ -2404,12 +2404,12 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Show less</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis mindre</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Read more</source>
-        <translation type="unfinished"></translation>
+        <translation>Les mer</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="122"/>
@@ -2430,7 +2430,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="189"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Avansert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="204"/>
@@ -2464,7 +2464,7 @@
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="68"/>
         <source>Cannot open this link.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan ikke åpne denne lenken.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="89"/>
@@ -2497,7 +2497,7 @@
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="235"/>
         <source>Open link in browser?</source>
-        <translation type="unfinished"></translation>
+        <translation>Åpne lenke i en nettleser?</translation>
     </message>
 </context>
 <context>
@@ -2524,17 +2524,17 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="59"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="76"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjern</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="78"/>
         <source>Removing plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Fjerner programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
@@ -2559,7 +2559,7 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="118"/>
         <source>No plugins installed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen programtillegg installert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="119"/>
