@@ -626,7 +626,7 @@
     <message>
         <location filename="../corestoreaccount.cpp" line="313"/>
         <source>Core Devices sign-in was declined or failed.</source>
-        <translation>Innlogging til Core Devices ble avslått eller mislyktes.</translation>
+        <translation>Pålogging til Core Devices ble avslått eller mislyktes.</translation>
     </message>
     <message>
         <location filename="../corestoreaccount.cpp" line="315"/>
@@ -637,7 +637,7 @@
         <location filename="../corestoreaccount.cpp" line="347"/>
         <location filename="../corestoreaccount.cpp" line="364"/>
         <source>Could not complete Core Devices sign-in.</source>
-        <translation>Kunne ikke fullføre innloggingen til Core Devices.</translation>
+        <translation>Kunne ikke fullføre påloggingen til Core Devices.</translation>
     </message>
     <message>
         <location filename="../corestoreaccount.cpp" line="378"/>
@@ -657,7 +657,7 @@
     <message>
         <location filename="../corestoreaccount.cpp" line="440"/>
         <source>The Rockpool daemon disconnected during Core Devices sign-in.</source>
-        <translation>Rockpool-bakgrunnstjenesten koblet fra under innlogging til Core Devices.</translation>
+        <translation>Rockpool-bakgrunnstjenesten koblet fra under pålogging til Core Devices.</translation>
     </message>
 </context>
 <context>
@@ -2321,7 +2321,7 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="147"/>
         <source>Use on watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruk på klokke</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="150"/>
@@ -2361,7 +2361,7 @@
         <location filename="../qml/pages/PluginCatalog.qml" line="78"/>
         <location filename="../qml/pages/PluginCatalog.qml" line="92"/>
         <source>Could not read plugins.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke lese programtilleggene.</translation>
     </message>
 </context>
 <context>
@@ -2394,12 +2394,12 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
         <source>Permissions</source>
-        <translation type="unfinished">Tillatelser</translation>
+        <translation>Tillatelser</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
         <source>Settings</source>
-        <translation type="unfinished">Innstillinger</translation>
+        <translation>Innstillinger</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
@@ -2414,7 +2414,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="122"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktivert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="130"/>
@@ -2505,7 +2505,7 @@
     <message>
         <location filename="../qml/pages/PluginSignInPage.qml" line="85"/>
         <source>Sign in</source>
-        <translation type="unfinished"></translation>
+        <translation>Pålogging</translation>
     </message>
 </context>
 <context>
@@ -2539,12 +2539,12 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Built in</source>
-        <translation type="unfinished"></translation>
+        <translation>Innebygget</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Disabled</source>
-        <translation type="unfinished">Deaktivert</translation>
+        <translation>Deaktivert</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="110"/>
@@ -3020,7 +3020,7 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="400"/>
         <source>Not signed in</source>
-        <translation>Ikke innlogget</translation>
+        <translation>Ikke pålogget</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="523"/>
