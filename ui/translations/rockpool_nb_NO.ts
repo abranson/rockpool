@@ -2384,7 +2384,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="33"/>
         <source>Start work in a cloud coding environment.</source>
-        <translation type="unfinished"></translation>
+        <translation>Start arbeidet i et skybasert kodemiljø.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="45"/>
@@ -2420,12 +2420,12 @@
         <location filename="../qml/pages/PluginDetailsPage.qml" line="130"/>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="131"/>
         <source>Could not change plugin state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke endre tilstand for programtillegg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="134"/>
         <source>Actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Handlinger</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="189"/>
@@ -2435,7 +2435,7 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="204"/>
         <source>Source preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>Kildeinnstillinger</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="208"/>
@@ -2481,18 +2481,18 @@
         <location filename="../qml/pages/PluginSettingsPage.qml" line="134"/>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="141"/>
         <source>Could not read plugin settings updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke lese oppdateringer for programtilleggsinnstillinger.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="168"/>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="179"/>
         <source>Could not open plugin settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke åpne innstillinger for programtillegg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="177"/>
         <source>Invalid plugin settings page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ugyldig innstillingsside for programtillegg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="235"/>
@@ -2514,12 +2514,12 @@
         <location filename="../qml/pages/PluginsPage.qml" line="42"/>
         <location filename="../qml/pages/PluginsPage.qml" line="44"/>
         <source>Could not remove plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke fjerne programtillegg.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="51"/>
         <source>Add plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Legg til programtillegg</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="59"/>
@@ -2549,12 +2549,12 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="110"/>
         <source>Phone plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Programtillegg for telefon</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="110"/>
         <source>Included with watch app</source>
-        <translation type="unfinished"></translation>
+        <translation>Inkludert i klokkeappen</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="118"/>
@@ -2564,7 +2564,7 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="119"/>
         <source>Pull down to add a plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Trekk ned for å legge til et programtillegg.</translation>
     </message>
 </context>
 <context>
@@ -3083,7 +3083,7 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="324"/>
         <source>Dictation</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="401"/>
