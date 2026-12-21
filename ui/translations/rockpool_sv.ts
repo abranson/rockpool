@@ -321,23 +321,23 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="55"/>
         <source>Could not install plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att installera insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="74"/>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="75"/>
         <source>Could not read plugin state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att läsa insticksmodulens tillstånd.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="121"/>
         <source>Get Android companion</source>
-        <translation type="unfinished"></translation>
+        <translation>Hämta följeappen för Android</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="126"/>
         <source>Plugin settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Inställningar för insticksmoduler</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="135"/>
@@ -347,32 +347,32 @@
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="170"/>
         <source>Could not start plugin installation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att starta installationen av insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="173"/>
         <source>Installation did not return a result. Check Plugins before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installationen gav inget resultat. Kontrollera Insticksmoduler innan du försöker igen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmodul</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Watchface</source>
-        <translation type="unfinished"></translation>
+        <translation>Ururtavla</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
         <source>Watchapp</source>
-        <translation type="unfinished"></translation>
+        <translation>Klockapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
         <source>Needs companion</source>
-        <translation type="unfinished">Kräver companion</translation>
+        <translation>Kräver följeapp</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
@@ -433,7 +433,7 @@
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="64"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmoduler</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="111"/>
@@ -448,7 +448,7 @@
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="194"/>
         <source>Plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmodul</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStorePage.qml" line="227"/>
@@ -854,106 +854,106 @@
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="78"/>
         <source>Could not check Speech Note.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att kontrollera Speech Note.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="85"/>
         <source>Install Speech Note to use offline dictation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Installera Speech Note för att använda diktering offline.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="147"/>
         <source>Speech Note is currently busy.</source>
-        <translation type="unfinished"></translation>
+        <translation>Speech Note är upptaget just nu.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="149"/>
         <source>Speech Note is ready. Audio is processed on this phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Speech Note är redo. Ljudet bearbetas på den här telefonen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="151"/>
         <source>Download a speech model in Speech Note to enable dictation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hämta en talmodell i Speech Note för att aktivera diktering.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="178"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="183"/>
         <source>Could not read the dictation setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att läsa dikteringsinställningen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="191"/>
         <source>Dictation is disabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering är inaktiverad.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="228"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="234"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="240"/>
         <source>Could not change dictation setting.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att ändra dikteringsinställningen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="251"/>
         <source>Could not open Speech Note.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att öppna Speech Note.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="279"/>
         <source>Open Speech Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna Speech Note</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="285"/>
         <source>Check again</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrollera igen</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="299"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="313"/>
         <source>Dictation</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="301"/>
         <source>Offline voice input</source>
-        <translation type="unfinished"></translation>
+        <translation>Röstinmatning offline</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="307"/>
         <source>Notification replies and watch apps use Speech Note for offline dictation. Speech recognition runs entirely on this phone.</source>
-        <translation type="unfinished"></translation>
+        <translation>Svar på aviseringar och klockappar använder Speech Note för diktering offline. Taligenkänningen sker helt på den här telefonen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="314"/>
         <source>Use Speech Note for notification replies and watch apps.</source>
-        <translation type="unfinished"></translation>
+        <translation>Använd Speech Note för svar på aviseringar och klockappar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="325"/>
         <source>Language: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Språk: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="334"/>
         <source>Model: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Modell: %1</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="345"/>
         <source>Checking Speech Note…</source>
-        <translation type="unfinished"></translation>
+        <translation>Kontrollerar Speech Note …</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="356"/>
         <source>Get Speech Note</source>
-        <translation type="unfinished"></translation>
+        <translation>Hämta Speech Note</translation>
     </message>
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="357"/>
         <source>Download a model</source>
-        <translation type="unfinished"></translation>
+        <translation>Hämta en modell</translation>
     </message>
 </context>
 <context>
@@ -1847,7 +1847,7 @@
         <location filename="../qml/pages/MainMenuPage.qml" line="30"/>
         <location filename="../qml/pages/MainMenuPage.qml" line="453"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmoduler</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="35"/>
@@ -2194,7 +2194,7 @@
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="14"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmoduler</translation>
     </message>
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="18"/>
@@ -2271,87 +2271,87 @@
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="37"/>
         <source>Enter %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange %1.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="43"/>
         <source>Enter a valid number.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ange ett giltigt tal.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="45"/>
         <source>This action needs settings that are not supported by this form.</source>
-        <translation type="unfinished"></translation>
+        <translation>Åtgärden kräver inställningar som det här formuläret inte stöder.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="72"/>
         <source>Action sent to your connected watches. Open the notification to reply.</source>
-        <translation type="unfinished"></translation>
+        <translation>Åtgärden har skickats till dina anslutna klockor. Öppna aviseringen för att svara.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="73"/>
         <source>Could not send the action to a watch.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att skicka åtgärden till en klocka.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="78"/>
         <source>Done</source>
-        <translation type="unfinished"></translation>
+        <translation>Klart</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="79"/>
         <source>The action failed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Åtgärden misslyckades.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="80"/>
         <source>Could not read the action result.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att läsa resultatet av åtgärden.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="83"/>
         <source>No result was received. The action may have completed; check before sending again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Inget resultat togs emot. Åtgärden kan ha slutförts. Kontrollera innan du skickar den igen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="143"/>
         <source>Run action</source>
-        <translation type="unfinished"></translation>
+        <translation>Kör åtgärd</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="147"/>
         <source>Use on watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Använd på klockan</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="150"/>
         <source>Ask on watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Fråga på klockan</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="157"/>
         <source>No text input</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen textinmatning</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="170"/>
         <source>Send action to watch</source>
-        <translation type="unfinished"></translation>
+        <translation>Skicka åtgärd till klockan</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="177"/>
         <source>Open the notification on your watch to run this action. Text input uses the watch’s available reply methods.</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna aviseringen på klockan för att köra åtgärden. Textinmatningen använder klockans tillgängliga svarsalternativ.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="199"/>
         <source>Make action available on watch?</source>
-        <translation type="unfinished"></translation>
+        <translation>Göra åtgärden tillgänglig på klockan?</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginActionPage.qml" line="199"/>
         <source>Run this action?</source>
-        <translation type="unfinished"></translation>
+        <translation>Köra åtgärden?</translation>
     </message>
 </context>
 <context>
@@ -2361,7 +2361,7 @@
         <location filename="../qml/pages/PluginCatalog.qml" line="78"/>
         <location filename="../qml/pages/PluginCatalog.qml" line="92"/>
         <source>Could not read plugins.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att läsa in insticksmodulerna.</translation>
     </message>
 </context>
 <context>
@@ -2369,84 +2369,84 @@
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="27"/>
         <source>Send a message</source>
-        <translation type="unfinished"></translation>
+        <translation>Skicka ett meddelande</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="28"/>
         <source>Start a Codex Cloud task</source>
-        <translation type="unfinished"></translation>
+        <translation>Starta en Codex Cloud-uppgift</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="32"/>
         <source>Send to a chat or the destination chosen in settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Skicka till en chatt eller målet som valts i inställningarna.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="33"/>
         <source>Start work in a cloud coding environment.</source>
-        <translation type="unfinished"></translation>
+        <translation>Starta arbetet i en utvecklingsmiljö i molnet.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="45"/>
         <source>Automatic</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatiskt</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
         <source>Permissions</source>
-        <translation type="unfinished">Behörigheter</translation>
+        <translation>Behörigheter</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
         <source>Settings</source>
-        <translation type="unfinished">Inställningar</translation>
+        <translation>Inställningar</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Show less</source>
-        <translation type="unfinished"></translation>
+        <translation>Visa mindre</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Read more</source>
-        <translation type="unfinished"></translation>
+        <translation>Läs mer</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="122"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiverad</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="130"/>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="131"/>
         <source>Could not change plugin state.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att ändra insticksmodulens tillstånd.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="134"/>
         <source>Actions</source>
-        <translation type="unfinished"></translation>
+        <translation>Åtgärder</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="189"/>
         <source>Advanced</source>
-        <translation type="unfinished"></translation>
+        <translation>Avancerat</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="204"/>
         <source>Source preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>Källinställningar</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="208"/>
         <source>Choose which plugin provides each type of information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Välj vilken insticksmodul som tillhandahåller varje typ av information.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="235"/>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="236"/>
         <source>Could not change source preference.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att ändra källinställningen.</translation>
     </message>
 </context>
 <context>
@@ -2454,50 +2454,50 @@
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="64"/>
         <source>Invalid plugin reply.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogiltigt svar från insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="65"/>
         <source>The plugin did not reply. Check its settings before trying again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmodulen svarade inte. Kontrollera dess inställningar innan du försöker igen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="68"/>
         <source>Cannot open this link.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det går inte att öppna länken.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="89"/>
         <source>Web sign-in is not available for this plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Webbinloggning är inte tillgänglig för den här insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="101"/>
         <source>This plugin settings operation is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Den här inställningsåtgärden för insticksmodulen stöds inte.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="129"/>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="134"/>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="141"/>
         <source>Could not read plugin settings updates.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att läsa uppdateringarna av insticksmodulens inställningar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="168"/>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="179"/>
         <source>Could not open plugin settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att öppna insticksmodulens inställningar.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="177"/>
         <source>Invalid plugin settings page.</source>
-        <translation type="unfinished"></translation>
+        <translation>Ogiltig inställningssida för insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginSettingsPage.qml" line="235"/>
         <source>Open link in browser?</source>
-        <translation type="unfinished"></translation>
+        <translation>Öppna länken i webbläsaren?</translation>
     </message>
 </context>
 <context>
@@ -2505,7 +2505,7 @@
     <message>
         <location filename="../qml/pages/PluginSignInPage.qml" line="85"/>
         <source>Sign in</source>
-        <translation type="unfinished"></translation>
+        <translation>Logga in</translation>
     </message>
 </context>
 <context>
@@ -2514,57 +2514,57 @@
         <location filename="../qml/pages/PluginsPage.qml" line="42"/>
         <location filename="../qml/pages/PluginsPage.qml" line="44"/>
         <source>Could not remove plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Det gick inte att ta bort insticksmodulen.</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="51"/>
         <source>Add plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Lägg till insticksmodul</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="59"/>
         <source>Plugins</source>
-        <translation type="unfinished"></translation>
+        <translation>Insticksmoduler</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="76"/>
         <source>Remove</source>
-        <translation type="unfinished"></translation>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="78"/>
         <source>Removing plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Tar bort insticksmodul</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Built in</source>
-        <translation type="unfinished"></translation>
+        <translation>Inbyggd</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Disabled</source>
-        <translation type="unfinished">Avaktiverad</translation>
+        <translation>Inaktiverad</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="110"/>
         <source>Phone plugin</source>
-        <translation type="unfinished"></translation>
+        <translation>Telefoninsticksmodul</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="110"/>
         <source>Included with watch app</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingår i klockappen</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="118"/>
         <source>No plugins installed</source>
-        <translation type="unfinished"></translation>
+        <translation>Inga insticksmoduler installerade</translation>
     </message>
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="119"/>
         <source>Pull down to add a plugin.</source>
-        <translation type="unfinished"></translation>
+        <translation>Dra nedåt för att lägga till en insticksmodul.</translation>
     </message>
 </context>
 <context>
@@ -3074,7 +3074,7 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="324"/>
         <source>Dictation</source>
-        <translation type="unfinished"></translation>
+        <translation>Diktering</translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="401"/>
