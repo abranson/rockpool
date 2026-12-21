@@ -646,6 +646,8 @@ private:
             notification.category, lp3wire::kNotificationCategoryMax);
         data.iconName = boundedUtf8(
             notification.iconName, lp3wire::kNotificationIconNameMax);
+        data.actions.assign(notification.actions.constData(),
+                            notification.actions.constData() + notification.actions.size());
         data.image.assign(notification.image.constData(), notification.image.constData() + notification.image.size());
         std::vector<uint8_t> payload;
         if (!lp3wire::encodeNotificationEvent(eventType, data, &payload) ||
@@ -715,7 +717,8 @@ private:
         }
         const int32_t status = m_notifications.command(
             command.command, QString::fromUtf8(
-                command.id.data(), static_cast<int>(command.id.size())));
+                command.id.data(), static_cast<int>(command.id.size())),
+            QString::fromUtf8(command.text.data(), static_cast<int>(command.text.size())));
         std::vector<uint8_t> payload;
         if (!lp3wire::encodeStatusReply(
                 lp3wire::NotificationCommand,

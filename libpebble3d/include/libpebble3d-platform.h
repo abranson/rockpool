@@ -21,12 +21,13 @@ extern "C" {
 #endif
 
 #define LP3_PLATFORM_ABI_MAJOR 1u
-#define LP3_PLATFORM_ABI_MINOR 12u
+#define LP3_PLATFORM_ABI_MINOR 13u
 #define LP3_PLATFORM_SECURE_VALUE_MAX 65400u
 #define LP3_PLATFORM_ICON_COLOR_SOURCE_MAX 256u
 #define LP3_PLATFORM_ICON_COLOR_ICON_MAX 1024u
 
 #define LP3_PLATFORM_NOTIFICATION_IMAGE_MAX (4u + 128u * 128u * 3u)
+#define LP3_PLATFORM_NOTIFICATION_ACTIONS_MAX (6u * (12u + 64u))
 #define LP3_PLATFORM_NOTIFICATION_ID_MAX 64u
 #define LP3_PLATFORM_NOTIFICATION_APPLICATION_ID_MAX 256u
 #define LP3_PLATFORM_NOTIFICATION_APPLICATION_NAME_MAX 256u
@@ -115,7 +116,8 @@ enum lp3_platform_notification_flag {
 
 enum lp3_platform_notification_command {
     LP3_PLATFORM_NOTIFICATION_DISMISS = 1,
-    LP3_PLATFORM_NOTIFICATION_OPEN = 2
+    LP3_PLATFORM_NOTIFICATION_OPEN = 2,
+    LP3_PLATFORM_NOTIFICATION_INVOKE = 3
 };
 
 enum lp3_platform_media_command {
@@ -197,12 +199,16 @@ struct lp3_platform_notification_v1 {
     struct lp3_platform_string icon_name;
     /* ABI 1.9: optional little-endian u16 width/height and packed RGB thumbnail. */
     struct lp3_platform_bytes image;
+    /* ABI 1.13: bounded action records, each with token, type, length, label. */
+    struct lp3_platform_bytes actions;
 };
 
 struct lp3_platform_notification_command_v1 {
     uint32_t struct_size;
     uint32_t command;
     struct lp3_platform_string id;
+    /* ABI 1.13: reply text for invoke actions, empty for other commands. */
+    struct lp3_platform_string text;
 };
 
 struct lp3_platform_message_v1 {

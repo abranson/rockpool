@@ -24,6 +24,7 @@ import io.rebble.libpebblecommon.rockpool.LibPebbleConfigMutationCoordinator
 import io.rebble.libpebblecommon.rockpool.PlatformProviderController
 import io.rebble.libpebblecommon.rockpool.NotificationIconColors
 import io.rebble.libpebblecommon.rockpool.PlatformNotificationBackend
+import io.rebble.libpebblecommon.rockpool.notificationResponses
 import io.rebble.libpebblecommon.rockpool.NotificationFilterCoordinator
 import io.rebble.libpebblecommon.rockpool.ProfileSwitchCoordinator
 import io.rebble.libpebblecommon.rockpool.ProfileSetter
@@ -135,6 +136,7 @@ fun main() {
         loadPlatformNotificationFilters(settings),
         deviceActivity,
         iconColors = iconColors,
+        responses = settings::notificationResponses,
     )
     val timelineWindow = TimelineWindowCoordinator(settings)
     val rfcommSocketFactory = SailfishRfcommSocketFactory()

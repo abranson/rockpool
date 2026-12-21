@@ -4,6 +4,7 @@
 package io.rebble.libpebblecommon.rockpool
 
 import co.touchlab.kermit.Logger
+import io.rebble.libpebblecommon.database.entity.SEND_TEXT_CANNED_SOURCE
 import io.rebble.libpebblecommon.timeline.argbColor
 import io.rebble.libpebblecommon.linux.InactiveLinuxDeviceActivity
 import io.rebble.libpebblecommon.linux.LinuxDeviceActivity
@@ -110,6 +111,7 @@ internal fun mapPlatformNotificationEvent(
     event: PlatformNotificationEvent,
     filters: Map<String, PlatformNotificationFilter>,
     deviceActive: Boolean = false,
+    responses: (String) -> List<String>? = { null },
 ): LinuxNotificationEvent? = when (event) {
     is PlatformNotificationEvent.Posted -> {
         val filter = filters[event.applicationId]
@@ -124,6 +126,10 @@ internal fun mapPlatformNotificationEvent(
                 LinuxNotification(
                     id = event.id,
                     image = event.image,
+                    actions = event.actions,
+                    cannedResponses = if (event.actions.any { it.acceptsText } ||
+                        event.flags and PlatformProviderController.NOTIFICATION_HAS_REPLY_ACTION != 0
+                    ) responses(event.applicationId) else null,
                     replacesId = event.replacesId.ifEmpty { null },
                     timestamp = event.timestampMs.takeIf { it > 0 }
                         ?.let(Instant::fromEpochMilliseconds),
@@ -154,6 +160,19 @@ internal fun mapPlatformNotificationEvent(
         LinuxNotificationEvent.Closed(event.id, event.reason.toUInt())
 }
 
+internal fun RockpoolSettings.notificationResponses(source: String): List<String>? {
+    val groups = entries("canned.")
+    val keys = groups["canned.keys"].orEmpty().split('\u001f')
+    // An explicitly configured global list (including an empty one) takes precedence over Chat.
+    val group = when {
+        source != "keys" && source in keys -> source
+        hasCanonicalCannedResponses(entries(PRIMARY_CANNED_PREFIX)) -> return null
+        SEND_TEXT_CANNED_SOURCE in keys -> SEND_TEXT_CANNED_SOURCE
+        else -> return null
+    }
+    return groups["canned.$group"]?.split('\u001f')?.filter(::validOutgoingText)
+}
+
 /** Provider-backed transport for libpebble3's native-Linux notification pipeline. */
 internal class PlatformNotificationBackend(
     private val controller: PlatformProviderController,
@@ -166,6 +185,9 @@ internal class PlatformNotificationBackend(
     private val iconColors: NotificationIconColors? = null,
     private val executeReply: suspend (String, String, () -> Boolean) -> Int? =
         controller::replyMessage,
+    private val executeAction: suspend (String, String, () -> Boolean) -> Int? =
+        controller::notificationAction,
+    private val responses: (String) -> List<String>? = { null },
 ) : LinuxNotificationBackend {
     private val logger = Logger.withTag("PlatformNotificationBackend")
     private val eventChannel = Channel<LinuxNotificationEvent>(eventCapacity)
@@ -239,6 +261,7 @@ internal class PlatformNotificationBackend(
                 authorizedEvent,
                 filters.get(),
                 deviceActive,
+                responses,
             ) ?: return
             if (eventChannel.trySend(mapped).isFailure) {
                 logger.e { "native notification event queue is full; resetting state" }
@@ -311,6 +334,9 @@ internal class PlatformNotificationBackend(
                 isCurrent,
             )
             is LinuxNotificationCommand.Reply -> executeReply(id, command.text, isCurrent)
+            is LinuxNotificationCommand.Invoke -> executeAction(
+                command.token.toString(), command.text.orEmpty(), isCurrent,
+            )
         } == STATUS_OK
     }
 

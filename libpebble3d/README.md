@@ -35,6 +35,15 @@ ID and reply text, and the helper accepts a reply only once for a current
 `org.nemomobile.CommHistory` SMS/IM/MMS notification whose input action
 resolves to the fixed Sailfish Messages `sendMessage` API.
 
+## Notification actions
+
+Platform ABI 1.13 and Sailfish wire 1.14 carry up to six app actions per
+notification. The helper sends a label, action type and one-use token.
+Only the helper retains the D-Bus destination and arguments. Reply actions
+use Pebble's Response menu for canned and dictated text. Ordinary buttons
+use Generic actions. Both use the notifications domain independently of
+the CommHistory messaging domain.
+
 ## Notification images
 
 The Sailfish provider forwards bounded thumbnails from notification image hints.
@@ -458,6 +467,10 @@ groups, and atomically merges only the supplied groups: an explicit empty group
 clears that source, while omitted valid sources remain durable. It never changes
 the primary list or libpebble3's generic canned-response configuration. An
 explicit empty `com.pebble.sendText` group clears the Chat response record.
+For a new replyable notification, a source-specific group takes precedence
+over the global list. Without either, the watch uses the Chat group if
+present, otherwise libpebble3's defaults. An explicitly empty list at any
+level leaves that notification without canned replies.
 Compatibility favorite contacts are a complete replacement and are projected
 with that group into the watch Contacts, CannedResponses, and AppConfigs
 databases. The projection admits at most ten methods and requires every
@@ -549,7 +562,7 @@ It is deliberately not a list of obsolete endpoints to carry forward.
 | Apps/watchfaces | `Applications1` exposes the compatible per-watch projection, validated shared-locker removal, addressed launch/close with live running state, bounded request-scoped PKJS configuration URL/result handoff, and size-bounded FD-based PBW installation for a sole known watch. Per-watch desired ordering still needs a non-global locker model | libpebble3 |
 | Firmware/recovery/language | `Firmware1` exposes installed versions, recovery mode, bounded update discovery metadata, stable update state, live progress, a race-safe explicit update check, and size-bounded FD-based firmware/language installation | libpebble3 |
 | Timeline/calendar | Account-global `Timeline1.CalendarEnabled`; a bounded read-only Sailfish `platform.calendar` domain enumerates mkcal notebooks and expanded event occurrences through the isolated helper. The internal phone-calendar reconciliation preserves the last complete local projection on unavailable or failed reads and applies successful replacements atomically. `Timeline1.Sync` runs that reconciliation explicitly and returns calendar/event/reminder counts. Operation completion covers the local projection, while normal BlobDB delivery to disconnected watches remains asynchronous | libpebble3 + provider |
-| Notifications/actions/replies | `Notifications1`/`Messaging1`; replies are available only for a live, trusted Sailfish SMS/IM/MMS notification with one narrowly validated input route, and are consumed after one attempt. A `default` action on the same authenticated target separately permits only the fixed `org.sailfishos.Messages.startConversation(ss)` conversation open; notification-provided open D-Bus tuples are never executed, and both actions require the current CommHistory owner. Canonical primary canned groups are account-global and replayed into libpebble3 (including an explicit empty collection), while compatibility groups remain source-scoped and are not reply actions | libpebble3 + provider |
+| Notifications/actions/replies | Sailfish Messages uses the fixed CommHistory routes. Other apps can offer verified notification buttons and editable quick replies through the notifications domain. The watch can send canned responses or dictated text. | libpebble3 + provider |
 | Calls/media/location/profile switching | Calls, media, and bounded one-shot/watch location use the independently healthy Sailfish provider; existing connection-driven profile switching remains daemon-owned | libpebble3 + provider |
 | Contacts/outgoing Chat messages | A bounded read-only Sailfish `platform.contacts` domain synchronizes QtContacts names/IDs into libpebble3 and resolves caller names by exact phone lookup. Primary `Messaging1.Favorites` exposes the same account-global durable favorite projection, `SetFavorites` replaces it, and `SendText` accepts only a current stable method ID rather than an arbitrary destination. Compatibility favorites and `com.pebble.sendText` canned replies are projected transactionally into Contacts, CannedResponses, and AppConfigs BlobDB records. The fixed Chat action on the watch likewise requires a unique current projected recipient; both paths resolve the Telepathy route inside the daemon and send through the fixed Sailfish Messages command. Native-Linux notifications still do not supply participant lookup keys, so contact-specific notification policy remains pending | libpebble3 + provider |
 | Health and units | Account-global `Health1` settings projection on every watch; compatibility health strings round-trip only `female`/`male`. The compatibility UI exposes the bounded legacy health dashboard and addressed incremental sync, explicitly labelled as shared account history rather than per-watch provenance | libpebble3d |
@@ -930,13 +943,13 @@ source-invalidated reads preserve the last complete projection. Exact phone
 lookup is also used to enrich call events whose voice-call source provides
 only a line ID.
 
-The notification domain sends incoming notifications as events and accepts
-only narrow actions against a helper-retained numeric notification ID:
+The notification domain sends incoming notifications as events. Commands
+identify a live notification or a retained action token.
 
 ```text
 Event NotificationPosted/NotificationClosed (request_id = 0)
     u16 event                   // 2 = posted, 3 = closed
-    u16 reserved = 0
+    u16 actions_length          // bytes, zero for closed events
     u32 flags                   // bit 0 safe default action; bit 1 safe reply
     i64 timestamp_ms
     u32 close_reason            // 0 unknown, otherwise specification values 1..4
@@ -949,6 +962,7 @@ Event NotificationPosted/NotificationClosed (request_id = 0)
     u32 category_length
     u32 icon_name_length
     u8  strings[...]            // concatenated in the order above
+    u8  actions[actions_length] // wire 1.14, before the optional thumbnail
     // Wire 1.10: optional trailing thumbnail, posted events only:
     u16 image_width             // 1..128, little-endian
     u16 image_height            // 1..128, little-endian
@@ -957,9 +971,11 @@ Event NotificationPosted/NotificationClosed (request_id = 0)
 Request NotificationCommand (request_id != 0)
     u16 operation = 2
     u16 reserved = 0
-    u32 command                 // 1 = dismiss, 2 = open authenticated conversation
+    u32 command                 // 1 = dismiss, 2 = open conversation, 3 = invoke
     u32 id_length
-    u8  id[id_length]
+    u32 text_length             // zero except for editable actions
+    u8  id[id_length]           // decimal action token for invoke
+    u8  text[text_length]       // UTF-8, at most 512 bytes
 
 Complete NotificationStatus (matching request_id, payload size 8)
     u16 operation = 2
@@ -974,7 +990,23 @@ body. A closed event has only ID and close reason; all other fields are zero or
 empty. The helper drops transient, hidden, group-summary, and empty
 notifications before encoding.
 
-Image-free events retain the original layout. A thumbnail suffix must be
+Each action consists of a nonzero u32 token, a u32 type (0 for a button,
+1 for editable input), a u32 label length and 1–64 UTF-8 label bytes.
+The watch receives the label and an action index. The Linux listener maps
+that index back to the token for the active timeline UUID. The helper
+consumes the token before dispatch and drops unused tokens on replacement,
+closure, eviction or notification service loss.
+
+For app actions, the helper checks that the process which posted the
+notification owns the target service. It rechecks ownership at invocation
+and calls the original unique D-Bus owner. It accepts up to eight bounded
+string, integer or boolean arguments. AppSupport actions additionally
+require the fixed `com.jolla.apkd` notification methods and matching
+origin key and action label. Choices-only inputs and actions without a
+verified remote method are omitted. CommHistory uses the separate fixed
+Open and MessageReply routes described below.
+
+A thumbnail suffix must be
 complete and at most 49156 bytes. The provider captures `image-data` (including
 legacy `image_data`/`icon_data`) or local `image-path`/`image_path` hints, bounds
 input sizes, and scales to 128 pixels on the longest side. File images must be
@@ -1039,7 +1071,7 @@ Complete MessageReplyStatus (matching request_id, payload size 8)
     u32 status
 ```
 
-The helper grants reply authority only when the current unique owner of
+The helper grants MessageReply authority only when the current unique owner of
 `org.nemomobile.CommHistory` posted an active notification in exactly one of
 the `x-nemo.messaging.sms`, `x-nemo.messaging.im`, or
 `x-nemo.messaging.mms` categories. Its action must be an `input` action whose
@@ -1052,9 +1084,8 @@ fixed three-QString `sendMessage(account, recipient, replyText)` call, so a
 reply is one-shot even on a timeout or error. Owner changes, notification
 replacement/removal, and bounded active-ID eviction revoke it.
 
-Hints are input to this narrow parser, not executable authority. In
-particular, Telepathy ChannelDispatcher/DRAFT routes and arbitrary hinted
-destinations, paths, interfaces, members, or argument lists are never used.
+The CommHistory parser excludes Telepathy ChannelDispatcher/DRAFT routes
+and accepts only the Messages method and arguments described above.
 
 The calls domain reports the one call selected for Pebble phone-control and
 accepts only fixed operations against the helper-observed handler ID:

@@ -93,6 +93,8 @@ struct lp3_copied_notification_event {
     char icon_name[LP3_PLATFORM_NOTIFICATION_ICON_NAME_MAX + 1];
     uint32_t image_size;
     uint8_t image[LP3_PLATFORM_NOTIFICATION_IMAGE_MAX];
+    uint32_t actions_size;
+    uint8_t actions[LP3_PLATFORM_NOTIFICATION_ACTIONS_MAX];
 };
 
 struct lp3_copied_call_event {
@@ -356,7 +358,7 @@ static void set_literal(char *destination, size_t destination_size,
 static void set_snapshot_state(const char *state, const char *error) {
     memset(&loader.snapshot, 0, sizeof(loader.snapshot));
     set_literal(loader.snapshot.state, sizeof(loader.snapshot.state), state);
-    set_literal(loader.snapshot.abi_version, sizeof(loader.snapshot.abi_version), "1.12");
+    set_literal(loader.snapshot.abi_version, sizeof(loader.snapshot.abi_version), "1.13");
     set_literal(loader.snapshot.domains, sizeof(loader.snapshot.domains), "0");
     set_literal(loader.snapshot.helper_pid, sizeof(loader.snapshot.helper_pid), "0");
     set_literal(loader.snapshot.supported_domains,
@@ -646,7 +648,7 @@ static int string_empty(const struct lp3_platform_string *value) {
 
 static int valid_notification_image(const struct lp3_platform_notification_v1 *notification) {
     uint32_t width, height;
-    if (notification->struct_size < sizeof(*notification) ||
+    if (notification->struct_size < offsetof(struct lp3_platform_notification_v1, actions) ||
         notification->image.size == 0) {
         return 1;
     }
@@ -660,6 +662,33 @@ static int valid_notification_image(const struct lp3_platform_notification_v1 *n
            notification->image.size == 4 + width * height * 3;
 }
 
+static uint32_t read_u32(const uint8_t *data) {
+    return data[0] | ((uint32_t)data[1] << 8) | ((uint32_t)data[2] << 16) |
+        ((uint32_t)data[3] << 24);
+}
+
+static int valid_notification_actions(const struct lp3_platform_bytes *actions) {
+    uint32_t tokens[6] = { 0 };
+    uint32_t count = 0;
+    uint32_t offset = 0;
+    if (actions == NULL || actions->size == 0) return 1;
+    if (actions->data == NULL || actions->size > LP3_PLATFORM_NOTIFICATION_ACTIONS_MAX) return 0;
+    while (offset < actions->size) {
+        uint32_t token, type, length, index;
+        if (count == 6 || actions->size - offset < 12) return 0;
+        token = read_u32(actions->data + offset);
+        type = read_u32(actions->data + offset + 4);
+        length = read_u32(actions->data + offset + 8);
+        if (token == 0 || (type != 0 && type != 1) || length == 0 || length > 64 ||
+            length > actions->size - offset - 12 ||
+            !valid_utf8((const char *)actions->data + offset + 12, length)) return 0;
+        for (index = 0; index < count; ++index) if (tokens[index] == token) return 0;
+        tokens[count++] = token;
+        offset += 12 + length;
+    }
+    return offset == actions->size;
+}
+
 static int valid_notification(
     uint32_t event_type,
     const struct lp3_platform_notification_v1 *notification) {
@@ -668,11 +697,13 @@ static int valid_notification(
         notification->reserved != 0 ||
         !valid_string(&notification->id,
                       LP3_PLATFORM_NOTIFICATION_ID_MAX, 0) ||
+        (notification->struct_size >= sizeof(*notification) &&
+         !valid_notification_actions(&notification->actions)) ||
         notification->icon.size != 0 || !valid_notification_image(notification)) {
         return 0;
     }
     if (event_type == LP3_PLATFORM_EVENT_NOTIFICATION_CLOSED) {
-        return (notification->struct_size < sizeof(*notification) || notification->image.size == 0) &&
+        return (notification->struct_size < offsetof(struct lp3_platform_notification_v1, actions) || notification->image.size == 0) &&
                notification->flags == 0 && notification->timestamp_ms == 0 &&
                notification->close_reason <= 4 &&
                string_empty(&notification->replaces_id) &&
@@ -681,7 +712,8 @@ static int valid_notification(
                string_empty(&notification->title) &&
                string_empty(&notification->body) &&
                string_empty(&notification->category) &&
-               string_empty(&notification->icon_name);
+               string_empty(&notification->icon_name) &&
+               (notification->struct_size < sizeof(*notification) || notification->actions.size == 0);
     }
     return event_type == LP3_PLATFORM_EVENT_NOTIFICATION &&
            (notification->flags &
@@ -1195,9 +1227,13 @@ static void provider_event(void *context, const struct lp3_platform_event_v1 *ev
                     &event->notification->category);
         copy_string(copied->icon_name, sizeof(copied->icon_name),
                     &event->notification->icon_name);
-        if (event->notification->struct_size >= sizeof(*event->notification)) {
+        if (event->notification->struct_size >= offsetof(struct lp3_platform_notification_v1, actions)) {
             copied->image_size = event->notification->image.size;
             if (copied->image_size) memcpy(copied->image, event->notification->image.data, copied->image_size);
+        }
+        if (event->notification->struct_size >= sizeof(*event->notification)) {
+            copied->actions_size = event->notification->actions.size;
+            if (copied->actions_size) memcpy(copied->actions, event->notification->actions.data, copied->actions_size);
         }
         ++notification_event_count;
     } else if (event->type == LP3_PLATFORM_EVENT_CALL) {
@@ -1935,7 +1971,7 @@ static size_t encode_notification_event(
         event->icon_name,
     };
     uint32_t lengths[8];
-    size_t total = 52 + event->image_size;
+    size_t total = 52 + event->actions_size + event->image_size;
     size_t offset;
     size_t index;
 
@@ -1951,12 +1987,18 @@ static size_t encode_notification_event(
     put_u32(payload + 4, event->flags);
     put_u64(payload + 8, (uint64_t)event->timestamp_ms);
     put_u32(payload + 16, event->close_reason);
+    if (event->actions_size > UINT16_MAX) return 0;
+    put_u16(payload + 2, (uint16_t)event->actions_size);
     for (index = 0; index < 8; ++index) {
         put_u32(payload + 20 + index * 4, lengths[index]);
     }
     offset = 52;
     for (index = 0; index < 8; ++index) {
         append_copied_string(payload, &offset, values[index]);
+    }
+    if (event->actions_size) {
+        memcpy(payload + offset, event->actions, event->actions_size);
+        offset += event->actions_size;
     }
     if (event->image_size) memcpy(payload + offset, event->image, event->image_size);
     offset += event->image_size;
@@ -1974,7 +2016,8 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_drainNotification
         LP3_PLATFORM_NOTIFICATION_TITLE_MAX +
         LP3_PLATFORM_NOTIFICATION_BODY_MAX +
         LP3_PLATFORM_NOTIFICATION_CATEGORY_MAX +
-        LP3_PLATFORM_NOTIFICATION_ICON_NAME_MAX + LP3_PLATFORM_NOTIFICATION_IMAGE_MAX];
+        LP3_PLATFORM_NOTIFICATION_ICON_NAME_MAX +
+        LP3_PLATFORM_NOTIFICATION_ACTIONS_MAX + LP3_PLATFORM_NOTIFICATION_IMAGE_MAX];
     jclass byte_array_class;
     jobjectArray result;
     size_t count;
@@ -2672,9 +2715,8 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_drainContactEvent
     return result;
 }
 
-JNIEXPORT jint JNICALL
-Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationCommand(
-    JNIEnv *env, jclass klass, jint command_value, jstring id_value) {
+static jint notification_command_impl(
+    JNIEnv *env, jint command_value, jstring id_value, jstring text_value) {
     const char *id;
     jsize id_size;
     size_t index;
@@ -2683,11 +2725,11 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationComma
     uint64_t command_domains;
     int32_t result = LP3_PLATFORM_UNAVAILABLE;
     int command_gate_held;
-    (void)klass;
-
     if (id_value == NULL ||
         (command_value != LP3_PLATFORM_NOTIFICATION_DISMISS &&
-         command_value != LP3_PLATFORM_NOTIFICATION_OPEN)) {
+         command_value != LP3_PLATFORM_NOTIFICATION_OPEN &&
+         command_value != LP3_PLATFORM_NOTIFICATION_INVOKE) ||
+        (command_value == LP3_PLATFORM_NOTIFICATION_INVOKE && text_value == NULL)) {
         return LP3_PLATFORM_INVALID_ARGUMENT;
     }
     id_size = (*env)->GetStringUTFLength(env, id_value);
@@ -2705,6 +2747,17 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationComma
             result = LP3_PLATFORM_INVALID_ARGUMENT;
             goto done;
         }
+    }
+
+    char text[LP3_PLATFORM_MESSAGE_TEXT_MAX + 1];
+    uint32_t text_size = 0;
+    if (command_value == LP3_PLATFORM_NOTIFICATION_INVOKE &&
+        !java_string_to_utf8(env, text_value, text,
+                             LP3_PLATFORM_MESSAGE_TEXT_MAX,
+                             &text_size, 1)) {
+        result = (*env)->ExceptionCheck(env) ?
+            LP3_PLATFORM_INTERNAL_ERROR : LP3_PLATFORM_INVALID_ARGUMENT;
+        goto done;
     }
 
     command_domains = LP3_PLATFORM_DOMAIN_NOTIFICATIONS;
@@ -2726,6 +2779,10 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationComma
         command.command = (uint32_t)command_value;
         command.id.data = id;
         command.id.size = (uint32_t)id_size;
+        if (command_value == LP3_PLATFORM_NOTIFICATION_INVOKE) {
+            command.text.data = text;
+            command.text.size = text_size;
+        }
         result = loader.api->notification_command(
             loader.instance, request_id, &command);
     }
@@ -2737,6 +2794,21 @@ Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationComma
 done:
     (*env)->ReleaseStringUTFChars(env, id_value, id);
     return result;
+}
+
+JNIEXPORT jint JNICALL
+Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationCommand(
+    JNIEnv *env, jclass klass, jint command_value, jstring id_value) {
+    (void)klass;
+    return notification_command_impl(env, command_value, id_value, NULL);
+}
+
+JNIEXPORT jint JNICALL
+Java_io_rebble_libpebblecommon_rockpool_PlatformProviderNative_notificationAction(
+    JNIEnv *env, jclass klass, jstring token_value, jstring text_value) {
+    (void)klass;
+    return notification_command_impl(env, LP3_PLATFORM_NOTIFICATION_INVOKE,
+                                     token_value, text_value);
 }
 
 JNIEXPORT jint JNICALL

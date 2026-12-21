@@ -16,6 +16,8 @@
 #include <QDateTime>
 #include <QDataStream>
 #include <QDBusConnection>
+#include <QDBusConnectionInterface>
+#include <QDBusReply>
 #include <QDBusMessage>
 #include <QDBusMetaType>
 #include <QDBusObjectPath>
@@ -73,6 +75,15 @@ struct PendingNotification {
     QStringList actions;
 
     PendingNotification() : replacesId(0) {}
+};
+
+struct ActionTarget {
+    uint32_t notificationId;
+    QString service;
+    QString sender;
+    QString owner;
+    QDBusMessage call;
+    bool acceptsText;
 };
 
 struct ReplyTarget {
@@ -302,6 +313,7 @@ QByteArray notificationImageData(DBusMessageIter *variant) {
 
 size_t maximumHintString(const QString &name) {
     if (name == QStringLiteral("x-nemo-image-preview-path")) return 4096;
+    if (name == QStringLiteral("x-nemo-origin-key")) return kMaximumEncodedArgument;
     if (name == QStringLiteral("x-nemo-origin-package") ||
         name == QStringLiteral("x-nemo-owner") ||
         name == QStringLiteral("desktop-entry")) {
@@ -325,7 +337,7 @@ size_t maximumHintString(const QString &name) {
 }
 
 size_t dynamicActionHintMaximum(const PendingNotification &pending,
-                                const QString &name) {
+                                const QString &name, bool allowDefault = false) {
     const QString actionPrefix = QStringLiteral("x-nemo-remote-action-");
     const QString typePrefix = QStringLiteral("x-nemo-remote-action-type-");
     QString action;
@@ -337,9 +349,7 @@ size_t dynamicActionHintMaximum(const PendingNotification &pending,
         action = name.mid(actionPrefix.size());
         maximum = kMaximumRemoteAction;
     }
-    // The default action is authority only to call our fixed conversation
-    // method. Never retain or inspect its notification-supplied D-Bus tuple.
-    if (action.isEmpty() || action == QStringLiteral("default")) {
+    if (action.isEmpty() || (!allowDefault && action == QStringLiteral("default"))) {
         return 0;
     }
     for (int index = 0; index + 1 < pending.actions.size(); index += 2) {
@@ -348,6 +358,36 @@ size_t dynamicActionHintMaximum(const PendingNotification &pending,
         }
     }
     return 0;
+}
+
+// Nemo advertises input metadata as a{sv}. A choices-only action must
+// never receive arbitrary canned or dictated text.
+bool editableInput(DBusMessageIter *variant) {
+    DBusMessageIter value;
+    dbus_message_iter_recurse(variant, &value);
+    char *signature = dbus_message_iter_get_signature(&value);
+    const bool matches = signature && strcmp(signature, "a{sv}") == 0;
+    dbus_free(signature);
+    if (!matches) return false;
+
+    DBusMessageIter entries;
+    dbus_message_iter_recurse(&value, &entries);
+    bool editable = false;
+    int count = 0;
+    while (dbus_message_iter_get_arg_type(&entries) == DBUS_TYPE_DICT_ENTRY) {
+        DBusMessageIter entry;
+        dbus_message_iter_recurse(&entries, &entry);
+        QString key;
+        if (++count > kMaximumHints || !readBasicString(&entry, &key, kMaximumHintName) ||
+            !dbus_message_iter_next(&entry)) return false;
+        if (key == QStringLiteral("editable")) {
+            const QVariant flag = readVariant(&entry, 0);
+            if (flag.type() != QVariant::Bool || !flag.toBool()) return false;
+            editable = true;
+        }
+        dbus_message_iter_next(&entries);
+    }
+    return editable;
 }
 
 uint32_t bigEndian32(const QByteArray &bytes, int offset) {
@@ -422,6 +462,93 @@ bool validBoundedText(const QString &value, int maximumBytes) {
         bytes.size() <= maximumBytes &&
         lp3wire::validUtf8(std::string(
             bytes.constData(), static_cast<size_t>(bytes.size())));
+}
+
+// Only invoke a method belonging to the process which posted Notify.
+// AppSupport uses separate Qt (Notify) and GDBus (action) connections.
+QString actionOwner(const QString &service, const QString &sender) {
+    QDBusConnectionInterface *bus = QDBusConnection::sessionBus().interface();
+    if (!bus || !sender.startsWith(QLatin1Char(':'))) return QString();
+    const QString owner = bus->serviceOwner(service).value();
+    if (owner.isEmpty() || owner == sender) return owner;
+    const uint pid = bus->servicePid(sender).value();
+    return pid && pid == bus->servicePid(owner).value() ? owner : QString();
+}
+
+bool actionArgument(const QString &token, QVariant *value) {
+    QString text;
+    if (decodeCanonicalStringVariant(token, &text)) {
+        if (text.contains(QChar(0))) return false;
+        *value = text;
+        return true;
+    }
+    // Never ask QDataStream to instantiate an arbitrary notification type.
+    if (token.size() > 20) return false;
+    const QByteArray bytes = QByteArray::fromBase64(token.toLatin1());
+    if (bytes.size() < 6 || bytes.at(4) || QString::fromLatin1(bytes.toBase64()) != token)
+        return false;
+    int size;
+    switch (bigEndian32(bytes, 0)) {
+    case QVariant::Bool: size = 1; break;
+    case QVariant::Int:
+    case QVariant::UInt: size = 4; break;
+    case QVariant::LongLong:
+    case QVariant::ULongLong: size = 8; break;
+    default: return false;
+    }
+    if (bytes.size() != 5 + size) return false;
+    QDataStream stream(bytes);
+    stream >> *value;
+    return stream.status() == QDataStream::Ok && stream.atEnd();
+}
+
+bool parseAction(const PendingNotification &pending, const QString &key,
+                 const QString &displayName, QHash<QString, QString> *owners,
+                 ActionTarget *target) {
+    const QString remote = pending.hints.value(
+        QStringLiteral("x-nemo-remote-action-") + key).toString();
+    const QStringList parts = remote.split(QLatin1Char(' '));
+    if (parts.size() < 4 || parts.size() > 12 ||
+        !dbus_validate_bus_name(parts.at(0).toUtf8().constData(), NULL) ||
+        !dbus_validate_path(parts.at(1).toUtf8().constData(), NULL) ||
+        !dbus_validate_interface(parts.at(2).toUtf8().constData(), NULL) ||
+        !dbus_validate_member(parts.at(3).toUtf8().constData(), NULL)) return false;
+    const QString type = pending.hints.value(
+        QStringLiteral("x-nemo-remote-action-type-") + key).toString();
+    const bool input = type == QStringLiteral("input");
+    const QVariant editable = pending.hints.value(
+        QStringLiteral("x-nemo-remote-action-input-") + key);
+    if ((!type.isEmpty() && !input && type != QStringLiteral("button")) ||
+        (editable.isValid() && (!input || !editable.toBool()))) return false;
+
+    QVariantList arguments;
+    for (int j = 4; j < parts.size(); ++j) {
+        QVariant argument;
+        if (!actionArgument(parts.at(j), &argument)) break;
+        arguments.append(argument);
+    }
+    if (arguments.size() != parts.size() - 4) return false;
+    const QString service = parts.first();
+    if (service == QStringLiteral("com.jolla.apkd") &&
+        (parts.at(1) != QStringLiteral("/com/jolla/apkd") ||
+         parts.at(2) != service ||
+         parts.at(3) != (input ? QStringLiteral("notificationActionInvokeInput") :
+                                 QStringLiteral("notificationActionInvoke")) ||
+         arguments.size() != 2 || arguments.first().type() != QVariant::String ||
+         arguments.last().type() != QVariant::String ||
+         arguments.first().toString().isEmpty() ||
+         arguments.first().toString() != stringHint(pending.hints, "x-nemo-origin-key") ||
+         arguments.last().toString() != displayName)) return false;
+
+    if (!owners->contains(service)) owners->insert(service, actionOwner(service, pending.sender));
+    const QString owner = owners->value(service);
+    if (owner.isEmpty()) return false;
+    // Bind to the unique owner, so reassignment cannot redirect a watch action.
+    QDBusMessage call = QDBusMessage::createMethodCall(
+        owner, parts.at(1), parts.at(2), parts.at(3));
+    call.setArguments(arguments);
+    *target = ActionTarget{0, service, pending.sender, owner, call, input};
+    return true;
 }
 
 bool containsActionKey(const QStringList &actions, const QString &key) {
@@ -687,11 +814,14 @@ public:
         return available;
     }
 
-    int32_t command(uint32_t commandValue, const QString &id) {
+    int32_t command(uint32_t commandValue, const QString &id, const QString &text = QString()) {
         bool ok = false;
         const uint32_t numericId = id.toUInt(&ok);
         if (!started || !available || !ok || numericId == 0) {
             return LP3_PLATFORM_INVALID_ARGUMENT;
+        }
+        if (commandValue == LP3_PLATFORM_NOTIFICATION_INVOKE) {
+            return invokeAction(numericId, text);
         }
         if (commandValue == LP3_PLATFORM_NOTIFICATION_DISMISS) {
             if (!activeIds.contains(numericId)) {
@@ -764,6 +894,27 @@ public:
             return succeeded ? LP3_PLATFORM_OK : LP3_PLATFORM_IO_ERROR;
         }
         return LP3_PLATFORM_INVALID_ARGUMENT;
+    }
+
+    int32_t invokeAction(uint32_t token, const QString &text) {
+        auto it = actionTargets.find(token);
+        if (it == actionTargets.end()) return LP3_PLATFORM_UNAVAILABLE;
+        const ActionTarget target = it.value();
+        if (target.acceptsText ? (text.trimmed().isEmpty() ||
+                !validBoundedText(text, LP3_PLATFORM_MESSAGE_TEXT_MAX)) : !text.isEmpty()) {
+            return LP3_PLATFORM_INVALID_ARGUMENT;
+        }
+        // Consume before dispatch. An ambiguous timeout must not allow a second send.
+        actionTargets.erase(it);
+        QDBusConnection bus = QDBusConnection::sessionBus();
+        if (!bus.isConnected() || actionOwner(target.service, target.sender) != target.owner) {
+            return LP3_PLATFORM_UNAVAILABLE;
+        }
+        QDBusMessage call = target.call;
+        if (target.acceptsText) call << text;
+        const QDBusMessage result = bus.call(call, QDBus::Block, kCommandTimeoutMs);
+        return result.type() == QDBusMessage::ReplyMessage ?
+            LP3_PLATFORM_OK : LP3_PLATFORM_IO_ERROR;
     }
 
     int32_t reply(const QString &id, const QString &text) {
@@ -951,6 +1102,7 @@ private:
     void clearTrackedNotifications() {
         const QList<uint32_t> ids = activeOrder;
         activeIds.clear();
+        actionTargets.clear();
         replyTargets.clear();
         conversationTargets.clear();
         activeOrder.clear();
@@ -1093,10 +1245,8 @@ private:
                 return DBUS_HANDLER_RESULT_HANDLED;
             }
             PendingNotification pending;
+            pending.sender = QString::fromUtf8(dbus_message_get_sender(message));
             if (self->parseNotify(message, &pending)) {
-                pending.sender = QString::fromUtf8(
-                    dbus_message_get_sender(message) == NULL ? "" :
-                    dbus_message_get_sender(message));
                 const QString key = pendingKey(
                     dbus_message_get_sender(message),
                     dbus_message_get_serial(message));
@@ -1238,10 +1388,21 @@ private:
             if (key == QStringLiteral("x-nemo-image-preview-data") && pending->image.isEmpty()) {
                 pending->image = notificationImageData(&entry);
             }
+            const QString inputPrefix = QStringLiteral("x-nemo-remote-action-input-");
+            if (key.startsWith(inputPrefix) &&
+                containsActionKey(pending->actions, key.mid(inputPrefix.size()))) {
+                if (recognizedHints.contains(key)) return false;
+                recognizedHints.insert(key);
+                pending->hints.insert(key, editableInput(&entry));
+                dbus_message_iter_next(&hintsIterator);
+                continue;
+            }
             size_t maximum = maximumHintString(key);
             bool dynamicActionHint = false;
             if (maximum == 0) {
-                maximum = dynamicActionHintMaximum(*pending, key);
+                // CommHistory Open uses only the validated conversation target.
+                maximum = dynamicActionHintMaximum(*pending, key,
+                    !pending->sender.isEmpty() && pending->sender != commHistoryOwner);
                 dynamicActionHint = maximum != 0;
             }
             if (maximum != 0) {
@@ -1258,6 +1419,51 @@ private:
             dbus_message_iter_next(&hintsIterator);
         }
         return true;
+    }
+
+    void collectActions(uint32_t id, const PendingNotification &pending, QByteArray *actions) {
+        if (pending.sender.isEmpty() || pending.sender == commHistoryOwner) return;
+        QHash<QString, QString> owners;
+        // Match the watch menu order used by the mobile app. Prefer replies
+        // when there are more actions than the transport can carry.
+        QList<int> replies, buttons;
+        QHash<QString, int> occurrences;
+        int open = -1;
+        for (int i = 0; i + 1 < pending.actions.size(); i += 2) {
+            const QString key = pending.actions.at(i);
+            if (key.isEmpty() || key == QStringLiteral("app")) continue;
+            ++occurrences[key];
+            if (key == QStringLiteral("default")) open = i;
+            else if (pending.hints.value(QStringLiteral("x-nemo-remote-action-type-") + key)
+                     == QStringLiteral("input")) replies.append(i);
+            else buttons.append(i);
+        }
+        if (open >= 0) buttons.append(open);
+        int count = 0;
+        for (int i : replies + buttons) {
+            if (count == static_cast<int>(lp3wire::kNotificationActionsMax)) break;
+            const QString key = pending.actions.at(i);
+            if (occurrences.value(key) != 1) continue;
+            const QString label = key == QStringLiteral("default") ?
+                QStringLiteral("Open on phone") : pending.actions.at(i + 1).trimmed();
+            if (!validBoundedText(label, lp3wire::kNotificationActionLabelMax)) continue;
+            ActionTarget target;
+            if (!parseAction(pending, key, pending.actions.at(i + 1), &owners, &target)) continue;
+            target.notificationId = id;
+            if (lastActionToken == UINT32_MAX) break;
+            const uint32_t token = ++lastActionToken;
+            actionTargets.insert(token, target);
+            const QByteArray bytes = label.toUtf8();
+            const int offset = actions->size();
+            actions->resize(offset + lp3wire::kNotificationActionRecordSize);
+            uint8_t *record = reinterpret_cast<uint8_t *>(actions->data()) + offset;
+            lp3wire::put32(record, token);
+            lp3wire::put32(record + 4, target.acceptsText ?
+                lp3wire::NotificationActionReply : lp3wire::NotificationActionGeneric);
+            lp3wire::put32(record + 8, bytes.size());
+            actions->append(bytes);
+            ++count;
+        }
     }
 
     void post(uint32_t id, const PendingNotification &pendingNotification) {
@@ -1324,6 +1530,7 @@ private:
 
         trackActive(id, canReply ? &target : NULL,
                     canOpen ? &target : NULL);
+        collectActions(id, pendingNotification, &notification.actions);
         postedCallback(notification);
     }
 
@@ -1341,6 +1548,10 @@ private:
         }
         replyTargets.remove(id);
         conversationTargets.remove(id);
+        for (auto it = actionTargets.begin(); it != actionTargets.end();) {
+            if (it.value().notificationId == id) it = actionTargets.erase(it);
+            else ++it;
+        }
         activeOrder.removeAll(id);
         return true;
     }
@@ -1357,12 +1568,8 @@ private:
         }
         activeOrder.append(id);
         while (activeOrder.size() > kMaximumActive) {
-            const uint32_t evicted = activeOrder.takeFirst();
-            if (activeIds.remove(evicted)) {
-                replyTargets.remove(evicted);
-                conversationTargets.remove(evicted);
-                emitClosed(evicted, 0);
-            }
+            const uint32_t evicted = activeOrder.first();
+            if (removeActive(evicted)) emitClosed(evicted, 0);
         }
     }
 
@@ -1389,6 +1596,8 @@ private:
     QString commHistoryOwner;
     QMap<QString, PendingNotification> pending;
     QSet<uint32_t> activeIds;
+    uint32_t lastActionToken = 0;
+    QHash<uint32_t, ActionTarget> actionTargets;
     QHash<uint32_t, ReplyTarget> replyTargets;
     QHash<uint32_t, ReplyTarget> conversationTargets;
     QList<uint32_t> activeOrder;
@@ -1415,8 +1624,8 @@ bool NotificationMonitor::start() {
 }
 
 int32_t NotificationMonitor::command(uint32_t commandValue,
-                                     const QString &id) {
-    return m_private->command(commandValue, id);
+                                     const QString &id, const QString &text) {
+    return m_private->command(commandValue, id, text);
 }
 
 int32_t NotificationMonitor::reply(const QString &id, const QString &text) {

@@ -20,8 +20,11 @@
 namespace lp3wire {
 
 static const uint16_t kMajor = 1;
-static const uint16_t kMinor = 13;
+static const uint16_t kMinor = 14;
 static const size_t kNotificationImageMax = 4 + 128 * 128 * 3;
+static const size_t kNotificationActionsMax = 6;
+static const size_t kNotificationActionLabelMax = 64;
+static const size_t kNotificationActionRecordSize = 12;
 static const size_t kHeaderSize = 24;
 static const size_t kMaxFrameSize = 64 * 1024;
 
@@ -74,6 +77,12 @@ enum NotificationFlag {
 enum NotificationCommand {
     NotificationDismiss = 1,
     NotificationOpen = 2,
+    NotificationInvoke = 3,
+};
+
+enum NotificationActionType {
+    NotificationActionGeneric = 0,
+    NotificationActionReply = 1,
 };
 
 enum CallCommand {
@@ -143,11 +152,13 @@ struct NotificationData {
     std::string category;
     std::string iconName;
     std::vector<uint8_t> image;
+    std::vector<uint8_t> actions;
 };
 
 struct NotificationCommandData {
     uint32_t command;
     std::string id;
+    std::string text;
 };
 
 struct MessageReplyData {
@@ -502,6 +513,42 @@ inline bool validNotificationId(const std::string &id,
     return value != 0;
 }
 
+inline bool validNotificationActions(const std::vector<uint8_t> &actions) {
+    if (actions.empty()) return true;
+    if (actions.size() > kNotificationActionsMax *
+            (kNotificationActionRecordSize + kNotificationActionLabelMax)) {
+        return false;
+    }
+    size_t offset = 0;
+    uint32_t tokens[kNotificationActionsMax] = { 0 };
+    size_t count = 0;
+    while (offset < actions.size()) {
+        if (count == kNotificationActionsMax ||
+            actions.size() - offset < kNotificationActionRecordSize) {
+            return false;
+        }
+        const uint32_t token = get32(&actions[offset]);
+        const uint32_t type = get32(&actions[offset + 4]);
+        const uint32_t length = get32(&actions[offset + 8]);
+        if (token == 0 || (type != NotificationActionGeneric &&
+                           type != NotificationActionReply) || length == 0 ||
+            length > kNotificationActionLabelMax ||
+            actions.size() - offset - kNotificationActionRecordSize < length) {
+            return false;
+        }
+        for (size_t index = 0; index < count; ++index) {
+            if (tokens[index] == token) return false;
+        }
+        tokens[count++] = token;
+        const std::string label(
+            reinterpret_cast<const char *>(&actions[offset + kNotificationActionRecordSize]),
+            length);
+        if (!validText(label, kNotificationActionLabelMax, false)) return false;
+        offset += kNotificationActionRecordSize + length;
+    }
+    return offset == actions.size();
+}
+
 inline bool validCallId(const std::string &id, bool allowEmpty = false) {
     if (id.empty()) {
         return allowEmpty;
@@ -558,7 +605,8 @@ inline bool validNotificationImage(const std::vector<uint8_t> &image) {
 
 inline bool validNotification(uint16_t eventType,
                               const NotificationData &notification) {
-    if (!validNotificationId(notification.id) || !validNotificationImage(notification.image)) {
+    if (!validNotificationId(notification.id) || !validNotificationImage(notification.image) ||
+        !validNotificationActions(notification.actions)) {
         return false;
     }
     if (eventType == NotificationClosed) {
@@ -567,7 +615,8 @@ inline bool validNotification(uint16_t eventType,
                notification.applicationId.empty() &&
                notification.applicationName.empty() && notification.title.empty() &&
                notification.body.empty() && notification.category.empty() &&
-               notification.iconName.empty() && notification.image.empty();
+               notification.iconName.empty() && notification.image.empty() &&
+               notification.actions.empty();
     }
     return eventType == NotificationPosted && notification.closeReason == 0 &&
            (notification.flags & ~(NotificationHasDefaultAction |
@@ -612,6 +661,7 @@ inline bool encodeNotificationEvent(uint16_t eventType,
     }
     payload->assign(52, 0);
     put16(&(*payload)[0], eventType);
+    put16(&(*payload)[2], static_cast<uint16_t>(notification.actions.size()));
     put32(&(*payload)[4], notification.flags);
     put64(&(*payload)[8], static_cast<uint64_t>(notification.timestampMs));
     put32(&(*payload)[16], notification.closeReason);
@@ -631,6 +681,7 @@ inline bool encodeNotificationEvent(uint16_t eventType,
     appendText(payload, notification.body);
     appendText(payload, notification.category);
     appendText(payload, notification.iconName);
+    payload->insert(payload->end(), notification.actions.begin(), notification.actions.end());
     payload->insert(payload->end(), notification.image.begin(), notification.image.end());
     return payload->size() <= kMaxFrameSize - kHeaderSize;
 }
@@ -642,8 +693,7 @@ inline bool decodeNotificationEvent(const std::vector<uint8_t> &payload,
     uint16_t decodedEvent;
     size_t offset = 52;
 
-    if (eventType == NULL || notification == NULL || payload.size() < offset ||
-        get16(&payload[2]) != 0) {
+    if (eventType == NULL || notification == NULL || payload.size() < offset) {
         return false;
     }
     decodedEvent = get16(&payload[0]);
@@ -661,6 +711,11 @@ inline bool decodeNotificationEvent(const std::vector<uint8_t> &payload,
         offset > payload.size()) {
         return false;
     }
+    const uint16_t actionSize = get16(&payload[2]);
+    if (actionSize > payload.size() - offset) return false;
+    decoded.actions.assign(payload.begin() + offset,
+                           payload.begin() + offset + actionSize);
+    offset += actionSize;
     decoded.image.assign(payload.begin() + offset, payload.end());
     if (!validNotification(decodedEvent, decoded)) return false;
     *eventType = decodedEvent;
@@ -669,9 +724,12 @@ inline bool decodeNotificationEvent(const std::vector<uint8_t> &payload,
 }
 
 inline bool validNotificationCommand(const NotificationCommandData &command) {
-    return (command.command == NotificationDismiss ||
-            command.command == NotificationOpen) &&
-           validNotificationId(command.id);
+    if ((command.command != NotificationDismiss &&
+         command.command != NotificationOpen &&
+         command.command != NotificationInvoke) ||
+        !validNotificationId(command.id)) return false;
+    return command.command == NotificationInvoke ?
+        validText(command.text, kMessageTextMax) : command.text.empty();
 }
 
 inline bool encodeNotificationCommand(const NotificationCommandData &command,
@@ -679,24 +737,27 @@ inline bool encodeNotificationCommand(const NotificationCommandData &command,
     if (payload == NULL || !validNotificationCommand(command)) {
         return false;
     }
-    payload->assign(12, 0);
+    payload->assign(16, 0);
     put16(&(*payload)[0], NotificationCommand);
     put32(&(*payload)[4], command.command);
     put32(&(*payload)[8], static_cast<uint32_t>(command.id.size()));
+    put32(&(*payload)[12], static_cast<uint32_t>(command.text.size()));
     appendText(payload, command.id);
+    appendText(payload, command.text);
     return true;
 }
 
 inline bool decodeNotificationCommand(const std::vector<uint8_t> &payload,
                                       NotificationCommandData *command) {
     NotificationCommandData decoded;
-    size_t offset = 12;
+    size_t offset = 16;
     if (command == NULL || payload.size() < offset ||
         get16(&payload[0]) != NotificationCommand || get16(&payload[2]) != 0) {
         return false;
     }
     decoded.command = get32(&payload[4]);
     if (!readText(payload, &offset, get32(&payload[8]), &decoded.id) ||
+        !readText(payload, &offset, get32(&payload[12]), &decoded.text) ||
         offset != payload.size() || !validNotificationCommand(decoded)) {
         return false;
     }

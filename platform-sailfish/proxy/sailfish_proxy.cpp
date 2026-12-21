@@ -23,6 +23,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <cstddef>
 #include <condition_variable>
 #include <deque>
 #include <map>
@@ -840,6 +841,9 @@ bool dispatchFrame(SailfishInstance *instance, const lp3wire::Frame &frame) {
             abiNotification.icon_name = abiString(notification.iconName);
             abiNotification.image.data = notification.image.empty() ? NULL : &notification.image[0];
             abiNotification.image.size = static_cast<uint32_t>(notification.image.size());
+            abiNotification.actions.data = notification.actions.empty() ? NULL :
+                &notification.actions[0];
+            abiNotification.actions.size = static_cast<uint32_t>(notification.actions.size());
             event.type = eventType == lp3wire::NotificationPosted ?
                 LP3_PLATFORM_EVENT_NOTIFICATION :
                 LP3_PLATFORM_EVENT_NOTIFICATION_CLOSED;
@@ -1453,17 +1457,27 @@ int32_t notificationCommand(
     std::shared_ptr<Pending> pending(
         new Pending(lp3wire::NotificationCommand));
 
+    const uint32_t minimumSize = static_cast<uint32_t>(
+        offsetof(lp3_platform_notification_command_v1, text));
     if (instance == NULL || requestId == 0 ||
         (requestId & (UINT64_C(1) << 63)) != 0 || command == NULL ||
-        command->struct_size < sizeof(*command) || command->id.size == 0 ||
+        command->struct_size < minimumSize || command->id.size == 0 ||
         command->id.size > LP3_PLATFORM_NOTIFICATION_ID_MAX ||
         command->id.data == NULL ||
         (command->command != LP3_PLATFORM_NOTIFICATION_DISMISS &&
-         command->command != LP3_PLATFORM_NOTIFICATION_OPEN)) {
+         command->command != LP3_PLATFORM_NOTIFICATION_OPEN &&
+         command->command != LP3_PLATFORM_NOTIFICATION_INVOKE) ||
+        (command->command == LP3_PLATFORM_NOTIFICATION_INVOKE &&
+         (command->struct_size < sizeof(*command) || command->text.size >
+          LP3_PLATFORM_MESSAGE_TEXT_MAX ||
+          (command->text.size > 0 && command->text.data == NULL)))) {
         return LP3_PLATFORM_INVALID_ARGUMENT;
     }
     wireCommand.command = command->command;
     wireCommand.id.assign(command->id.data, command->id.size);
+    if (command->command == LP3_PLATFORM_NOTIFICATION_INVOKE && command->text.size) {
+        wireCommand.text.assign(command->text.data, command->text.size);
+    }
     requiredDomains = lp3wire::DomainNotifications;
     if (wireCommand.command == lp3wire::NotificationOpen) {
         requiredDomains |= lp3wire::DomainMessaging;

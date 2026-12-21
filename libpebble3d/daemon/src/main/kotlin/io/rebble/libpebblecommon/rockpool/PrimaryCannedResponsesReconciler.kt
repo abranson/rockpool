@@ -21,6 +21,10 @@ private fun LibPebbleConfig.withCannedResponses(responses: List<String>): LibPeb
         copy(notificationConfig = notificationConfig.copy(cannedResponses = responses))
     }
 
+internal fun hasCanonicalCannedResponses(values: Map<String, String>): Boolean =
+    values[PRIMARY_CANNED_CONFIGURED_SETTING] == "true" ||
+        values.keys.any { it.endsWith(PRIMARY_CANNED_NAME_SUFFIX) }
+
 /** Replays the canonical primary canned-response collection into libpebble3 config. */
 internal class PrimaryCannedResponsesReconciler(
     private val settings: RockpoolSettings,
@@ -91,9 +95,7 @@ internal class PrimaryCannedResponsesReconciler(
     @Synchronized
     fun reconcile(): Boolean {
         val canonical = settings.entries(PRIMARY_CANNED_PREFIX)
-        val configured = canonical[PRIMARY_CANNED_CONFIGURED_SETTING] == "true" ||
-            canonical.keys.any { it.endsWith(PRIMARY_CANNED_NAME_SUFFIX) }
-        if (!configured) {
+        if (!hasCanonicalCannedResponses(canonical)) {
             reconciliationSettled = true
             return true
         }

@@ -54,8 +54,14 @@ Health history and several settings are shared across the account; they do not
 represent independent per-watch data. App installation, removal and ordering
 currently require exactly one paired watch; independent ordering for multiple
 watches remains pending.
-Message replies are restricted to supported Sailfish Messages notifications;
-an arbitrary application's notification does not automatically support replies.
+
+Open a notification on the watch to see the actions Rockpool can forward,
+such as **Archive** or **Reply**. Sailfish Messages and apps that publish
+editable quick replies, including supported AppSupport apps, can receive
+a canned message or a dictated reply. Dictation requires a watch microphone
+and Speech Note. Rockpool uses the app's saved responses first, then any
+explicitly configured global list, then **Chat → Replies** or the built-in
+defaults. Actions expire when the phone replaces or closes the notification.
 
 The watch page shows its battery percentage when available from Bluetooth or the
 watch library. In each watch's Settings, **Low battery warning** selects a warning

@@ -90,6 +90,10 @@
         "parameterTypes": ["int", "java.lang.String"]
       },
       {
+        "name": "notificationAction",
+        "parameterTypes": ["java.lang.String", "java.lang.String"]
+      },
+      {
         "name": "replyMessage",
         "parameterTypes": ["java.lang.String", "java.lang.String"]
       },

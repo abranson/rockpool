@@ -4,6 +4,7 @@
 package io.rebble.libpebblecommon.rockpool
 
 import co.touchlab.kermit.Logger
+import io.rebble.libpebblecommon.linux.notifications.LinuxNotificationAction
 import io.rebble.libpebblecommon.timeline.TimelineColor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -32,7 +33,7 @@ import kotlin.time.Duration.Companion.seconds
 internal data class PlatformProviderSnapshot(
     val state: String,
     val provider: String = "",
-    val abiVersion: String = "1.12",
+    val abiVersion: String = "1.13",
     val buildId: String = "",
     val domains: Long = 0,
     val supportedDomains: Long = 0,
@@ -98,6 +99,7 @@ internal sealed interface PlatformNotificationEvent {
         val category: String,
         val iconName: String,
         val image: io.rebble.libpebblecommon.linux.notifications.LinuxNotificationImage? = null,
+        val actions: List<LinuxNotificationAction> = emptyList(),
     ) : PlatformNotificationEvent
 
     data class Closed(val id: String, val reason: Int) : PlatformNotificationEvent
@@ -380,6 +382,16 @@ internal class PlatformProviderController(
         command: Int,
         id: String,
         isCurrent: () -> Boolean,
+    ): Int? = runNotificationCommand(command, id, "", isCurrent)
+
+    suspend fun notificationAction(token: String, text: String, isCurrent: () -> Boolean): Int? =
+        runNotificationCommand(NOTIFICATION_INVOKE, token, text, isCurrent)
+
+    private suspend fun runNotificationCommand(
+        command: Int,
+        id: String,
+        text: String,
+        isCurrent: () -> Boolean,
     ): Int? =
         withContext(Dispatchers.IO) {
             lifecycleLock.withLock {
@@ -392,11 +404,13 @@ internal class PlatformProviderController(
                 if (!nativeLibraryLoaded || current.domains and requiredDomains != requiredDomains) {
                     return@withLock STATUS_UNAVAILABLE
                 }
-                runCatching { PlatformProviderNative.notificationCommand(command, id) }
-                    .getOrElse {
-                        logger.w { "platform notification command failed: ${it.message}" }
-                        STATUS_UNAVAILABLE
-                    }
+                runCatching {
+                    if (command == NOTIFICATION_INVOKE) PlatformProviderNative.notificationAction(id, text)
+                    else PlatformProviderNative.notificationCommand(command, id)
+                }.getOrElse {
+                    logger.w { "platform notification command failed: ${it.message}" }
+                    STATUS_UNAVAILABLE
+                }
             }
         }
 
@@ -941,7 +955,8 @@ internal class PlatformProviderController(
     }
 
     internal fun decodeNotification(record: ByteArray): PlatformNotificationEvent? {
-        if (record.size < NOTIFICATION_PREFIX_SIZE || record.u16(2) != 0) return null
+        if (record.size < NOTIFICATION_PREFIX_SIZE) return null
+        val actionBytes = record.u16(2)
         val type = record.u16(0)
         val flags = record.u32(4)?.toInt() ?: return null
         val timestampMs = record.i64(8) ?: return null
@@ -962,6 +977,28 @@ internal class PlatformProviderController(
             if ('\u0000' in text) return null
             values += text
             offset += length.toInt()
+        }
+        if (actionBytes > record.size - offset) return null
+        val actions = mutableListOf<LinuxNotificationAction>()
+        if (actionBytes > 0) {
+            if (type != NOTIFICATION_POSTED_EVENT ||
+                actionBytes > NOTIFICATION_ACTION_MAX * (12 + NOTIFICATION_ACTION_LABEL_MAX)
+            ) return null
+            val reader = RecordReader(record.copyOfRange(offset, offset + actionBytes), 0)
+            while (!reader.finished()) {
+                if (actions.size >= NOTIFICATION_ACTION_MAX) return null
+                val token = reader.u32()?.toUInt() ?: return null
+                if (token == 0u || actions.any { it.token == token }) return null
+                val acceptsText = when (reader.u32()) {
+                    0L -> false
+                    1L -> true
+                    else -> return null
+                }
+                val label = reader.string(NOTIFICATION_ACTION_LABEL_MAX, false) ?: return null
+                if (label.isBlank()) return null
+                actions += LinuxNotificationAction(token, label, acceptsText)
+            }
+            offset += actionBytes
         }
         val image = if (offset == record.size) null else
             io.rebble.libpebblecommon.linux.notifications.LinuxNotificationImage.decode(record.copyOfRange(offset, record.size))
@@ -989,6 +1026,7 @@ internal class PlatformProviderController(
                     category = values[6],
                     iconName = values[7],
                     image = image,
+                    actions = actions,
                 )
             }
             NOTIFICATION_CLOSED_EVENT -> {
@@ -1302,7 +1340,7 @@ internal class PlatformProviderController(
             kind == CONTACT_QUERY_PHONE && (nextOffset != 0 || count > 1)) {
             return null
         }
-        val reader = ContactReader(record, CONTACT_PREFIX_SIZE)
+        val reader = RecordReader(record, CONTACT_PREFIX_SIZE)
         val contacts = ArrayList<PlatformContactRecord>(count)
         repeat(count) {
             val flags = reader.u32()?.toInt() ?: return null
@@ -1322,7 +1360,7 @@ internal class PlatformProviderController(
         )
     }
 
-    private inner class ContactReader(
+    private inner class RecordReader(
         private val data: ByteArray,
         private var offset: Int,
     ) {
@@ -1397,7 +1435,7 @@ internal class PlatformProviderController(
             state = field(0).ifEmpty { "failed" },
             provider = field(1),
             buildId = field(2),
-            abiVersion = field(3).ifEmpty { "1.12" },
+            abiVersion = field(3).ifEmpty { "1.13" },
             domains = field(4).toLongOrNull() ?: 0,
             helperPid = field(5).toLongOrNull() ?: 0,
             error = field(6),
@@ -1474,6 +1512,9 @@ internal class PlatformProviderController(
         const val STATUS_INTERNAL_ERROR = 8
         const val NOTIFICATION_DISMISS = 1
         const val NOTIFICATION_OPEN = 2
+        private const val NOTIFICATION_INVOKE = 3
+        private const val NOTIFICATION_ACTION_MAX = 6
+        private const val NOTIFICATION_ACTION_LABEL_MAX = 64
         const val NOTIFICATION_HAS_DEFAULT_ACTION = 1
         const val NOTIFICATION_HAS_REPLY_ACTION = 1 shl 1
         const val NOTIFICATION_FLAGS =
@@ -1642,6 +1683,9 @@ internal object PlatformProviderNative {
 
     @JvmStatic
     external fun notificationCommand(command: Int, id: String): Int
+
+    @JvmStatic
+    external fun notificationAction(token: String, text: String): Int
 
     @JvmStatic
     external fun replyMessage(id: String, text: String): Int

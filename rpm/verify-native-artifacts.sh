@@ -36,9 +36,9 @@ require_line()
 
 require_line 'format=3'
 require_line 'target_arch=aarch64'
-require_line 'platform_abi=1.12'
+require_line 'platform_abi=1.13'
 require_line 'launcher_abi=1'
-require_line 'sailfish_wire=1.13'
+require_line 'sailfish_wire=1.14'
 
 for field in format source_mode target_arch rockpool_commit mobileapp_commit \
     builder_image_id platform_abi launcher_abi sailfish_wire; do
