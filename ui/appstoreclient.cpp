@@ -44,6 +44,13 @@ QUrl storeOrigin(AppStoreClient::Source source)
         : QUrl(QStringLiteral("https://appstore-api.rebble.io"));
 }
 
+void addHardwareFilter(QUrlQuery &query, const QString &hardware)
+{
+    if (!hardware.isEmpty() && hardware != QStringLiteral("unknown"))
+        query.addQueryItem("hardware", hardware);
+    query.addQueryItem("filter_hardware", "true");
+}
+
 AppStoreClient::Source sourceOf(const QString &storeId)
 {
     return storeId.startsWith(corePrefix) ? AppStoreClient::CoreDevices : AppStoreClient::Rebble;
@@ -124,14 +131,10 @@ void AppStoreClient::fetchHome(Type type)
 
     QUrlQuery query;
     query.addQueryItem("firmware_version", "3");
-    if (type != TypePlugin && !m_hardwarePlatform.isEmpty()) {
-        query.addQueryItem("hardware", m_hardwarePlatform);
-        query.addQueryItem("filter_hardware", "true");
-    }
+    addHardwareFilter(query, m_hardwarePlatform);
 
     const QString section = type == TypePlugin ? QStringLiteral("plugins")
-        : type == TypeWatchface ? QStringLiteral("watchfaces")
-        : m_source == CoreDevices ? QStringLiteral("watchapps-and-companions") : QStringLiteral("apps");
+        : type == TypeWatchface ? QStringLiteral("faces") : QStringLiteral("apps");
     QUrl storeUrl = storeOrigin(m_source).resolved(QUrl(QStringLiteral("/api/v1/home/") + section));
     storeUrl.setQuery(query);
     QNetworkRequest request(storeUrl);
@@ -290,10 +293,8 @@ void AppStoreClient::fetchListing(const QUrl &url, Source source)
     // Limit is preserved in links as long as it differs from default(20).
     query.removeQueryItem("limit");
     query.addQueryItem("limit", QString::number(m_limit));
-    if (!query.hasQueryItem("hardware")) {
-        query.addQueryItem("hardware", m_hardwarePlatform);
-        query.addQueryItem("filter_hardware", "true");
-    }
+    if (!query.hasQueryItem("hardware") && !query.hasQueryItem("filter_hardware"))
+        addHardwareFilter(query, m_hardwarePlatform);
     storeUrl.setQuery(query);
     QNetworkRequest request(storeUrl);
     qDebug() << "fetching link" << request.url();
@@ -388,7 +389,7 @@ void AppStoreClient::search(const QString &searchString, Type type, int page)
 
     const Source source = m_source;
     const bool core = source == CoreDevices;
-    QUrl url(core ? QStringLiteral("https://gm3s9tryo4-dsn.algolia.net/1/indexes/apps/query")
+    QUrl url(core ? QStringLiteral("https://appsearch.cluster.repebble.com/1/indexes/apps/query")
                   : QStringLiteral("https://7683ow76eq-dsn.algolia.net/1/indexes/rebble-appstore-production/query"));
     QNetworkRequest request(url);
     request.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
