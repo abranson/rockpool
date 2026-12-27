@@ -232,7 +232,7 @@ Page {
             width: parent.width
 
             PageHeader {
-                title: qsTr("Settings")
+                title: qsTranslate("MainMenuPage", "Settings")
             }
 
             SectionHeader {
@@ -296,7 +296,7 @@ Page {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2 * x - quietTimeArrow.width - Theme.paddingMedium
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Quiet Time")
+                    text: qsTranslate("QuietTimePage", "Quiet Time")
                     color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                     truncationMode: TruncationMode.Fade
                 }
@@ -321,7 +321,7 @@ Page {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2 * x - dictationArrow.width - Theme.paddingMedium
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Dictation")
+                    text: qsTranslate("DictationSettingsPage", "Dictation")
                     color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                 }
                 Icon {
@@ -540,7 +540,7 @@ Page {
                     x: Theme.horizontalPageMargin
                     width: parent.width - 2 * x - timelineArrow.width - Theme.paddingMedium
                     anchors.verticalCenter: parent.verticalCenter
-                    text: qsTr("Timeline window")
+                    text: qsTranslate("TimelineSettingsDialog", "Timeline window")
                     color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
                     truncationMode: TruncationMode.Fade
                 }

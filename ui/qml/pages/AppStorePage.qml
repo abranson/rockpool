@@ -61,7 +61,7 @@ Page {
         }
 
         header: PageHeader {
-            title: root.grpName || (root.showPlugins ? qsTr("Plugins") : root.showCategories ? qsTr("Categories") : qsTr("Collections"))
+            title: root.grpName || (root.showPlugins ? qsTranslate("PluginsPage", "Plugins") : root.showCategories ? qsTr("Categories") : qsTr("Collections"))
             description: root.storeSource === AppStoreClient.CoreDevices ? "Core Devices" : "Rebble"
         }
 
@@ -191,7 +191,7 @@ Page {
                     Label {
                         width: parent.width
                         elide: Text.ElideRight
-                        text: model.isPlugin ? qsTr("Plugin") : showCategories ? (model.collection ? model.collection : qsTr("All Apps")) : model.category
+                        text: model.isPlugin ? qsTranslate("AppStoreDetailsPage", "Plugin") : showCategories ? (model.collection ? model.collection : qsTr("All Apps")) : model.category
                     }
                     Row {
                         spacing: Theme.paddingSmall

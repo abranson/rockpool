@@ -104,7 +104,7 @@ Page {
         });
         devMenuModel.append({
             icon: "device-upload",
-            text: qsTr("Install from file"),
+            text: qsTranslate("ImportPackagePage", "Install from file"),
             page: "ImportPackagePage.qml",
             call: null
         });
@@ -278,7 +278,7 @@ Page {
             }
 
             Button {
-                text: qsTr("Cancel")
+                text: qsTranslate("HealthSettingsDialog", "Cancel")
                 visible: !busyIndicator.visible
                 width: parent.width
                 onClicked: {

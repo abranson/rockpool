@@ -176,7 +176,7 @@ Page {
             }
             TextSwitch {
                 width: parent.width
-                text: qsTr("Show notifications")
+                text: qsTranslate("AppPermissionsPage", "Show notifications")
                 enabled: root.editable
                 automaticCheck: false
                 checked: root.settings.dndShowNotifications === "1"

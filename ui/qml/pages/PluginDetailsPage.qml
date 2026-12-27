@@ -71,14 +71,14 @@ Page {
             visible: !root.plugin.builtin || root.plugin.configurable
 
             MenuItem {
-                text: qsTr("Permissions")
+                text: qsTranslate("InstalledAppDelegate", "Permissions")
                 visible: !root.plugin.builtin
                 onClicked: pageStack.push(Qt.resolvedUrl("AppPermissionsPage.qml"), {
                     appUuid: root.plugin.uuid, appName: root.plugin.name
                 })
             }
             MenuItem {
-                text: qsTr("Settings")
+                text: qsTranslate("MainMenuPage", "Settings")
                 visible: root.plugin.configurable
                 onClicked: pageStack.push(Qt.resolvedUrl("PluginSettingsPage.qml"), {
                     appUuid: root.plugin.uuid, appName: root.plugin.name

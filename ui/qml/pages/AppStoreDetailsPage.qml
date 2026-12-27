@@ -379,7 +379,7 @@ Page {
                             width: parent.width - 2 * Theme.paddingSmall
                             anchors.horizontalCenter: parent.horizontalCenter
                             visible: root.app && root.app.companion && !root.app.isPlugin
-                            text: root.companionMessage.length > 0 ? root.companionMessage : qsTr("Needs companion")
+                            text: root.companionMessage.length > 0 ? root.companionMessage : qsTranslate("AppStorePage", "Needs companion")
                             color: Theme.secondaryColor
                             font.pixelSize: Theme.fontSizeSmall
                             horizontalAlignment: Text.AlignHCenter
@@ -459,7 +459,7 @@ Page {
                         width: (parent.width - parent.columnSpacing) / 2
                     }
                     Label {
-                        text: qsTr("Version")
+                        text: qsTranslate("InstalledAppDelegate", "Version")
                         font.bold: true
                         width: (parent.width - parent.columnSpacing) / 2
                     }

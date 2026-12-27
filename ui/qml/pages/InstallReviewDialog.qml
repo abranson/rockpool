@@ -110,8 +110,8 @@ Dialog {
 
             DialogHeader {
                 title: qsTr("Install %1?").arg(root.review.appName || qsTr("app"))
-                acceptText: qsTr("Install")
-                cancelText: qsTr("Cancel")
+                acceptText: qsTranslate("AppStoreDetailsPage", "Install")
+                cancelText: qsTranslate("HealthSettingsDialog", "Cancel")
             }
 
             Label {
@@ -150,7 +150,7 @@ Dialog {
                             width: parent.width
                             textFormat: Text.PlainText
                             text: (modelData.reason ? modelData.reason + "\n" : "")
-                                  + (modelData.required === true ? qsTr("Required by the app") : qsTr("Optional"))
+                                  + (modelData.required === true ? qsTranslate("AppPermissionsPage", "Required by the app") : qsTranslate("AppPermissionsPage", "Optional"))
                             color: Theme.secondaryColor
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.Wrap
@@ -159,7 +159,7 @@ Dialog {
                             width: parent.width
                             text: permissionRow.decided ? (permissionRow.granted ? qsTranslate("AppPermissionsPage", "Allowed")
                                                                                 : qsTranslate("AppPermissionsPage", "Denied"))
-                                  : modelData.automatic === true ? qsTr("Allowed automatically")
+                                  : modelData.automatic === true ? qsTranslate("AppPermissionsPage", "Allowed automatically")
                                   : (modelData.needsAnswer === true ? qsTr("Choose whether to allow this") : qsTr("Optional decision"))
                             color: permissionRow.decided ? Theme.highlightColor : Theme.secondaryColor
                             font.pixelSize: Theme.fontSizeSmall
@@ -183,7 +183,7 @@ Dialog {
                         spacing: Theme.paddingSmall
 
                         IconButton {
-                            Accessible.name: qsTr("Allow")
+                            Accessible.name: qsTranslate("AppPermissionsPage", "Allow")
                             Accessible.role: Accessible.Button
                             icon.source: "image://theme/icon-m-accept"
                             icon.color: permissionRow.granted ? Theme.highlightColor : Theme.primaryColor
@@ -191,7 +191,7 @@ Dialog {
                             onClicked: root.setDecision(modelData.key, true)
                         }
                         IconButton {
-                            Accessible.name: qsTr("Deny")
+                            Accessible.name: qsTranslate("AppPermissionsPage", "Deny")
                             Accessible.role: Accessible.Button
                             icon.source: "image://theme/icon-m-cancel"
                             icon.color: permissionRow.decided && !permissionRow.granted ? Theme.highlightColor : Theme.primaryColor

@@ -106,7 +106,7 @@ Page {
                 width: parent.width - x - Theme.horizontalPageMargin
                 Label { text: modelData.name; width: parent.width; truncationMode: TruncationMode.Fade }
                 Label {
-                    text: modelData.builtin ? (modelData.enabled ? qsTr("Built in") : qsTr("Disabled"))
+                    text: modelData.builtin ? (modelData.enabled ? qsTr("Built in") : qsTranslate("HealthSettingsDialog", "Disabled"))
                                            : modelData.phoneOnly ? qsTr("Phone plugin") : qsTr("Included with watch app")
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.secondaryColor

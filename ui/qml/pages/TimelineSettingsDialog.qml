@@ -90,7 +90,7 @@ Dialog {
             }
 
             SectionHeader {
-                text: qsTr("Notifications")
+                text: qsTranslate("NotificationsPage", "Notifications")
             }
 
             TextField {

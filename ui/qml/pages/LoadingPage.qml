@@ -20,7 +20,7 @@ Page {
             text: qsTr("Loading and Connecting...")
         }
         Button {
-            text: qsTr("Restart Service")
+            text: qsTranslate("DeveloperToolsPage", "Restart Service")
             onClicked: rockPool.restartService()
             width: parent.width
         }

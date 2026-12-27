@@ -32,7 +32,7 @@ Dialog {
         DialogHeader {
             title: qsTr("Select Location")
             defaultAcceptText: ""
-            defaultCancelText: qsTr("Cancel")
+            defaultCancelText: qsTranslate("HealthSettingsDialog", "Cancel")
         }
         TextField {
             width: parent.width

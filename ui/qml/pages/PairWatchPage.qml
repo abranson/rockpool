@@ -83,7 +83,7 @@ Page {
                 }
                 Label {
                     text: pairPage.connectingTo === modelData.address
-                          ? qsTr("Connecting…")
+                          ? qsTranslate("MainMenuPage", "Connecting…")
                           : modelData.address + "   " + modelData.rssi + " dBm"
                     font.pixelSize: Theme.fontSizeSmall
                     color: Theme.secondaryColor

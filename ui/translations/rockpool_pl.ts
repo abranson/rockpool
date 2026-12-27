@@ -69,6 +69,7 @@
     </message>
     <message>
         <location filename="../qml/pages/PermissionLabels.js" line="15"/>
+        <location filename="../qml/pages/QuietTimePage.qml" line="179"/>
         <source>Show notifications</source>
         <translation type="unfinished"></translation>
     </message>
@@ -176,6 +177,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AppPermissionsPage.qml" line="158"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="162"/>
         <source>Allowed automatically</source>
         <translation type="unfinished"></translation>
     </message>
@@ -226,11 +228,13 @@
     </message>
     <message>
         <location filename="../qml/pages/AppPermissionsPage.qml" line="286"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="153"/>
         <source>Required by the app</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppPermissionsPage.qml" line="287"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="153"/>
         <source>Optional</source>
         <translation type="unfinished"></translation>
     </message>
@@ -241,11 +245,13 @@
     </message>
     <message>
         <location filename="../qml/pages/AppPermissionsPage.qml" line="328"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="186"/>
         <source>Allow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppPermissionsPage.qml" line="343"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="194"/>
         <source>Deny</source>
         <translation type="unfinished"></translation>
     </message>
@@ -289,32 +295,36 @@
         <translation>Deweloper</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="462"/>
         <source>Version</source>
-        <translation>Wersja</translation>
+        <translation type="vanished">Wersja</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="137"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="113"/>
         <source>Install</source>
         <translation>Instaluj</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="20"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="22"/>
         <source>Needs Android AppSupport</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="21"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="23"/>
         <source>Needs PebbleKit 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="22"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="24"/>
         <source>Needs an iOS companion</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="23"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="25"/>
         <source>Companion details unavailable</source>
         <translation type="unfinished"></translation>
     </message>
@@ -356,6 +366,7 @@
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="373"/>
+        <location filename="../qml/pages/AppStorePage.qml" line="194"/>
         <source>Plugin</source>
         <translation type="unfinished"></translation>
     </message>
@@ -370,17 +381,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
-        <source>Needs companion</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="405"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="215"/>
+        <location filename="../qml/pages/InstalledAppsPage.qml" line="105"/>
         <source>App changes are available only when exactly one watch is paired.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppStoreDetailsPage.qml" line="406"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="225"/>
         <source>Connect the watch to install apps.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -415,11 +424,6 @@
         <translation>Szukaj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="64"/>
-        <source>Plugins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/AppStorePage.qml" line="111"/>
         <source>See all</source>
         <translation>Zobacz wszystkie</translation>
@@ -430,11 +434,7 @@
         <translation>Wszystkie aplikacje</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppStorePage.qml" line="194"/>
-        <source>Plugin</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="382"/>
         <location filename="../qml/pages/AppStorePage.qml" line="227"/>
         <source>Needs companion</source>
         <translation type="unfinished"></translation>
@@ -459,29 +459,18 @@
         <translation>Aktualizowanie</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="261"/>
         <source>Version</source>
-        <translation>Wersja</translation>
+        <translation type="vanished">Wersja</translation>
     </message>
     <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="53"/>
         <source>Upgrade</source>
-        <translation>Aktualizuj</translation>
+        <translation type="vanished">Aktualizuj</translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="319"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="281"/>
         <source>Upgrading...</source>
         <translation>Aktualizowanie...</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="215"/>
-        <source>App changes are available only when exactly one watch is paired.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="225"/>
-        <source>Connect the watch to install apps.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Compatibility</source>
@@ -491,36 +480,6 @@
         <location filename="../qml/pages/AppUpgradePage.qml" line="342"/>
         <source>Change Log</source>
         <translation>Dziennik zmian</translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="50"/>
-        <source>Switch build to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="22"/>
-        <source>Needs Android AppSupport</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="23"/>
-        <source>Needs PebbleKit 2</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="24"/>
-        <source>Needs an iOS companion</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="25"/>
-        <source>Companion details unavailable</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/AppUpgradePage.qml" line="52"/>
-        <source>Upgrade from %1</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/AppUpgradePage.qml" line="96"/>
@@ -663,11 +622,13 @@
     </message>
     <message>
         <location filename="../qml/pages/DeveloperToolsPage.qml" line="83"/>
+        <location filename="../qml/pages/LoadingPage.qml" line="23"/>
         <source>Restart Service</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/DeveloperToolsPage.qml" line="89"/>
+        <location filename="../qml/pages/ScreenshotsPage.qml" line="30"/>
         <source>Screenshots</source>
         <translation type="unfinished"></translation>
     </message>
@@ -724,11 +685,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DeveloperToolsPage.qml" line="107"/>
-        <source>Install from file</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/DeveloperToolsPage.qml" line="157"/>
         <source>DeveloperConnection Status</source>
         <translation type="unfinished"></translation>
@@ -760,9 +716,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/DeveloperToolsPage.qml" line="281"/>
         <source>Cancel</source>
-        <translation>Anuluj</translation>
+        <translation type="vanished">Anuluj</translation>
     </message>
 </context>
 <context>
@@ -828,6 +783,7 @@
     <message>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="299"/>
         <location filename="../qml/pages/DictationSettingsPage.qml" line="313"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="324"/>
         <source>Dictation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1113,12 +1069,9 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/HealthHistoryPage.qml" line="153"/>
-        <source>Health settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="170"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="35"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="436"/>
         <source>Health history</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1215,11 +1168,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/HealthHistoryPage.qml" line="433"/>
-        <source>Heart rate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="444"/>
         <source>Today avg</source>
         <translation type="unfinished"></translation>
@@ -1230,11 +1178,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/HealthHistoryPage.qml" line="484"/>
-        <source>Blood oxygen (SpO₂)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="493"/>
         <source>24 h high</source>
         <translation type="unfinished"></translation>
@@ -1242,11 +1185,6 @@
     <message>
         <location filename="../qml/pages/HealthHistoryPage.qml" line="494"/>
         <source>24 h low</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/HealthHistoryPage.qml" line="500"/>
-        <source>%1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1263,17 +1201,26 @@
 <context>
     <name>HealthSettingsDialog</name>
     <message>
+        <location filename="../qml/pages/HealthHistoryPage.qml" line="153"/>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="107"/>
         <source>Health settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="108"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="27"/>
         <source>OK</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/DeveloperToolsPage.qml" line="281"/>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="109"/>
+        <location filename="../qml/pages/InstallReviewDialog.qml" line="114"/>
+        <location filename="../qml/pages/LocationPicker.qml" line="35"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="28"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="93"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
@@ -1283,6 +1230,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/HealthHistoryPage.qml" line="433"/>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="130"/>
         <source>Heart rate</source>
         <translation type="unfinished"></translation>
@@ -1331,10 +1279,12 @@
     <message>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="161"/>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="201"/>
+        <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/HealthHistoryPage.qml" line="484"/>
         <location filename="../qml/pages/HealthSettingsDialog.qml" line="170"/>
         <source>Blood oxygen (SpO₂)</source>
         <translation type="unfinished"></translation>
@@ -1398,6 +1348,7 @@
 <context>
     <name>ImportPackagePage</name>
     <message>
+        <location filename="../qml/pages/DeveloperToolsPage.qml" line="107"/>
         <location filename="../qml/pages/ImportPackagePage.qml" line="18"/>
         <source>Install from file</source>
         <translation type="unfinished"></translation>
@@ -1464,33 +1415,16 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="113"/>
         <source>Install</source>
-        <translation type="unfinished">Instaluj</translation>
+        <translation type="obsolete">Instaluj</translation>
     </message>
     <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="114"/>
         <source>Cancel</source>
-        <translation type="unfinished">Anuluj</translation>
+        <translation type="obsolete">Anuluj</translation>
     </message>
     <message>
         <location filename="../qml/pages/InstallReviewDialog.qml" line="120"/>
         <source>Review what this app can access on your phone.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="153"/>
-        <source>Required by the app</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="153"/>
-        <source>Optional</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="162"/>
-        <source>Allowed automatically</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1508,25 +1442,18 @@
         <source>Scope: %1</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="186"/>
-        <source>Allow</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/InstallReviewDialog.qml" line="194"/>
-        <source>Deny</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>InstalledAppDelegate</name>
     <message>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="53"/>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="28"/>
         <source>Upgrade</source>
         <translation>Aktualizuj</translation>
     </message>
     <message>
+        <location filename="../qml/pages/AppStoreDetailsPage.qml" line="462"/>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="261"/>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="29"/>
         <source>Version</source>
         <translation>Wersja</translation>
@@ -1542,41 +1469,50 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/InstalledAppDelegate.qml" line="69"/>
-        <source>Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="75"/>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
         <source>Permissions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="80"/>
+        <location filename="../qml/pages/ResponsesPage.qml" line="67"/>
+        <location filename="../qml/pages/ScreenshotsPage.qml" line="64"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="165"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="84"/>
+        <location filename="../qml/pages/ResponsesPage.qml" line="69"/>
+        <location filename="../qml/pages/ScreenshotsPage.qml" line="67"/>
+        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="167"/>
         <source>Really Delete?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="90"/>
+        <location filename="../qml/pages/ResponsesPage.qml" line="54"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="155"/>
         <source>Move Up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="96"/>
+        <location filename="../qml/pages/ResponsesPage.qml" line="75"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="160"/>
         <source>Move Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="50"/>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="24"/>
         <source>Switch build to %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/AppUpgradePage.qml" line="52"/>
         <location filename="../qml/pages/InstalledAppDelegate.qml" line="26"/>
         <source>Upgrade from %1</source>
         <translation type="unfinished"></translation>
@@ -1605,16 +1541,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/InstalledAppsPage.qml" line="89"/>
-        <source>Watchfaces</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/InstalledAppsPage.qml" line="105"/>
-        <source>App changes are available only when exactly one watch is paired.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/InstalledAppsPage.qml" line="72"/>
         <source>Save Apps Order</source>
         <translation type="unfinished"></translation>
@@ -1627,11 +1553,6 @@
         <source>Loading and Connecting...</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../qml/pages/LoadingPage.qml" line="23"/>
-        <source>Restart Service</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>LocationPicker</name>
@@ -1641,12 +1562,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/LocationPicker.qml" line="35"/>
         <source>Cancel</source>
-        <translation>Anuluj</translation>
+        <translation type="vanished">Anuluj</translation>
     </message>
     <message>
         <location filename="../qml/pages/LocationPicker.qml" line="39"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="56"/>
         <source>Location Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1662,6 +1583,7 @@
     </message>
     <message>
         <location filename="../qml/pages/LocationPicker.qml" line="110"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="219"/>
         <source>Location search and forecasts by %1</source>
         <extracomment>%1 is a link to Open-Meteo, the location search and weather provider.</extracomment>
         <translation type="unfinished"></translation>
@@ -1681,39 +1603,33 @@
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="15"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="81"/>
         <source>Connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="13"/>
+        <location filename="../qml/pages/PairWatchPage.qml" line="86"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="79"/>
         <source>Connecting…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="14"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="80"/>
         <source>Negotiating…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="16"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="82"/>
         <source>Connection failed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="17"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="83"/>
         <source>Disconnected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="30"/>
-        <location filename="../qml/pages/MainMenuPage.qml" line="453"/>
-        <source>Plugins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="35"/>
-        <location filename="../qml/pages/MainMenuPage.qml" line="436"/>
-        <source>Health history</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1723,11 +1639,13 @@
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="65"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="37"/>
         <source>Connect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="72"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="44"/>
         <source>Disconnect</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1747,9 +1665,8 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="281"/>
         <source>Upgrading...</source>
-        <translation>Aktualizowanie...</translation>
+        <translation type="vanished">Aktualizowanie...</translation>
     </message>
     <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="308"/>
@@ -1772,22 +1689,21 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/MainMenuPage.qml" line="431"/>
-        <source>Notifications</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/MainMenuPage.qml" line="447"/>
         <source>Watch Apps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/InstalledAppsPage.qml" line="89"/>
         <location filename="../qml/pages/MainMenuPage.qml" line="441"/>
         <source>Watchfaces</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/InstalledAppDelegate.qml" line="69"/>
         <location filename="../qml/pages/MainMenuPage.qml" line="458"/>
+        <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="235"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1801,6 +1717,7 @@
     </message>
     <message>
         <location filename="../qml/pages/NotificationColorPage.qml" line="44"/>
+        <location filename="../qml/pages/NotificationIconPage.qml" line="199"/>
         <source>Use default colour</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1814,16 +1731,19 @@
     </message>
     <message>
         <location filename="../qml/pages/NotificationIconPage.qml" line="108"/>
+        <location filename="../qml/pages/NotificationsPage.qml" line="174"/>
         <source>Automatic icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationIconPage.qml" line="113"/>
+        <location filename="../qml/pages/NotificationsPage.qml" line="172"/>
         <source>Custom icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/NotificationIconPage.qml" line="113"/>
+        <location filename="../qml/pages/NotificationsPage.qml" line="173"/>
         <source>Default icon</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1850,11 +1770,6 @@
     <message>
         <location filename="../qml/pages/NotificationIconPage.qml" line="194"/>
         <source>Use default icon</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/NotificationIconPage.qml" line="199"/>
-        <source>Use default colour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1886,7 +1801,9 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/MainMenuPage.qml" line="431"/>
         <location filename="../qml/pages/NotificationsPage.qml" line="44"/>
+        <location filename="../qml/pages/TimelineSettingsDialog.qml" line="93"/>
         <source>Notifications</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1898,21 +1815,6 @@
     <message>
         <location filename="../qml/pages/NotificationsPage.qml" line="54"/>
         <source>* Custom icon or colour</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/NotificationsPage.qml" line="172"/>
-        <source>Custom icon</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/NotificationsPage.qml" line="173"/>
-        <source>Default icon</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/NotificationsPage.qml" line="174"/>
-        <source>Automatic icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1964,11 +1866,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PairWatchPage.qml" line="86"/>
-        <source>Connecting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/PairWatchPage.qml" line="105"/>
         <source>Searching for Pebble watches</source>
         <translation type="unfinished"></translation>
@@ -2005,11 +1902,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="14"/>
-        <source>Plugins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/PebblesPage.qml" line="18"/>
         <source>Restart service</source>
         <translation type="unfinished"></translation>
@@ -2021,16 +1913,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="37"/>
-        <source>Connect</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="44"/>
-        <source>Disconnect</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/PebblesPage.qml" line="51"/>
         <source>Forget watch</source>
         <translation type="unfinished"></translation>
@@ -2038,31 +1920,6 @@
     <message>
         <location filename="../qml/pages/PebblesPage.qml" line="52"/>
         <source>Forgetting watch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="79"/>
-        <source>Connecting…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="80"/>
-        <source>Negotiating…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="81"/>
-        <source>Connected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="82"/>
-        <source>Connection failed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PebblesPage.qml" line="83"/>
-        <source>Disconnected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2197,16 +2054,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/PluginDetailsPage.qml" line="74"/>
-        <source>Permissions</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PluginDetailsPage.qml" line="81"/>
-        <source>Settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/PluginDetailsPage.qml" line="115"/>
         <source>Show less</source>
         <translation type="unfinished"></translation>
@@ -2327,6 +2174,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/AppStorePage.qml" line="64"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="30"/>
+        <location filename="../qml/pages/MainMenuPage.qml" line="453"/>
+        <location filename="../qml/pages/PebblesPage.qml" line="14"/>
         <location filename="../qml/pages/PluginsPage.qml" line="59"/>
         <source>Plugins</source>
         <translation type="unfinished"></translation>
@@ -2344,11 +2195,6 @@
     <message>
         <location filename="../qml/pages/PluginsPage.qml" line="109"/>
         <source>Built in</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/PluginsPage.qml" line="109"/>
-        <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2381,6 +2227,7 @@
     </message>
     <message>
         <location filename="../qml/pages/QuietTimePage.qml" line="57"/>
+        <location filename="../qml/pages/SettingsPage.qml" line="299"/>
         <source>Quiet Time</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2470,11 +2317,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/QuietTimePage.qml" line="179"/>
-        <source>Show notifications</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/QuietTimePage.qml" line="187"/>
         <source>Automatically dismiss notifications</source>
         <translation type="unfinished"></translation>
@@ -2508,28 +2350,9 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ResponsesPage.qml" line="54"/>
-        <source>Move Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/ResponsesPage.qml" line="59"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="150"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResponsesPage.qml" line="67"/>
-        <source>Delete</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResponsesPage.qml" line="69"/>
-        <source>Really Delete?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ResponsesPage.qml" line="75"/>
-        <source>Move Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2559,17 +2382,12 @@
 <context>
     <name>ScreenshotsPage</name>
     <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="32"/>
-        <source>Screenshots</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="36"/>
+        <location filename="../qml/pages/ScreenshotsPage.qml" line="35"/>
         <source>Take Screenshot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="63"/>
+        <location filename="../qml/pages/ScreenshotsPage.qml" line="57"/>
         <source>Share</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2579,41 +2397,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="70"/>
-        <source>Delete</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="73"/>
-        <source>Really Delete?</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/ScreenshotsPage.qml" line="80"/>
         <source>Cancel</source>
-        <translation>Anuluj</translation>
+        <translation type="vanished">Anuluj</translation>
     </message>
 </context>
 <context>
     <name>SendTextSettingsDialog</name>
     <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="77"/>
-        <source>OK</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="78"/>
         <source>Cancel</source>
-        <translation>Anuluj</translation>
+        <translation type="vanished">Anuluj</translation>
     </message>
     <message>
         <location filename="../qml/pages/SendTextSettingsDialog.qml" line="82"/>
         <source>Contacts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SendTextSettingsDialog.qml" line="134"/>
-        <source>Really Delete?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2643,11 +2439,6 @@
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="345"/>
         <source>Browse and check for updates in this store.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="235"/>
-        <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2707,17 +2498,14 @@
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="247"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="268"/>
         <source>Metric</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/pages/SettingsPage.qml" line="251"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="269"/>
         <source>Imperial</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="324"/>
-        <source>Dictation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2782,24 +2570,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../qml/pages/HealthHistoryPage.qml" line="500"/>
         <location filename="../qml/pages/SettingsPage.qml" line="274"/>
         <location filename="../qml/pages/SettingsPage.qml" line="282"/>
         <source>%1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="299"/>
-        <source>Quiet Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../qml/pages/SettingsPage.qml" line="523"/>
         <source>Show sunrise and sunset pins</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
-        <source>Timeline window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2874,6 +2653,7 @@
 <context>
     <name>TimelineSettingsDialog</name>
     <message>
+        <location filename="../qml/pages/SettingsPage.qml" line="543"/>
         <location filename="../qml/pages/TimelineSettingsDialog.qml" line="60"/>
         <source>Timeline window</source>
         <translation type="unfinished"></translation>
@@ -2891,11 +2671,6 @@
     <message>
         <location filename="../qml/pages/TimelineSettingsDialog.qml" line="83"/>
         <source>End (days included after today)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/TimelineSettingsDialog.qml" line="93"/>
-        <source>Notifications</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2958,24 +2733,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="27"/>
-        <source>OK</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="28"/>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="93"/>
         <source>Cancel</source>
-        <translation>Anuluj</translation>
+        <translation type="vanished">Anuluj</translation>
     </message>
     <message>
         <location filename="../qml/pages/WeatherSettingsDialog.qml" line="31"/>
         <source>Locations</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="56"/>
-        <source>Location Name</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2994,58 +2757,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="150"/>
-        <source>Edit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="155"/>
-        <source>Move Up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="160"/>
-        <source>Move Down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="165"/>
-        <source>Delete</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="174"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="177"/>
         <source>Add Location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="184"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="187"/>
         <source>Current Location</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="192"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="195"/>
         <source>Units</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="216"/>
-        <source>Location search and forecasts by %1</source>
-        <extracomment>%1 is a link to Open-Meteo, the location search and weather provider.</extracomment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="265"/>
-        <source>Metric</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="266"/>
-        <source>Imperial</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="267"/>
+        <location filename="../qml/pages/WeatherSettingsDialog.qml" line="270"/>
         <source>Hybrid</source>
         <translation type="unfinished"></translation>
     </message>

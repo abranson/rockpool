@@ -196,7 +196,7 @@ Page {
                 onClicked: root.apply("")
             }
             MenuItem {
-                text: qsTr("Use default colour")
+                text: qsTranslate("NotificationColorPage", "Use default colour")
                 enabled: root.pebble && root.currentColor !== ""
                 onClicked: root.pebble.setNotificationAppColor(root.sourceId, "")
             }

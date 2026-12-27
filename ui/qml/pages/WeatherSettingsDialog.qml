@@ -24,8 +24,8 @@ Dialog {
 
             DialogHeader {
                 title: qsTr("Weather Settings")
-                defaultAcceptText: qsTr("OK")
-                defaultCancelText: qsTr("Cancel")
+                defaultAcceptText: qsTranslate("HealthSettingsDialog", "OK")
+                defaultCancelText: qsTranslate("HealthSettingsDialog", "Cancel")
             }
             SectionHeader {
                 text: qsTr("Locations")
@@ -53,7 +53,7 @@ Dialog {
                         TextField {
                             id: leName
                             width: parent.width
-                            label: qsTr("Location Name")
+                            label: qsTranslate("LocationPicker", "Location Name")
                             text: model.name
                             visible: !liLoc.enabled
                             onTextChanged: {
@@ -90,7 +90,7 @@ Dialog {
                             width: parent.width
                             spacing: Theme.paddingSmall
                             Button {
-                                text: qsTr("Cancel")
+                                text: qsTranslate("HealthSettingsDialog", "Cancel")
                                 onClicked: liLoc.enabled = true
                                 visible: !liLoc.enabled
                                 width: parent.width/2 - Theme.paddingSmall
@@ -147,24 +147,27 @@ Dialog {
                     }
                     menu: ContextMenu {
                         MenuItem {
-                            text: qsTr("Edit")
+                            text: qsTranslate("ResponsesPage", "Edit")
                             visible: index>0
                             onClicked: liLoc.enabled = false
                         }
                         MenuItem {
-                            text: qsTr("Move Up")
+                            text: qsTranslate("InstalledAppDelegate", "Move Up")
                             visible: index>1
                             onClicked: {locations.move(index,index-1,1);root.dirty=true}
                         }
                         MenuItem {
-                            text: qsTr("Move Down")
+                            text: qsTranslate("InstalledAppDelegate", "Move Down")
                             visible: index>0 && index<(locations.count-1)
                             onClicked: {locations.move(index,index+1,1);root.dirty=true}
                         }
                         MenuItem {
-                            text: qsTr("Delete")
+                            text: qsTranslate("InstalledAppDelegate", "Delete")
                             visible: index>0 || locations.count==1
-                            onClicked: liLoc.remorseAction("Delete?",function(){locations.remove(index);root.dirty=true})
+                            onClicked: liLoc.remorseAction(qsTranslate("InstalledAppDelegate", "Really Delete?"), function() {
+                                locations.remove(index)
+                                root.dirty = true
+                            })
                         }
                     }
                 }
@@ -213,7 +216,7 @@ Dialog {
                 font.pixelSize: Theme.fontSizeExtraSmall
                 textFormat: Text.RichText
                 //: %1 is a link to Open-Meteo, the location search and weather provider.
-                text: qsTr("Location search and forecasts by %1")
+                text: qsTranslate("LocationPicker", "Location search and forecasts by %1")
                           .arg("<a href=\"https://open-meteo.com/\">Open-Meteo</a>")
                 onLinkActivated: Qt.openUrlExternally(link)
             }
@@ -262,8 +265,8 @@ Dialog {
 
     Component.onCompleted: {
         var mUnits = [
-            { "val": "m", "lbl": qsTr("Metric") },
-            { "val": "e", "lbl": qsTr("Imperial") },
+            { "val": "m", "lbl": qsTranslate("SettingsPage", "Metric") },
+            { "val": "e", "lbl": qsTranslate("SettingsPage", "Imperial") },
             { "val": "h", "lbl": qsTr("Hybrid") }
         ]
         for(var i = 0; i< mUnits.length; i++) {

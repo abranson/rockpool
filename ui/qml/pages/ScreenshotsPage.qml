@@ -27,7 +27,7 @@ Page {
         model: root.pebble.screenshots
 
         header: PageHeader {
-            title: qsTr("Screenshots")
+            title: qsTranslate("DeveloperToolsPage", "Screenshots")
         }
 
         PullDownMenu {
@@ -61,10 +61,10 @@ Page {
                     }
                 }
                 MenuItem {
-                    text: qsTr("Delete")
+                    text: qsTranslate("InstalledAppDelegate", "Delete")
                     onClicked: {
                         var filename = model.filename
-                        screenshot.remorseAction(qsTr("Really Delete?"), function() {
+                        screenshot.remorseAction(qsTranslate("InstalledAppDelegate", "Really Delete?"), function() {
                             root.pebble.removeScreenshot(filename)
                         })
                     }

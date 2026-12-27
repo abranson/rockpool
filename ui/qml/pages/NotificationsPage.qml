@@ -169,9 +169,9 @@ Page {
                 Label {
                     width: parent.width
                     text: {
-                        var icon = model.iconCode !== "" ? qsTr("Custom icon")
-                                   : notificationItem.defaultIconCode !== "" ? qsTr("Default icon")
-                                   : qsTr("Automatic icon")
+                        var icon = model.iconCode !== "" ? qsTranslate("NotificationIconPage", "Custom icon")
+                                   : notificationItem.defaultIconCode !== "" ? qsTranslate("NotificationIconPage", "Default icon")
+                                   : qsTranslate("NotificationIconPage", "Automatic icon")
                         var colour = model.colorName !== "" ? qsTr("Custom colour") : qsTr("Default colour")
                         return icon + " · " + colour
                     }

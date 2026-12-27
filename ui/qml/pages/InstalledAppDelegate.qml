@@ -66,7 +66,7 @@ ListItem {
             onClicked: root.launchApp()
         }
         MenuItem {
-            text: qsTr("Settings")
+            text: qsTranslate("MainMenuPage", "Settings")
             visible: root.hasSettings || root.offlineSettingsAvailable
             enabled: root.watchConnected || root.offlineSettingsAvailable
             onClicked: root.configureApp()

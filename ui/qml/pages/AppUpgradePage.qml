@@ -19,10 +19,10 @@ Page {
     readonly property string companionMessage: {
         if (!app) return ""
         switch (app.companionRequirement) {
-        case AppItem.ClassicAndroid: return appSupportInstalled ? "" : qsTr("Needs Android AppSupport")
-        case AppItem.UnsupportedAndroid: return qsTr("Needs PebbleKit 2")
-        case AppItem.IosOnly: return qsTr("Needs an iOS companion")
-        case AppItem.UnknownCompanion: return qsTr("Companion details unavailable")
+        case AppItem.ClassicAndroid: return appSupportInstalled ? "" : qsTranslate("AppStoreDetailsPage", "Needs Android AppSupport")
+        case AppItem.UnsupportedAndroid: return qsTranslate("AppStoreDetailsPage", "Needs PebbleKit 2")
+        case AppItem.IosOnly: return qsTranslate("AppStoreDetailsPage", "Needs an iOS companion")
+        case AppItem.UnknownCompanion: return qsTranslate("AppStoreDetailsPage", "Companion details unavailable")
         default: return ""
         }
     }
@@ -47,10 +47,10 @@ Page {
 
     function candidateActionText() {
         if (switchBuild)
-            return qsTr("Switch build to %1").arg(storeName(candidateSource))
+            return qsTranslate("InstalledAppDelegate", "Switch build to %1").arg(storeName(candidateSource))
         if (crossStore)
-            return qsTr("Upgrade from %1").arg(storeName(candidateSource))
-        return qsTr("Upgrade")
+            return qsTranslate("InstalledAppDelegate", "Upgrade from %1").arg(storeName(candidateSource))
+        return qsTranslate("InstalledAppDelegate", "Upgrade")
     }
 
     function installCandidate(switching) {
@@ -212,7 +212,7 @@ Page {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !root.appMutationsAllowed
-                text: qsTr("App changes are available only when exactly one watch is paired.")
+                text: qsTranslate("AppStoreDetailsPage", "App changes are available only when exactly one watch is paired.")
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
                 horizontalAlignment: Text.AlignHCenter
@@ -222,7 +222,7 @@ Page {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: root.appMutationsAllowed && !root.appInstallationAllowed
-                text: qsTr("Connect the watch to install apps.")
+                text: qsTranslate("AppStoreDetailsPage", "Connect the watch to install apps.")
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
                 horizontalAlignment: Text.AlignHCenter
@@ -258,7 +258,7 @@ Page {
                     Column {
                         width: parent.width/2
                         Label {
-                            text: qsTr("Version")
+                            text: qsTranslate("InstalledAppDelegate", "Version")
                             anchors.horizontalCenter: parent.horizontalCenter
                         }
                         Label {

@@ -74,8 +74,8 @@ Dialog {
 
             DialogHeader {
                 title: root.appName
-                defaultAcceptText: qsTr("OK")
-                defaultCancelText: qsTr("Cancel")
+                defaultAcceptText: qsTranslate("HealthSettingsDialog", "OK")
+                defaultCancelText: qsTranslate("HealthSettingsDialog", "Cancel")
             }
 
             SectionHeader {
@@ -131,7 +131,7 @@ Dialog {
                             //anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             icon.source: "image://theme/icon-m-remove"
-                            onClicked: liCtx.remorseAction(qsTr("Really Delete?"),function(){
+                            onClicked: liCtx.remorseAction(qsTranslate("InstalledAppDelegate", "Really Delete?"),function(){
                                 var updated = root.cloneContacts(oldModel.src);
                                 var values = updated[model.name] || [];
                                 var valueIndex = values.indexOf(model.num);

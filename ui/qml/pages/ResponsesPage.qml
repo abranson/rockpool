@@ -51,7 +51,7 @@ Page {
             menu: ContextMenu {
                 closeOnActivation: true
                 MenuItem {
-                    text: qsTr("Move Up")
+                    text: qsTranslate("InstalledAppDelegate", "Move Up")
                     visible: index > 0
                     onClicked: root.move(index,-1)
                 }
@@ -64,15 +64,15 @@ Page {
                     }
                 }
                 MenuItem {
-                    text: qsTr("Delete")
+                    text: qsTranslate("InstalledAppDelegate", "Delete")
                     onClicked: {
-                        li.remorseAction(qsTr("Really Delete?"), function () {
+                        li.remorseAction(qsTranslate("InstalledAppDelegate", "Really Delete?"), function () {
                             root.deleteItem(index)
                         })
                     }
                 }
                 MenuItem {
-                    text: qsTr("Move Down")
+                    text: qsTranslate("InstalledAppDelegate", "Move Down")
                     visible: index < (list.length-1)
                     onClicked: root.move(index,1)
                 }

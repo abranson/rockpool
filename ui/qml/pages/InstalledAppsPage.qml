@@ -86,7 +86,7 @@ Page {
 
             PageHeader {
                 width: parent.width
-                title: showWatchApps ? (showWatchFaces ? qsTr("Apps & Watchfaces") : qsTr("Apps")) : qsTr("Watchfaces")
+                title: showWatchApps ? (showWatchFaces ? qsTr("Apps & Watchfaces") : qsTr("Apps")) : qsTranslate("MainMenuPage", "Watchfaces")
             }
 
             Label {
@@ -102,7 +102,7 @@ Page {
                 width: parent.width - 2 * Theme.horizontalPageMargin
                 anchors.horizontalCenter: parent.horizontalCenter
                 visible: !root.appMutationsAllowed
-                text: qsTr("App changes are available only when exactly one watch is paired.")
+                text: qsTranslate("AppStoreDetailsPage", "App changes are available only when exactly one watch is paired.")
                 color: Theme.secondaryColor
                 font.pixelSize: Theme.fontSizeSmall
                 horizontalAlignment: Text.AlignHCenter

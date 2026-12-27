@@ -27,12 +27,12 @@ Page {
     SilicaFlickable {
         PullDownMenu {
             MenuItem {
-                text: qsTr("Plugins")
+                text: qsTranslate("PluginsPage", "Plugins")
                 visible: !root.pebble || !root.pebble.connected || root.pebble.recovery || root.pebble.upgradingFirmware
                 onClicked: pageStack.push(Qt.resolvedUrl("PluginsPage.qml"), {pebble: rockPool.getCurPebble()})
             }
             MenuItem {
-                text: qsTr("Health history")
+                text: qsTranslate("HealthHistoryPage", "Health history")
                 visible: root.pebble && !root.pebble.connected
                 onClicked: pageStack.push(
                                Qt.resolvedUrl("HealthHistoryPage.qml"),
@@ -278,7 +278,7 @@ Page {
                                         if (firmwareStatus.updateAvailable && !root.pebble.upgradingFirmware) {
                                             return qsTr("Pebble update available") + (version ? "\n" + version : "")
                                         }
-                                        var status = root.pebble.upgradingFirmware ? qsTr("Upgrading...")
+                                        var status = root.pebble.upgradingFirmware ? qsTranslate("AppUpgradePage", "Upgrading...")
                                                 : ""
                                         return version && status ? version + " · " + status : version || status
                                     }
@@ -428,12 +428,12 @@ Page {
 
         mainMenuModel.append({
                                  icon: "icon-m-alarm",
-                                 text: qsTr("Notifications"),
+                                 text: qsTranslate("NotificationsPage", "Notifications"),
                                  page: "NotificationsPage.qml"
                              })
         mainMenuModel.append({
                                  icon: "icon-l-diagnostic",
-                                 text: qsTr("Health history"),
+                                 text: qsTranslate("HealthHistoryPage", "Health history"),
                                  page: "HealthHistoryPage.qml"
                              })
         mainMenuModel.append({
@@ -450,7 +450,7 @@ Page {
                              })
         mainMenuModel.append({
                                  icon: "plugin",
-                                 text: qsTr("Plugins"),
+                                 text: qsTranslate("PluginsPage", "Plugins"),
                                  page: "PluginsPage.qml"
                              })
         mainMenuModel.append({

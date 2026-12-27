@@ -11,7 +11,7 @@ Page {
         }
         PullDownMenu {
             MenuItem {
-                text: qsTr("Plugins")
+                text: qsTranslate("PluginsPage", "Plugins")
                 onClicked: pageStack.push(Qt.resolvedUrl("PluginsPage.qml"), {pebble: rockPool.getCurPebble()})
             }
             MenuItem {
@@ -34,14 +34,14 @@ Page {
 
             menu: ContextMenu {
                 MenuItem {
-                    text: qsTr("Connect")
+                    text: qsTranslate("MainMenuPage", "Connect")
                     // A known watch that isn't connected or already trying: re-arm the daemon's
                     // connect goal. (connectionState: 0=Disconnected, 4=Failed.)
                     visible: model.connectionState === 0 || model.connectionState === 4
                     onClicked: pebbles.connectWatch(model.address)
                 }
                 MenuItem {
-                    text: qsTr("Disconnect")
+                    text: qsTranslate("MainMenuPage", "Disconnect")
                     // While connected or attempting: clears the daemon's connect goal, which also
                     // lets the user cancel a watch stuck retrying. (states 1/2/3.)
                     visible: model.connectionState === 1 || model.connectionState === 2 || model.connectionState === 3
@@ -76,11 +76,11 @@ Page {
                     // connectionState: 0=Disconnected 1=Connecting 2=Negotiating 3=Connected 4=Failed
                     text: {
                         switch (model.connectionState) {
-                        case 1: return qsTr("Connecting…")
-                        case 2: return qsTr("Negotiating…")
-                        case 3: return qsTr("Connected")
-                        case 4: return qsTr("Connection failed")
-                        default: return qsTr("Disconnected")
+                        case 1: return qsTranslate("MainMenuPage", "Connecting…")
+                        case 2: return qsTranslate("MainMenuPage", "Negotiating…")
+                        case 3: return qsTranslate("MainMenuPage", "Connected")
+                        case 4: return qsTranslate("MainMenuPage", "Connection failed")
+                        default: return qsTranslate("MainMenuPage", "Disconnected")
                         }
                     }
                     font.pixelSize: Theme.fontSizeSmall

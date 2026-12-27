@@ -150,7 +150,7 @@ Page {
                 onClicked: root.requestSync()
             }
             MenuItem {
-                text: qsTr("Health settings")
+                text: qsTranslate("HealthSettingsDialog", "Health settings")
                 enabled: root.pebble !== null
                 onClicked: pageStack.push(
                                Qt.resolvedUrl("HealthSettingsDialog.qml"),
@@ -430,7 +430,7 @@ Page {
                         spacing: Theme.paddingMedium
 
                         Label {
-                            text: qsTr("Heart rate")
+                            text: qsTranslate("HealthSettingsDialog", "Heart rate")
                         }
                         Row {
                             width: parent.width
@@ -481,7 +481,7 @@ Page {
                         spacing: Theme.paddingMedium
 
                         Label {
-                            text: qsTr("Blood oxygen (SpO₂)")
+                            text: qsTranslate("HealthSettingsDialog", "Blood oxygen (SpO₂)")
                         }
                         Row {
                             width: parent.width
@@ -497,7 +497,7 @@ Page {
                                     width: (oxygenColumn.width - 2 * Theme.paddingMedium) / 3
                                     Label {
                                         text: Number(modelData.value) > 0
-                                              ? qsTr("%1%").arg(Number(modelData.value)) : "—"
+                                              ? qsTranslate("SettingsPage", "%1%").arg(Number(modelData.value)) : "—"
                                         color: root.sleepColor
                                         font.pixelSize: Theme.fontSizeLarge
                                     }
