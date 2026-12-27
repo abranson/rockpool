@@ -12,6 +12,7 @@
 #include "applicationsfiltermodel.h"
 #include "appstoreclient.h"
 #include "corestoreaccount.h"
+#include "languagepackclient.h"
 #include "screenshotmodel.h"
 #include "uiactivation.h"
 #include <QDBusConnection>
@@ -43,6 +44,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<ServiceControl>("RockPool", 1, 0, "ServiceController");
     qmlRegisterType<CoreStoreAccount>("RockPool", 1, 0, "CoreStoreAccount");
     qmlRegisterType<AppStoreClient>("RockPool", 1, 0, "AppStoreClient");
+    qmlRegisterType<LanguagePackClient>("RockPool", 1, 0, "LanguagePackClient");
     qmlRegisterType<ScreenshotModel>("RockPool", 1, 0, "ScreenshotModel");
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());

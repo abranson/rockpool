@@ -172,9 +172,9 @@ Page {
         var selection = pendingLanguage
         pendingLanguage = null
         languageRemorse.execute(qsTr("Changing watch language to %1").arg(selection.name), function() {
-            if (root.status === PageStatus.Active && root.pebble === selection.watch
-                    && root.pebble.connected && root.pebble.languageVersion !== selection.version) {
-                root.pebble.loadLanguagePack(selection.file)
+            if (root.status === PageStatus.Active && root.pebble && root.pebble === selection.watch
+                    && root.pebble.connected && languageSelector.installedPackId !== selection.packId) {
+                languageSelector.install(selection.packId)
             }
         })
     }
@@ -189,13 +189,6 @@ Page {
 
     RemorsePopup {
         id: languageRemorse
-    }
-
-    Timer {
-        id: languageRemorseTimer
-
-        interval: 0
-        onTriggered: root.showLanguageRemorse()
     }
 
     Component.onCompleted: {
@@ -255,12 +248,11 @@ Page {
                 currentIndex: root.pebble && root.pebble.imperialUnits ? 1 : 0
             }
             WatchLanguageSelector {
+                id: languageSelector
+
                 pebble: root.pebble
                 onLanguageSelected: {
-                    root.pendingLanguage = {watch: root.pebble, file: file, name: name, version: version}
-                    // A full-screen picker returns here before showing remorse.
-                    // For an inline menu, defer until its click handler has finished.
-                    languageRemorseTimer.restart()
+                    root.pendingLanguage = {watch: root.pebble, packId: packId, name: name}
                 }
             }
             ComboBox {

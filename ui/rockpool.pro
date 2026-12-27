@@ -17,6 +17,8 @@ HEADERS += \
     applicationsfiltermodel.h \
     appstoreclient.h \
     corestoreaccount.h \
+    languagepackcatalogue.h \
+    languagepackclient.h \
     screenshotmodel.h
 
 SOURCES += main.cpp \
@@ -30,6 +32,8 @@ SOURCES += main.cpp \
     applicationsfiltermodel.cpp \
     appstoreclient.cpp \
     corestoreaccount.cpp \
+    languagepackcatalogue.cpp \
+    languagepackclient.cpp \
     screenshotmodel.cpp
 
 RESOURCES += rockpool.qrc

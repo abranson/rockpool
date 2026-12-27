@@ -40,6 +40,12 @@ official app's voice assistant. Trusted store plugins can request web sign-in in
 an isolated private browser session. Plugins run in Rockpool's background service
 and do not require Droidpool.
 
+**Settings → Watch language** uses the [PebbleOS language catalogue](https://github.com/coredevices/pebbleos-translations)
+regardless of the selected app store. Core Devices watches prefer current
+translations. Legacy Pebbles prefer compatible archived packs because older
+firmware can use different strings. Rockpool checks each pack's size and
+SHA-256 digest before sending it to the watch.
+
 Watch dictation uses [Speech Note](https://openrepos.net/content/mkiol/speech-note)
 for speech recognition on the phone, without a cloud fallback. Install its
 service-enabled OpenRepos package and download a speech recognition model in

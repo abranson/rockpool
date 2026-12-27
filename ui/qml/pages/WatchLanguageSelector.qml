@@ -1,131 +1,117 @@
 import QtQuick 2.6
 import Sailfish.Silica 1.0
+import RockPool 1.0
 
-ComboBox {
+ValueButton {
     id: root
 
     property var pebble: null
-    property var languages: []
-    property bool loading
-    property string loadError
+    property var downloadWatch
+    readonly property var languages: client.languages
     readonly property string languageVersion: pebble ? pebble.languageVersion : ""
     readonly property string languageCode: languageVersion.split(":")[0]
+    readonly property int installedIndex: {
+        var code = client.canonicalLocale(languageCode)
+        var index = -1
+        for (var i = 0; i < languages.length; ++i) {
+            if (languages[i].code === code) {
+                // The watch cannot distinguish variants with the same locale.
+                if (index >= 0)
+                    return -1
+                index = i
+            }
+        }
+        return index
+    }
+    readonly property string installedPackId: installedIndex >= 0
+            && languages[installedIndex].version === Number(languageVersion.split(":")[1])
+            ? languages[installedIndex].packId : ""
 
-    signal languageSelected(string file, string name, string version)
+    signal languageSelected(string packId, string name)
+
+    function install(packId) {
+        downloadWatch = pebble
+        client.download(packId)
+    }
 
     width: parent.width
     label: qsTr("Watch language")
-    enabled: pebble && pebble.connected && languages.length > 0 && !loading
-    description: loadError
-    currentIndex: {
-        for (var i = 0; i < languages.length; ++i) {
-            if (languages[i].ISOLocal === languageCode) {
-                return i
-            }
-        }
-        return -1
-    }
+    enabled: pebble && pebble.connected && languages.length > 0 && !client.busy
+    description: client.failed ? qsTr("Languages could not be loaded. Reopen Settings to try again.") : ""
+    onClicked: pageStack.push(languagePage)
     value: {
-        if (loading) {
+        if (client.busy)
             return qsTr("Loading…")
-        }
-        for (var i = 0; i < languages.length; ++i) {
-            if (languages[i].ISOLocal === languageCode) {
-                return languages[i].localName
-            }
-        }
-        if (!languageCode) {
+        if (installedIndex >= 0)
+            return languages[installedIndex].name
+        if (!languageCode)
             return qsTr("Unknown")
-        }
         var name = Qt.locale(languageCode).nativeLanguageName
         return name && name !== "C" ? name : languageCode
     }
 
-    menu: ContextMenu {
-        Repeater {
-            model: root.languages
-            delegate: MenuItem {
-                text: modelData.localName
-                onClicked: {
-                    if (root.pebble && root.pebble.connected
-                            && root.languageVersion !== modelData.ISOLocal + ":" + modelData.version) {
-                        root.languageSelected(modelData.file, modelData.localName,
-                                              modelData.ISOLocal + ":" + modelData.version)
-                    }
-                }
-            }
-        }
-    }
+    Component {
+        id: languagePage
 
-    function loadLanguages() {
-        if (!pebble || !pebble.connected || !pebble.platformString || loading) {
-            return
-        }
-        var watch = pebble
-        var match = /(\d+)\.(\d+)\.?(\d+)?/.exec(watch.softwareVersion)
-        var version = match ? match[1] + "." + match[2] + "." + (match[3] || "0") : "3.8.0"
-        var url = "https://lp.rebble.io/v1/languages?mobileVersion=3.13.0-1055-06644a6"
-                + "&mobilePlatform=android&isoLocal=" + encodeURIComponent(locale)
-                + "&hardware=" + encodeURIComponent(watch.platformString)
-                + "&firmware=" + encodeURIComponent(version)
-        var xhr = new XMLHttpRequest()
-        loading = true
-        loadError = ""
-        xhr.open("GET", url)
-        xhr.onreadystatechange = function() {
-            if (xhr.readyState !== XMLHttpRequest.DONE) {
-                return
-            }
-            root.loading = false
-            if (root.pebble !== watch) {
-                root.loadLanguages()
-                return
-            }
-            if (xhr.status === 200) {
-                try {
-                    var available = JSON.parse(xhr.responseText).languages
-                    if (Array.isArray(available)) {
-                        // Keep the newest compatible pack for each locale.
-                        var unique = []
-                        for (var i = 0; i < available.length; ++i) {
-                            var language = available[i]
-                            if (!language.ISOLocal || !language.localName || !language.file) {
-                                continue
-                            }
-                            var existing = -1
-                            for (var j = 0; j < unique.length; ++j) {
-                                if (unique[j].ISOLocal === language.ISOLocal) {
-                                    existing = j
-                                    break
-                                }
-                            }
-                            if (existing < 0) {
-                                unique.push(language)
-                            } else if (Number(language.version) > Number(unique[existing].version)) {
-                                unique[existing] = language
-                            }
+        Page {
+            SilicaListView {
+                id: list
+
+                anchors.fill: parent
+                header: PageHeader { title: root.label }
+                model: root.languages
+
+                delegate: BackgroundItem {
+                    id: row
+
+                    width: list.width
+                    height: Math.max(Theme.itemSizeSmall, names.height + 2 * Theme.paddingMedium)
+                    onClicked: {
+                        if (root.pebble && root.pebble.connected && !client.busy
+                                && root.installedPackId !== modelData.packId)
+                            root.languageSelected(modelData.packId, modelData.name)
+                        pageStack.pop()
+                    }
+
+                    Column {
+                        id: names
+
+                        anchors.centerIn: parent
+                        width: parent.width - 2 * Theme.horizontalPageMargin
+
+                        Label {
+                            width: parent.width
+                            text: modelData.nativeName
+                            textFormat: Text.PlainText
+                            wrapMode: Text.Wrap
+                            highlighted: row.highlighted || index === root.installedIndex
                         }
-                        root.languages = unique
-                        if (unique.length > 0) {
-                            return
+                        Label {
+                            width: parent.width
+                            visible: text.length > 0
+                            text: modelData.englishName
+                            textFormat: Text.PlainText
+                            wrapMode: Text.Wrap
+                            font.pixelSize: Theme.fontSizeExtraSmall
+                            color: Theme.highlightColor
                         }
                     }
-                } catch (error) {
-                    console.log("Unable to parse language catalogue:", error)
                 }
+
+                VerticalScrollDecorator {}
             }
-            root.loadError = qsTr("Languages could not be loaded. Reopen Settings to try again.")
         }
-        xhr.send()
     }
 
-    onPebbleChanged: {
-        languages = []
-        loadLanguages()
-    }
+    LanguagePackClient {
+        id: client
 
-    Connections {
-        target: root.pebble
-        onConnectedChanged: if (root.pebble.connected) root.loadLanguages()
+        readonly property string revision: root.pebble && root.pebble.connected ? root.pebble.platformString : ""
+
+        onRevisionChanged: load(revision, locale)
+        onPackReady: {
+            if (root.pebble && root.pebble === root.downloadWatch && root.pebble.connected)
+                root.pebble.loadLanguagePack(path)
+        }
     }
 }
