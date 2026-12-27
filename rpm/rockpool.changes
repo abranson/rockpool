@@ -1,3 +1,13 @@
+* Sun Dec 27 2026 Andrew Branson <github@andrewbranson.net> 2.4.0-1
+- Use supported notification actions and send quick replies from the watch.
+- Rename Send Text to Chat and find saved responses under Chat → Replies.
+- Fit larger screenshots to the grid and open their menus in place.
+- Offer compatible PebbleOS language packs for Core Devices and legacy watches.
+- Show English subtitles beneath native language names in the picker.
+- Restore Core Devices store search and show recent apps and watchfaces.
+- Filter plugin listings by watch compatibility.
+- Update French, Norwegian Bokmål and Swedish translations and reuse shared labels.
+
 * Wed Dec 02 2026 Andrew Branson <github@andrewbranson.net> 2.3.0-1
 - Add phone-local watch dictation through the optional Speech Note application.
 - Show dictation readiness, selected language and model in Settings.
